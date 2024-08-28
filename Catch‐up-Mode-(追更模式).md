@@ -1,0 +1,15 @@
+### Processing Rules:
+
+1. Extract media info once movies or series are added to favorites (both Strm and Non-Strm supported)
+2. Extract media info once new items related to favorites are added (Strm only)
+3. Same applies to episode but its entire series is covered for processing
+4. Non-blocking thread processes all queued items every 30 seconds
+5. Share the same max concurrent count with scheduled task
+
+### 处理规则:
+
+1. 电影或剧集加入收藏后自动提取媒体信息 (支持Strm/软链接/直连模式)
+2. 收藏的电影洗版或剧集有更新后自动提取媒体信息 (仅支持Strm)
+3. 某一集加入收藏后，整个剧集被认为收藏，按以上逻辑处理
+4. 非阻塞线程每30秒批量处理队列中未扫过的片子
+5. 追更模式和计划任务同时运行时共享最大 10 线程
