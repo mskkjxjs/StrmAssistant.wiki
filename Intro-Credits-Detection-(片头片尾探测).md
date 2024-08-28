@@ -45,7 +45,7 @@
 
 #### 调试
 
-日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`观察，如下。
+日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`观察，如下所示。
 
 ```
 2024-08-29 01:21:06.193 Info Strm Assistant: Fast-forward 10.0075647 seconds by admin.
