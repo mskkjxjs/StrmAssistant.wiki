@@ -44,7 +44,8 @@
 3. 有一个清除片头片尾的计划任务，可手工运行，清除所有由本插件添加的片头片尾标记。
 
 #### 调试
-4. 日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`观察，如下。
+
+日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`观察，如下。
 
 ```
 2024-08-29 01:21:06.193 Info Strm Assistant: Fast-forward 10.0075647 seconds by admin.
