@@ -1,6 +1,7 @@
 1. 通过Emby即非本插件刷新元数据，会导致视频信息丢失，导致片头片尾标记失效。这属于Emby的已知问题，以下帖子均反馈过此问题。
-https://emby.media/community/index.php?/topic/110725-manually-backup-and-restore-media-info-for-strm-files/
-https://emby.media/community/index.php?/topic/110525-plugin-chapter-editor-chapterapi/page/3/#comment-1166591
+
+* https://emby.media/community/index.php?/topic/110725-manually-backup-and-restore-media-info-for-strm-files/
+* https://emby.media/community/index.php?/topic/110525-plugin-chapter-editor-chapterapi/page/3/#comment-1166591
 
 2. Strm视频截图不支持arm平台，多线程视频截图不支持arm平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 
