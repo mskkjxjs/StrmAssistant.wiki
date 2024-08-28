@@ -39,6 +39,39 @@
 
 #### 配套功能：
 
-1. 某季存在片头或片尾标记的集，当此季后续有更新时，会自动提取媒体信息，然后自动同步片头和片尾标记
-2. 有一个清除片头片尾的计划任务，可手工运行，清除所有仅本插件添加的片头片尾标记
-3. 日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`监控
+1. 某一季的任意集存在片头或片尾标记，当此季后续有更新时，会自动提取媒体信息，然后自动同步片头和片尾标记。
+2. 当播放的集所属季未曾提取过媒体信息，在更新片头或片尾标记前会自动先提取媒体信息，因此会有30秒左右的更新延迟。
+3. 有一个清除片头片尾的计划任务，可手工运行，清除所有由本插件添加的片头片尾标记。
+4. 日志会记录所有行为，可运行`tail -f /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`观察，如下。
+
+```
+2024-08-29 01:21:06.193 Info Strm Assistant: Fast-forward 10.0075647 seconds by admin.
+2024-08-29 01:21:06.193 Info Strm Assistant: Last jump to time: 00:00:14.360
+2024-08-29 01:21:07.815 Info Strm Assistant: Fast-forward 9.419054999999998 seconds by admin.
+2024-08-29 01:21:07.815 Info Strm Assistant: Last jump to time: 00:00:25.400
+2024-08-29 01:21:10.483 Info Strm Assistant: Fast-forward 9.2920818 seconds by admin.
+2024-08-29 01:21:10.483 Info Strm Assistant: Last jump to time: 00:00:37.360
+2024-08-29 01:21:11.630 Info Strm Assistant: Fast-forward 9.2934851 seconds by admin.
+2024-08-29 01:21:11.630 Info Strm Assistant: Last jump to time: 00:00:47.800
+2024-08-29 01:21:13.809 Info Strm Assistant: Fast-forward 9.2216602 seconds by admin.
+2024-08-29 01:21:13.809 Info Strm Assistant: Last jump to time: 00:00:59.200
+2024-08-29 01:21:19.893 Info Strm Assistant: Fast-forward 9.715739600000001 seconds by admin.
+2024-08-29 01:21:19.893 Info Strm Assistant: Last jump to time: 00:01:15.000
+2024-08-29 01:21:22.028 Info Strm Assistant: Fast-forward 9.745112200000001 seconds by admin.
+2024-08-29 01:21:22.028 Info Strm Assistant: Last jump to time: 00:01:26.880
+2024-08-29 01:21:24.160 Info Strm Assistant: Rewind -10.5717134 seconds by admin.
+2024-08-29 01:21:24.160 Info Strm Assistant: Last jump to time: 00:01:18.440
+2024-08-29 01:21:25.569 Info Strm Assistant: Rewind -10.6483836 seconds by admin.
+2024-08-29 01:21:25.569 Info Strm Assistant: Last jump to time: 00:01:09.200
+2024-08-29 01:21:29.982 Info Strm Assistant: Fast-forward 9.3867287 seconds by admin.
+2024-08-29 01:21:29.982 Info Strm Assistant: Last jump to time: 00:01:23.000
+2024-08-29 01:21:31.469 Info Strm Assistant: Fast-forward 9.633970499999998 seconds by admin.
+2024-08-29 01:21:31.469 Info Strm Assistant: Last jump to time: 00:01:34.120
+2024-08-29 01:21:34.234 Info Strm Assistant: Rewind -10.3241815 seconds by admin.
+2024-08-29 01:21:34.234 Info Strm Assistant: Last jump to time: 00:01:26.560
+2024-08-29 01:21:36.000 Info Strm Assistant: Fast-forward 9.5145278 seconds by admin.
+2024-08-29 01:21:36.000 Info Strm Assistant: Last jump to time: 00:01:37.840
+2024-08-29 01:22:29.173 Info Strm Assistant: Intro marker updated by admin for 苍兰诀 - 第 1 季 - /media/cloudnas/merged-pms-strm/tvshow/苍兰诀 (2022) {tmdb-130368}/Season 1
+2024-08-29 01:22:29.173 Info Strm Assistant: Intro start time: 00:00:00.000
+2024-08-29 01:22:29.173 Info Strm Assistant: Intro end time: 00:01:37.840
+```
