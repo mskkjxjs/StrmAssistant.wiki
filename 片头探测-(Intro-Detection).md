@@ -50,6 +50,7 @@
 日志会记录所有快进、倒退、更新片头或片尾的行为，可运行以下命令实时观察。
 
 linux: `tail -f -n 30 /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'`
+
 win: `Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant" }`
 
 ```
