@@ -56,7 +56,7 @@ tail -f -n 30 /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'
 ```
 win
 ```
-`Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant" }
+Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant" }
 ```
 ```
 2024-08-29 01:21:06.193 Info Strm Assistant: Fast-forward 10.0075647 seconds by admin.
