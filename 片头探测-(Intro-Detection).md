@@ -121,6 +121,6 @@ Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Ta
 2024-09-02 11:25:20.801 Info Strm Assistant: Intro start time: 00:01:05.643
 2024-09-02 11:25:20.801 Info Strm Assistant: Intro end time: 00:03:11.390
 ```
-片头片尾更新后，会在支持显示消息的客户端提示，半秒后自动消失，效果如下:
+片头片尾标记更新后，会在支持显示消息的客户端提示，半秒后自动消失，效果如下:
 
 ![微信图片_20240902125407](https://github.com/user-attachments/assets/40069f28-b9ce-4f70-8fa8-6e525b6991e1)
