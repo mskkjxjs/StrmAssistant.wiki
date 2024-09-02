@@ -13,7 +13,7 @@
 
 预设最大片头时长为150秒 (即2分30秒)，最大片尾时长为360秒 (即6分钟)，一般不用修改。
 
-#### 案例一：片头
+#### 案例一：片头 (参考以下第一个日志)
 
 1. 开始播放第1集 (其实任意一集都可以)
 2. 在默认2分30秒范围内多次快进或倒退，最终在1分50秒开始观看正片
@@ -28,12 +28,12 @@
 #### 案例三：开头有剧情的片头
 
 1. 开始播放第1集 (其实任意一集都可以)
-2. 观看片头剧情超过1分钟后，在1分30秒开始快进
-3. 片头探测时长自动延长1分30秒，即加上默认的2分30秒至4分钟
+2. 从头观看剧情至少1分钟
+3. 在1分30秒开始快进，片头探测时长自动延长1分30秒，即加上默认的2分30秒至4分钟
 4. 在4分钟内多次快进或倒退，最终在3分50秒开始观看正片
 5. 看到4分钟时自动记录片头时间段为1分30秒至3分50秒，并自动更新后续各集的片头标记
 
-#### 案例四：重设片头或片尾
+#### 案例四：重设片头或片尾 (参考以下第二个日志)
 
 1. 以上自动检测仅当片头或片尾标记不存在时才会触发
 2. 当有片头标记时，在默认2分30秒范围内，按暂停然后继续播放，重设当前以及后续各集的片头标记
@@ -52,12 +52,13 @@
 
 linux
 ```
-tail -f -n 30 /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant'
+tail -f -n 30 /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant:'
 ```
 win
 ```
-Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant" }
+Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant:" }
 ```
+开头无剧情的片头
 ```
 2024-08-29 01:21:06.193 Info Strm Assistant: Fast-forward 10.0075647 seconds by admin.
 2024-08-29 01:21:06.193 Info Strm Assistant: Last jump to time: 00:00:14.360
@@ -88,4 +89,35 @@ Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Ta
 2024-08-29 01:22:29.173 Info Strm Assistant: Intro marker updated by admin for 苍兰诀 - 第 1 季 - /media/cloudnas/merged-pms-strm/tvshow/苍兰诀 (2022) {tmdb-130368}/Season 1
 2024-08-29 01:22:29.173 Info Strm Assistant: Intro start time: 00:00:00.000
 2024-08-29 01:22:29.173 Info Strm Assistant: Intro end time: 00:01:37.840
+```
+开头有剧情的片头
+```
+2024-09-02 11:23:30.572 Info Strm Assistant: IntroSkip - Detection Started
+2024-09-02 11:24:38.418 Info Strm Assistant: Fast-forward 11.1252298 seconds by admin.
+2024-09-02 11:24:38.418 Info Strm Assistant: First jump start time: 00:01:05.643
+2024-09-02 11:24:38.419 Info Strm Assistant: MaxIntroDurationSeconds is extended to: 215.643 (00:03:35.643)
+2024-09-02 11:24:38.419 Info Strm Assistant: Last jump to time: 00:01:17.401
+2024-09-02 11:24:39.296 Info Strm Assistant: Fast-forward 9.7990642 seconds by admin.
+2024-09-02 11:24:39.296 Info Strm Assistant: Last jump to time: 00:01:28.078
+2024-09-02 11:24:39.864 Info Strm Assistant: Fast-forward 9.8166387 seconds by admin.
+2024-09-02 11:24:39.864 Info Strm Assistant: Last jump to time: 00:01:38.463
+2024-09-02 11:24:48.438 Info Strm Assistant: Fast-forward 10.7915965 seconds by admin.
+2024-09-02 11:24:48.438 Info Strm Assistant: Last jump to time: 00:01:56.898
+2024-09-02 11:24:48.626 Info Strm Assistant: Fast-forward 9.8635526 seconds by admin.
+2024-09-02 11:24:48.626 Info Strm Assistant: Last jump to time: 00:02:06.950
+2024-09-02 11:24:48.830 Info Strm Assistant: Fast-forward 9.8479945 seconds by admin.
+2024-09-02 11:24:48.830 Info Strm Assistant: Last jump to time: 00:02:17.002
+2024-09-02 11:24:48.996 Info Strm Assistant: Fast-forward 9.885983999999999 seconds by admin.
+2024-09-02 11:24:48.996 Info Strm Assistant: Last jump to time: 00:02:27.054
+2024-09-02 11:24:49.172 Info Strm Assistant: Fast-forward 9.875459900000001 seconds by admin.
+2024-09-02 11:24:49.172 Info Strm Assistant: Last jump to time: 00:02:37.105
+2024-09-02 11:24:50.379 Info Strm Assistant: Fast-forward 9.902405400000001 seconds by admin.
+2024-09-02 11:24:50.379 Info Strm Assistant: Last jump to time: 00:02:48.200
+2024-09-02 11:24:52.580 Info Strm Assistant: Fast-forward 9.854954000000001 seconds by admin.
+2024-09-02 11:24:52.580 Info Strm Assistant: Last jump to time: 00:03:00.253
+2024-09-02 11:24:53.833 Info Strm Assistant: Fast-forward 9.8980308 seconds by admin.
+2024-09-02 11:24:53.833 Info Strm Assistant: Last jump to time: 00:03:11.390
+2024-09-02 11:25:20.801 Info Strm Assistant: Intro marker updated by admin for 安娜 - 第1季 - D:\Media\tvshow\安娜 (2022) {tmdb-196268}\Season 1
+2024-09-02 11:25:20.801 Info Strm Assistant: Intro start time: 00:01:05.643
+2024-09-02 11:25:20.801 Info Strm Assistant: Intro end time: 00:03:11.390
 ```
