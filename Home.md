@@ -1,4 +1,4 @@
-Strm Assistant尝试解决Strm使用过程中的一些痛点，让Strm更好用
+Strm Assistant尝试解决Strm使用过程中的一些痛点，让Strm更好用，也支持非Strm。
 
 ### 用途
 
