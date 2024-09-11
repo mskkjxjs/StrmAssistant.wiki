@@ -23,5 +23,5 @@ Emby TMDB元数据默认缓存6小时，如有问题可手工清除以下目录�
 /config/cache/tmdb-movies2/
 ```
 ```
-/config/cache/tmdb-tv/`
+/config/cache/tmdb-tv/
 ```
