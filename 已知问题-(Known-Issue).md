@@ -1,9 +1,7 @@
-1. 通过Emby即非本插件刷新元数据，会导致Strm已有的视频信息丢失，片头片尾标记失效。这属于Emby的已知问题或设计如此，以下帖子均反馈过此问题。
+1. 通过Emby即非本插件刷新元数据，会导致Strm已有的视频信息丢失，片头片尾标记失效。这属于Emby的已知问题或设计如此，以下帖子均反馈过此问题。如果扫库后已有视频信息丢失，建议关闭元数据保存`nfo`选项。
 
 * https://emby.media/community/index.php?/topic/110725-manually-backup-and-restore-media-info-for-strm-files/
 * https://emby.media/community/index.php?/topic/110525-plugin-chapter-editor-chapterapi/page/3/#comment-1166591
-
-如果扫库后已有视频信息丢失，建议关闭元数据保存`nfo`选项。
 
 ![image](https://github.com/user-attachments/assets/27b6021c-8134-4288-a155-cab0f0d08486)
 
