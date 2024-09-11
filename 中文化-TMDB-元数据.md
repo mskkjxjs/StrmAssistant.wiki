@@ -1,4 +1,10 @@
-可选择回退`zh-SG`, `zh-HK`, `zh-TW`尽可能获得中文元数据
+可选择`TMDB`元数据备选语言，尽可能获得中文元数据。解决简中标题被锁，或者刮削到非中非英的标题，保留官方把英语作为最后的备选语言。
+
+比如简中推荐选择`zh-SG`，繁中推荐选择`zh-HK`和`zh-TW`，当然也可以全选。设置立刻生效，只需刷新媒体元数据。
+
+![image](https://github.com/user-attachments/assets/3968ed38-5e55-4804-b9dc-514e687da20f)
+
+这是一个动态魔改功能，`MovieDb`插件升级后也可继续使用。
 
 ### 效果
 ![image](https://github.com/user-attachments/assets/ca3c505d-ceb1-4f4b-ae52-6d0a958d54d2)
@@ -10,6 +16,12 @@
 ![image](https://github.com/user-attachments/assets/5be49899-37a2-41ed-8079-76d5db9c5c9a)
 ![image](https://github.com/user-attachments/assets/b51dc4cd-46a8-46f1-ae52-ea25e06343dc)
 
-### 清除`TMDB`缓存
-`/config/cache/tmdb-movies2/`
-`/config/cache/tmdb-tv/`
+### 缓存
+
+只是作为参考。Emby TMDB元数据默认缓存6小时，如有需要可手工清除以下目录的内容。
+···
+/config/cache/tmdb-movies2/
+···
+```
+/config/cache/tmdb-tv/`
+```
