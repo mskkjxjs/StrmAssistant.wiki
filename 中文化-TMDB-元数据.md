@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/3968ed38-5e55-4804-b9dc-514e687da20f)
 
-注意：这是一个动态魔改功能，`MovieDb.dll`插件升级后也可继续使用。
+注意：这是一个动态魔改功能，暂不支持`ARM`平台，`MovieDb.dll`插件升级后也可继续使用。
 
 ### 效果
 ![image](https://github.com/user-attachments/assets/ca3c505d-ceb1-4f4b-ae52-6d0a958d54d2)
