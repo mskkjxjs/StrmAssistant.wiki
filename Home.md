@@ -1,4 +1,4 @@
-Strm Assistant尝试解决Strm使用过程中的一些痛点，让Strm更好用，也支持非Strm。
+STRM 助手尝试解决Strm使用过程中的一些痛点，让Strm更好用，也支持非Strm。
 
 ### 用途
 
@@ -6,12 +6,25 @@ Strm Assistant尝试解决Strm使用过程中的一些痛点，让Strm更好用�
 2. 解决可能的无进度条问题
 3. 对缺失封面元数据的视频做视频截图
 4. 基于播放行为探测片头片尾
+5. 自动合并同目录视频为多版本
+6. 自定义`TMDB`备选语言
 
 ### 安装
 
 1. 下载 `StrmAssistant.dll` 放入配置目录中的 `plugins` 目录
 2. 重启Emby
 3. 至插件页面检查版本及设置
+
+### 日志
+
+linux
+```
+tail -f -n 30 /你自己的路径/logs/embyserver.txt | grep 'Strm Assistant:'
+```
+win
+```
+Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant:" }
+```
 
 ### 注意
 
