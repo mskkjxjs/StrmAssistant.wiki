@@ -16,6 +16,8 @@
 ![image](https://github.com/user-attachments/assets/5be49899-37a2-41ed-8079-76d5db9c5c9a)
 ![image](https://github.com/user-attachments/assets/b51dc4cd-46a8-46f1-ae52-ea25e06343dc)
 
+![image](https://github.com/user-attachments/assets/4c4df495-c040-4958-8f3e-36b0c7956ae3)
+
 ### 缓存
 
 Emby TMDB元数据默认缓存6小时，如有问题可手工清除以下目录的内容。
