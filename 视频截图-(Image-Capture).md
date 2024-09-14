@@ -2,13 +2,25 @@
 
 对缺失封面元数据的视频做视频截图，支持Strm/软链接/直连模式。
 
-媒体库设置上打开Image Capture选项即可。本插件负责提交任务给Emby，截图处理逻辑完全是Emby原生。
+媒体库设置上打开`Image Capture`选项，提取媒体信息的同时就会做视频截图。本插件负责提交任务给Emby，截图处理逻辑完全是Emby原生。
+
+小知识：Emby的视频截图是在选中的某一秒内截取24帧，然后挑选最静态的一张图片，所以看上去像照片特写。而mp ffmpeg插件和tmm都是直接截某一帧，不少是动态模糊的，效果不够生动。
 
 ### 注意
 
 1. Strm视频截图是一个魔改功能
 2. Strm视频截图不支持ARM平台，多线程视频截图不支持ARM平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 3. 线程数修改后需要重启Emby才能对视频截图FFmpeg生效
+
+### 补丁
+
+之前有些片子截不出来或者截出广告是因为Emby优先导出内嵌图片造成的。插件魔改跳过了内嵌图片，速度反而更快。效果如图。
+
+<img width="557" alt="2A" src="https://github.com/user-attachments/assets/5442518c-c082-451b-a70b-9c898bf5e7f8">
+<img width="581" alt="2B" src="https://github.com/user-attachments/assets/b94344c9-2459-479e-8e2e-9e80991176ec">
+
+<img width="629" alt="1A" src="https://github.com/user-attachments/assets/b3014c5a-d960-462a-80ed-94073c524f0e">
+<img width="652" alt="1B" src="https://github.com/user-attachments/assets/e339caa3-ebc7-4f0a-9ea2-c5744ffb41d3">
 
 ### Enable image capture
 
