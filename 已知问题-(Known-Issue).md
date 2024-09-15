@@ -9,7 +9,7 @@
 
 3. 某些封装不规范或者损坏的视频Emby无法提取媒体信息，这会导致计划任务重复处理。
 
-4. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时也偶遇以下异常有关，从`Stack Trace`来看，可能跟`InfuseSync`插件有冲突，**经网友确认卸载`InfuseSync`之后问题消失**。
+4. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。
 
 ```
 System.AccessViolationException
