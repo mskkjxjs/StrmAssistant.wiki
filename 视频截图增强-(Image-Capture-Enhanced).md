@@ -1,8 +1,8 @@
 ### 用途
 
-对缺失封面元数据的视频做视频截图，支持Strm/软链接/直连模式。
+魔改支持Strm视频截图，跳过内嵌封面。
 
-媒体库设置上要启用`Image Capture`，提取媒体信息的任务就会查找缺失封面元数据的视频，然后多线程做视频截图。本插件负责提交任务给Emby，截图处理逻辑完全是Emby原生。
+媒体库设置上启用`Image Capture`，提取媒体信息的任务就会查找缺失封面元数据的视频，然后多线程提交任务给Emby做视频截图，截图处理逻辑完全是Emby原生。
 
 小知识：Emby的视频截图是在选中的某一秒内截取24帧，然后挑选最静态的一张图片，所以看上去像照片特写。而mp的ffmpeg插件和tmm都是直接截某一帧，不少是动态模糊的，效果不够生动。
 
@@ -12,7 +12,7 @@
 2. Strm视频截图不支持ARM平台，多线程视频截图不支持ARM平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 3. 线程数修改后需要重启Emby才能对视频截图FFmpeg生效
 
-### 补丁
+### 效果
 
 之前有些片子截不出来或者截出广告是因为Emby优先导出内嵌图片造成的。插件魔改跳过了内嵌图片，速度反而更快。效果如图。
 
@@ -22,7 +22,8 @@
 <img width="629" alt="1A" src="https://github.com/user-attachments/assets/b3014c5a-d960-462a-80ed-94073c524f0e">
 <img width="652" alt="1B" src="https://github.com/user-attachments/assets/e339caa3-ebc7-4f0a-9ea2-c5744ffb41d3">
 
-### Enable image capture
+### Image capture enhanced
 
-1. Perform image capture for videos without primary image.
-2. Support Strm and Non-Strm
+Support image capture for Strm. Skip embedded image for both Strm and Non-Strm videos.
+
+Enable `Image Capture` in library settings. For videos without primary image, MediaInfo Extract will submit multi-thread tasks to Emby to capture images.
