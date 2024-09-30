@@ -116,3 +116,10 @@ System.AccessViolationException
  	[Async] StrmAssistant!StrmAssistant.QueueManager.MediaInfoExtract_ProcessTaskQueueAsync.AnonymousMethod__0()	Unknown
  	[Async] System.Private.CoreLib.dll!System.Threading.Tasks.Task.Run	Unknown
 ```
+
+6. 高效媒体信息提取API，可避免提取媒体信息的同时重复请求元数据。请不要开启以下这个媒体库的高级选项（默认就是不选的）。当Emby没能获取到最新元数据时，作为最后的备选，提取了内嵌视频轨道的标题，即如图`A @ Wiki`。
+
+![image](https://github.com/user-attachments/assets/7dc7356e-2baf-4ce8-bd93-32ce173b9428)
+
+![image](https://github.com/user-attachments/assets/c2247e7b-210c-4817-b02b-2a1f1f542395)
+![image](https://github.com/user-attachments/assets/7c27177e-ba6b-4cf8-83af-e855a30770c3)
