@@ -1,0 +1,17 @@
+### 使用
+
+打开魔改开关，确保电影或剧集媒体库设置中图像获取器包含`TMDB`，然后刷新媒体元数据并勾选替换现有图像即可。
+
+![image](https://github.com/user-attachments/assets/1918c23c-9698-416f-8c07-199aee13bce2)
+
+![image](https://github.com/user-attachments/assets/fd8dff9c-8b35-4e3e-9970-e8384e6265a3)
+
+![image](https://github.com/user-attachments/assets/efa76c24-3def-4341-b488-67740a4a21cb)
+
+注意：这是一个动态魔改功能，暂不支持ARM平台
+
+### 效果
+
+![image](https://github.com/user-attachments/assets/4011fce1-5b08-4af1-9c70-6b559cef8eef)
+
+![image](https://github.com/user-attachments/assets/216fe8c8-fbc8-449f-a32e-97a4ff1bed63)
