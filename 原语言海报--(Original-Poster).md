@@ -11,16 +11,14 @@
 注意：
 
 1. 这是一个动态魔改功能，暂不支持ARM平台。
-2. nfo的本地海报优先级高于`TMDB`，需要关闭读取nfo才能更新为`TMDB`的原语言海报。
+2. `nfo`的本地海报优先级高于`TMDB`，需关闭读取`nfo`才能更新为`TMDB`的原语言海报。
 
 ![image](https://github.com/user-attachments/assets/4a493d2b-44b1-461b-a58b-f6fecee5198e)
 
 ### 效果
 
 ![image](https://github.com/user-attachments/assets/4011fce1-5b08-4af1-9c70-6b559cef8eef)
-
 ![image](https://github.com/user-attachments/assets/216fe8c8-fbc8-449f-a32e-97a4ff1bed63)
 
 ![image](https://github.com/user-attachments/assets/c80cf352-374b-44ef-aa05-fb849f898203)
-
 ![image](https://github.com/user-attachments/assets/c38d7686-b2eb-4b2b-a796-aa16a36ff271)
