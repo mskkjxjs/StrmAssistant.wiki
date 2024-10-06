@@ -10,7 +10,7 @@
 
 2. 所有魔改功能暂不支持`ARM`平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 
-3. 魔改可能在某些定制的linux系统上偶尔失败，比如群晖，以下是错误日志。遇到问题后可尝试重启系统，或者建议换用Emby Docker版。
+3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖安装`Emby`套件版，以下是错误日志。**经网友确认换用Emby Docker版问题解决**
 
 ```
 2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
@@ -23,7 +23,7 @@
 
 4. 某些封装不规范或者损坏的视频Emby无法提取媒体信息，这会导致计划任务重复处理。
 
-5. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。
+5. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。另外一种可能是内存太小，有网友在1GB内存系统中遇到此问题，增加到2GB问题消失。
 
 ```
 System.AccessViolationException
