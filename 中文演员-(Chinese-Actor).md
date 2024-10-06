@@ -1,14 +1,29 @@
+### 问题汇总
+
+1. Emby的演员名字不会被自动更新，即便`TMDB`上已经是中文，原来导入的英文名不会变
+2. nfo导入的**新**演员，如果媒体库没有开启`TMDB`，演员头像默认不显示，需点击才会加载
+3. 相同演员可能会重复出现，所谓"裂开"
+
+### 解决方案
+
+运行一下计划任务，会同步更新`TMDB`最新的演员名字，删除重复的演员（之后再刷新元数据即会再次出现），以及为不显示头像的演员刷出头像。
+
+![image](https://github.com/user-attachments/assets/cfd82c61-d1ee-4d73-9aa5-2d92c86e15ed)
+
+### 效果展示
 
 ![image](https://github.com/user-attachments/assets/c8c721a4-f78c-4a77-92eb-d3ae20f8c7df)
-
 ![image](https://github.com/user-attachments/assets/5ac98468-c067-4623-933c-f007da849888)
 
 
 ![image](https://github.com/user-attachments/assets/28ae7f34-1a88-4ca8-89ab-6821fde9e369)
-
 ![image](https://github.com/user-attachments/assets/4bc0bd96-ebe3-41c0-99cc-25bea38a3e6c)
 
 ![image](https://github.com/user-attachments/assets/d11bfff5-c818-4149-89ab-1f132fd13b4f)
+
+### 日志
+
+如果重复的演员被删除，日志会打印所有相关媒体项目的路径信息。
 
 ```
 2024-10-05 10:52:07.354 Info Strm Assistant: RefreshPerson - Task Execute
@@ -43,3 +58,8 @@
 2024-10-05 10:52:09.066 Info Strm Assistant: RefreshPerson - Task 26/26 - 姜大衛
 2024-10-05 10:52:09.066 Info Strm Assistant: RefreshPerson - Task Complete
 ```
+
+### 缓存
+
+演员头像缓存目录：`config/metadata/people/`
+`TMDB`演员信息缓存目录：`config/cache/tmdb-people/`
