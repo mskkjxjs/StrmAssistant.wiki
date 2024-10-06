@@ -1,6 +1,6 @@
 ### 使用
 
-打开魔改开关，确保电影或剧集媒体库设置中图像获取器包含`TMDB`，然后刷新媒体元数据并勾选替换现有图像即可。
+打开魔改开关，确保媒体库设置中图像获取器包含`TMDB`，然后刷新媒体元数据并勾选替换现有图像即可。
 
 ![image](https://github.com/user-attachments/assets/1918c23c-9698-416f-8c07-199aee13bce2)
 
@@ -8,7 +8,12 @@
 
 ![image](https://github.com/user-attachments/assets/efa76c24-3def-4341-b488-67740a4a21cb)
 
-注意：这是一个动态魔改功能，暂不支持ARM平台
+注意：
+
+1. 这是一个动态魔改功能，暂不支持ARM平台。
+2. nfo的本地海报优先级高于`TMDB`，需要关闭读取nfo才能更新为`TMDB`的原语言海报。
+
+![image](https://github.com/user-attachments/assets/4a493d2b-44b1-461b-a58b-f6fecee5198e)
 
 ### 效果
 
