@@ -4,6 +4,8 @@
 
 如果媒体库设置或者高级设置中的首选元数据下载语言为简中，插件会自动把获取到的繁中转换为简中。
 
+为剧集唯独2个没翻译的`Genre`在刮削时自动做了中文映射：Sci-Fi & Fantasy -> 科幻奇幻，War & Politics -> 战争政治
+
 ![image](https://github.com/user-attachments/assets/ceec701f-1ddd-473b-a1a9-70f08b769365)
 
 注意：这是一个动态魔改功能，暂不支持`ARM`平台，`MovieDb.dll`插件升级后也可继续使用。暂时是全局生效。
