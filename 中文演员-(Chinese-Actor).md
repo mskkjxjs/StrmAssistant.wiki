@@ -67,6 +67,12 @@
 
 ### 缓存
 
-演员头像缓存目录：`config/metadata/people/`
+Emby TMDB演员元数据缓存6小时，如有问题可手工清除以下目录的内容。重复运行计划任务会优先使用缓存，因此速度会非常快。
+```
+config/cache/tmdb-people/
+```
 
-`TMDB`演员信息缓存目录：`config/cache/tmdb-people/`
+演员头像缓存目录
+```
+config/metadata/people/
+```
