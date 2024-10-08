@@ -21,7 +21,9 @@
 
 
 ![image](https://github.com/user-attachments/assets/28ae7f34-1a88-4ca8-89ab-6821fde9e369)
-![image](https://github.com/user-attachments/assets/4bc0bd96-ebe3-41c0-99cc-25bea38a3e6c)
+![image](https://github.com/user-attachments/assets/61a23649-f6fc-43a0-b7d9-71f3d0c9f84d)
+
+演员"裂开"
 
 ![image](https://github.com/user-attachments/assets/d11bfff5-c818-4149-89ab-1f132fd13b4f)
 
