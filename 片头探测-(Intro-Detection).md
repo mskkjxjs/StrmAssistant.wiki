@@ -2,7 +2,7 @@
 
 ### 另外
 
-为原生跳片头探测解锁Strm支持，注意这是一个魔改功能，暂不支持ARM平台。Strm入库之后需先扫出媒体信息，再启动片头探测的计划任务。
+为原生跳片头探测解锁Strm支持，注意这是一个魔改功能，暂不支持ARM平台。Strm入库之后需先扫出媒体信息，再启动片头标记的计划任务。
 
 ![image](https://github.com/user-attachments/assets/08e94f9e-a082-4af2-bc34-cf4ca840a596)
 ![image](https://github.com/user-attachments/assets/d8b75f2f-5fd5-4050-b407-9bebc7581efa)
