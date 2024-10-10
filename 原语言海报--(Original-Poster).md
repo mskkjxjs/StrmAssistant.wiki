@@ -1,6 +1,6 @@
 ### 使用
 
-打开魔改开关，确保媒体库设置中图像获取器包含`TMDB`，然后刷新媒体元数据并勾选替换现有图像即可。
+打开魔改开关，确保媒体库设置中图像获取器包含`TMDB`，然后刷新媒体元数据并勾选替换现有图像即可。支持主海报，以及剧集的季海报原语言。
 
 ![image](https://github.com/user-attachments/assets/1918c23c-9698-416f-8c07-199aee13bce2)
 
@@ -22,3 +22,7 @@
 
 ![image](https://github.com/user-attachments/assets/c80cf352-374b-44ef-aa05-fb849f898203)
 ![image](https://github.com/user-attachments/assets/c38d7686-b2eb-4b2b-a796-aa16a36ff271)
+
+**剧集的季海报原语言**
+
+![image](https://github.com/user-attachments/assets/e15502f3-54ee-41fb-baf2-e5ffa5b0d1f8)
