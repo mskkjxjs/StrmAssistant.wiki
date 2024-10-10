@@ -23,6 +23,6 @@
 ![image](https://github.com/user-attachments/assets/c80cf352-374b-44ef-aa05-fb849f898203)
 ![image](https://github.com/user-attachments/assets/c38d7686-b2eb-4b2b-a796-aa16a36ff271)
 
-**剧集的季海报原语言**
+**剧集原语言季海报**
 
 ![image](https://github.com/user-attachments/assets/e15502f3-54ee-41fb-baf2-e5ffa5b0d1f8)
