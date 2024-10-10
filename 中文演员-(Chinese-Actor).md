@@ -14,6 +14,10 @@
 
 ![image](https://github.com/user-attachments/assets/eb358317-19bb-46c7-8bb5-d213de1f73b1)
 
+注意：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
+
+![image](https://github.com/user-attachments/assets/437f2d76-3adb-45a7-8949-13402d35c880)
+
 ### 效果展示
 
 ![image](https://github.com/user-attachments/assets/c8c721a4-f78c-4a77-92eb-d3ae20f8c7df)
