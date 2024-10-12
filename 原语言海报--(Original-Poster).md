@@ -32,5 +32,5 @@
 分别来自`TMDB`, `TVDB`, `Fanart`的原语言海报
 
 ![image](https://github.com/user-attachments/assets/6bee4d88-d30e-4b92-b1f5-cd4ec6ae614a)
-![image](https://github.com/user-attachments/assets/94593c8b-7456-44b7-94a5-334fe5d9bc3a)
 ![image](https://github.com/user-attachments/assets/9b19df1c-0746-4b06-b1ba-3943507373fc)
+![image](https://github.com/user-attachments/assets/94593c8b-7456-44b7-94a5-334fe5d9bc3a)
