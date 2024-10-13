@@ -10,13 +10,13 @@
 
 ![image](https://github.com/user-attachments/assets/cfd82c61-d1ee-4d73-9aa5-2d92c86e15ed)
 
-对于没有中文名的演员，打开以下魔改开关，刮削时会自动尝试从别名获取中文名字，并做繁简转换。
-
-![image](https://github.com/user-attachments/assets/eb358317-19bb-46c7-8bb5-d213de1f73b1)
-
 **注意**：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
 
 ![image](https://github.com/user-attachments/assets/437f2d76-3adb-45a7-8949-13402d35c880)
+
+对于没有中文名的演员，打开以下魔改开关，刮削时会自动尝试从别名获取中文名字，并做繁简转换。
+
+![image](https://github.com/user-attachments/assets/eb358317-19bb-46c7-8bb5-d213de1f73b1)
 
 ### 效果展示
 
