@@ -6,16 +6,16 @@
 
 ![image](https://github.com/user-attachments/assets/0567c44e-3844-4a26-9dbe-13050a6c6e45)
 
-![image](https://github.com/user-attachments/assets/fd8dff9c-8b35-4e3e-9970-e8384e6265a3)
-
-![image](https://github.com/user-attachments/assets/efa76c24-3def-4341-b488-67740a4a21cb)
-
-注意：
+**注意**：
 
 1. 这是一个动态魔改功能，暂不支持ARM平台。
 2. `nfo`的本地海报优先级更高，需关闭读取`nfo`才能更新为原语言海报。
 
 ![image](https://github.com/user-attachments/assets/4a493d2b-44b1-461b-a58b-f6fecee5198e)
+
+3. 如果媒体库设置指定了首选图像下载语言，如图中文，还是第一优先级，没有就回退原语言。如果要完全原语言，此选项留空即可。
+
+![image](https://github.com/user-attachments/assets/d96a343e-cfa8-4722-ab79-dd24dbd98659)
 
 ### 效果
 
