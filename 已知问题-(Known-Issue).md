@@ -10,7 +10,7 @@
 
 2. 所有魔改功能暂不支持`ARM`平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 
-3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖安装`Emby`套件版，以下是错误日志。**经网友确认换用Emby Docker版问题解决**
+3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖安装`Emby`套件版，以下是错误日志。经网友确认换用Emby Docker版问题解决，另外可参考 https://github.com/sjtuross/StrmAssistant/issues/6 或 https://imnks.com/11166.html 尝试解决。
 
 ```
 2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
