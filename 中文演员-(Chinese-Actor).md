@@ -14,9 +14,15 @@
 
 ![image](https://github.com/user-attachments/assets/437f2d76-3adb-45a7-8949-13402d35c880)
 
-对于没有中文名的演员，打开以下魔改开关，刮削时会自动尝试从别名获取中文名字，并做繁简转换。
+对于没有中文名的演员，打开以下魔改开关，计划任务运行时会自动尝试从别名获取中文名字，并做繁简转换。
 
-![image](https://github.com/user-attachments/assets/eb358317-19bb-46c7-8bb5-d213de1f73b1)
+![image](https://github.com/user-attachments/assets/b71edec9-0012-4f7f-8c04-f98dd8a418a0)
+
+魔改支持从`Nfo`导入演员头像链接（如下`thumb`标签），这是Emby默认不加载纯`Nfo`元数据演员头像的根本原因，没有链接只能运行刷新演员计划任务。
+
+![image](https://github.com/user-attachments/assets/33ae035d-e20c-4a08-83b5-32d6b7ebfdbb)
+
+![image](https://github.com/user-attachments/assets/63e2e862-7acb-4b79-ada1-5fe35324bd35)
 
 ### 效果展示
 
