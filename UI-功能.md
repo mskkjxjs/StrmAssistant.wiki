@@ -10,6 +10,16 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。现提供以下3
 
 **注意**：这是一个动态魔改功能，暂不支持ARM平台
 
+### 隐藏功能
+
+动态移除以下剧集匹配正则，否则如下2个片名会被解析为季`2022`，导致元数据匹配失败。移除后会被匹配为只有集编号，然后默认匹配元数据的第一季。
+
+`string SeasonNumberAndEpisodeNumberExpression = "(?<![a-z]|[0-9])(?<seasonnumber>[0-9]+)(?:[ ._x-]*e|x|[ ._-]*ep[._ -]*|[ ._-]*episode[._ -]+)"`
+
+> 廉政狙击.Mission.Run.2022.E01.60FPS.2160p.WEB-DL.H265.AAC.2Audio-SeeWEB.mkv
+
+> Love.Between.Fairy.and.Devil.2022.E01.V2.WEB-DL.4k.H265.AAC-HDCTV.mp4
+
 ### 效果展示
 
 TMDB没有第27集元数据，Emby默认用文件名展示，优化后显示成第27集
