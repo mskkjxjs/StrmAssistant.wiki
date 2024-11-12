@@ -22,6 +22,6 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。现提供以下3
 
 ### 效果展示
 
-原始文件名为`廉政狙击.Mission.Run.2022.E01.60FPS.2160p.WEB-DL.H265.AAC.2Audio-SeeWEB.mkv`，在隐藏功能的作用下，前26集正常匹配TMDB元数据。TMDB没有第27集，Emby默认用文件名展示，优化后显示成第27集，图片来自视频截图。
+原始文件名为`廉政狙击.Mission.Run.2022.E01.60FPS.2160p.WEB-DL.H265.AAC.2Audio-SeeWEB.mkv`，在隐藏功能的作用下，所有集都正常匹配到第1季。由于TMDB没有第27集，Emby默认用文件名展示，优化后显示成第27集，图片来自视频截图。
 
 ![image](https://github.com/user-attachments/assets/de21edc0-eb73-451a-b4c0-360f10834049)
