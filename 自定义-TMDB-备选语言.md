@@ -5,7 +5,7 @@
 3. 演员非中文时会查找中文别名`also_known_as`，但不会走备选语言回退逻辑，因为实测没什么用，就不浪费请求了。
 4. 如果媒体库设置或者高级设置中的首选元数据下载语言为简中，插件会自动把获取到的繁中转换为简中，包括标题，简介和演员名字。
 5. 为剧集唯独2个没翻译的`Genre`在刮削时自动做了中文映射：Sci-Fi & Fantasy -> 科幻奇幻，War & Politics -> 战争政治
-6. 使用`api.tmdb.org`替代API地址
+6. 使用`api.tmdb.org`替代地址
 
 ![image](https://github.com/user-attachments/assets/3b706abf-ba61-40c0-a9ee-966459e4931e)
 
