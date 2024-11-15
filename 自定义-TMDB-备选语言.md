@@ -7,7 +7,7 @@
 5. 为剧集唯独2个没翻译的`Genre`在刮削时自动做了中文映射：Sci-Fi & Fantasy -> 科幻奇幻，War & Politics -> 战争政治
 6. 使用`api.tmdb.org`替代地址
 
-![image](https://github.com/user-attachments/assets/3b706abf-ba61-40c0-a9ee-966459e4931e)
+![image](https://github.com/user-attachments/assets/58855e82-ea19-4de1-b5df-eaec6c6fc8b6)
 
 注意：这是一个动态魔改功能，暂不支持`ARM`平台，`MovieDb.dll`插件升级后也可继续使用。暂时是全局生效。
 
