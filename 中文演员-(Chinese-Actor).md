@@ -3,20 +3,22 @@
 1. Emby的演员名字不会被自动更新，即便`TMDB`上已经是中文，原来导入的英文名不会变
 2. `nfo`导入的**新**演员，如果媒体库没有开启`TMDB`，演员头像默认不显示，需点击头像才会加载
 3. 相同演员可能会重复，出现所谓"裂开"的效果
+4. 每季的页面不显示演职人员，并且可能不同
+5. 节目系列的演职人员总是最后一季
 
 ### 解决方案
 
-运行以下计划任务，会同步更新媒体库中所有演员信息为`TMDB`最新的，删除重复的演员（之后再刷新元数据即会再次出现），以及为不显示头像的演员刷出头像。此功能共用媒体信息提取的线程数。
+打开以下魔改开关，刷新元数据时会导入季的演职人员，更新节目系列的演职人员为各季合并，按照每季的演员次序交替排列，不含特别篇。
+
+![image](https://github.com/user-attachments/assets/8bb7f176-5a78-49a3-be16-12c2d2212d6e)
+
+运行以下计划任务，会同步更新媒体库中所有演员信息为`TMDB`最新的，删除重复的演员（之后再刷新元数据即会再次出现），尝试从别名获取中文并做繁简转换，以及为不显示头像的演员刷出头像。此功能共用媒体信息提取的线程数。
 
 ![image](https://github.com/user-attachments/assets/cfd82c61-d1ee-4d73-9aa5-2d92c86e15ed)
 
 **注意**：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
 
 ![image](https://github.com/user-attachments/assets/437f2d76-3adb-45a7-8949-13402d35c880)
-
-对于没有中文名的演员，打开以下魔改开关，计划任务运行时会自动尝试从别名获取中文名字，并做繁简转换。
-
-![image](https://github.com/user-attachments/assets/b71edec9-0012-4f7f-8c04-f98dd8a418a0)
 
 魔改支持从`Nfo`导入演员头像链接（如下`thumb`标签），这是Emby默认不加载纯`Nfo`元数据演员头像的根本原因，没有链接只能运行刷新演员计划任务。
 
@@ -26,9 +28,16 @@
 
 ### 效果展示
 
+琅琊榜节目系列页面同时显示胡歌和黄晓明
+
+![image](https://github.com/user-attachments/assets/ef1ca8c7-169e-48c8-a6a8-9e4cb91c9120)
+
+同步`TMDB`演员最新名字并刷出头像
+
 ![image](https://github.com/user-attachments/assets/c8c721a4-f78c-4a77-92eb-d3ae20f8c7df)
 ![image](https://github.com/user-attachments/assets/5ac98468-c067-4623-933c-f007da849888)
 
+获取演员中文别名
 
 ![image](https://github.com/user-attachments/assets/28ae7f34-1a88-4ca8-89ab-6821fde9e369)
 ![image](https://github.com/user-attachments/assets/61a23649-f6fc-43a0-b7d9-71f3d0c9f84d)
