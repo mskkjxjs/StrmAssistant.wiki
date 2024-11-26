@@ -4,17 +4,191 @@
 
 ![image](https://github.com/user-attachments/assets/d26ea158-0d50-4bda-9849-eff6636d2c88)
 
-持久化的媒体信息存于`-mediainfo.json`为后缀的文件中，如图所示。媒体信息同时包含章节片头等信息，可一并恢复。
+持久化的媒体信息存于`视频文件名-mediainfo.json`文件中，如图所示。媒体信息`json`文件同时包含章节片头等信息，可一并恢复，只要文件命名符合这个标准。
 
 ![image](https://github.com/user-attachments/assets/b17bc2a6-368b-4662-91aa-dc25365e9e84)
 
-对于已扫出媒体信息的现有媒体，可运行以下计划任务完成持久化。之上的插件设置是针对扫媒体信息时的持久化处理。
+对于已扫出媒体信息的现有媒体，可运行以下计划任务完成媒体信息持久化。之上的插件设置是针对扫媒体信息时的持久化处理开关。
 
 ![image](https://github.com/user-attachments/assets/c529a4b7-50fb-4f7c-a66f-9a62ee21714f)
 
 ### 注意
 
 1. 持久化`json`文件中含原媒体文件路径，这个在恢复时不会用到，忽略即可。
-2. 持久化后，如果章节片头有更新，因无事件机制和修改时间，无法实现变更检测，只能删除`json`后再运行持久化计划任务。
-3. 媒体文件有变更检测机制，如果修改时间变化了，持久化计划任务运行时会重写`json`
+2. 持久化后，如果章节片头有更新，因无事件机制和修改时间，暂无法实现变更检测，只能删除`json`后再运行持久化计划任务。
+3. 媒体文件有变更检测机制，如果修改时间变化了，持久化计划任务运行时会重写`json`文件
 4. 视频和音乐都支持持久化
+
+### 示例
+
+以下为持久化的`json`文件示例，包含了媒体信息和章节片头信息。
+
+```
+[
+  {
+    "MediaSourceInfo": {
+      "Chapters": [],
+      "Protocol": "File",
+      "Id": "mediasource_36627",
+      "Path": "D:\\Media\\tvshow_image_capture\\人鬼情缘 (2000) {tmdb-122419}\\Season 1\\人鬼情缘.2000.S01E01.第1集.strm",
+      "Type": "Default",
+      "Container": "mp4",
+      "Size": 1422209410,
+      "Name": "人鬼情缘.2000.S01E01.第1集",
+      "IsRemote": true,
+      "HasMixedProtocols": false,
+      "RunTimeTicks": 27356680000,
+      "SupportsTranscoding": true,
+      "SupportsDirectStream": true,
+      "SupportsDirectPlay": true,
+      "IsInfiniteStream": false,
+      "RequiresOpening": false,
+      "RequiresClosing": false,
+      "RequiresLooping": false,
+      "SupportsProbing": false,
+      "MediaStreams": [
+        {
+          "Codec": "hevc",
+          "CodecTag": "hvc1",
+          "Language": "und",
+          "TimeBase": "1/15360",
+          "VideoRange": "SDR",
+          "DisplayTitle": "1080p HEVC",
+          "IsInterlaced": false,
+          "BitRate": 4023716,
+          "BitDepth": 8,
+          "RefFrames": 1,
+          "IsDefault": true,
+          "IsForced": false,
+          "IsHearingImpaired": false,
+          "Height": 1080,
+          "Width": 1920,
+          "AverageFrameRate": 29.999992,
+          "RealFrameRate": 30,
+          "Profile": "Main",
+          "Type": "Video",
+          "AspectRatio": "16:9",
+          "Index": 0,
+          "IsExternal": false,
+          "IsTextSubtitleStream": false,
+          "SupportsExternalStream": false,
+          "Protocol": "File",
+          "PixelFormat": "yuv420p",
+          "Level": 120,
+          "IsAnamorphic": false,
+          "ExtendedVideoType": "None",
+          "ExtendedVideoSubType": "None",
+          "ExtendedVideoSubTypeDescription": "None",
+          "AttachmentSize": 0
+        },
+        {
+          "Codec": "aac",
+          "CodecTag": "mp4a",
+          "Language": "und",
+          "TimeBase": "1/44100",
+          "DisplayTitle": "AAC stereo (默认)",
+          "IsInterlaced": false,
+          "ChannelLayout": "stereo",
+          "BitRate": 128529,
+          "Channels": 2,
+          "SampleRate": 44100,
+          "IsDefault": true,
+          "IsForced": false,
+          "IsHearingImpaired": false,
+          "Profile": "LC",
+          "Type": "Audio",
+          "Index": 1,
+          "IsExternal": false,
+          "IsTextSubtitleStream": false,
+          "SupportsExternalStream": false,
+          "Protocol": "File",
+          "ExtendedVideoType": "None",
+          "ExtendedVideoSubType": "None",
+          "ExtendedVideoSubTypeDescription": "None",
+          "AttachmentSize": 0
+        }
+      ],
+      "Formats": [],
+      "Bitrate": 4159011,
+      "RequiredHttpHeaders": {},
+      "AddApiKeyToDirectStreamUrl": false,
+      "ReadAtNativeFramerate": false,
+      "ItemId": "36627"
+    },
+    "Chapters": [
+      {
+        "StartPositionTicks": 0,
+        "Name": "章节 1",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 0
+      },
+      {
+        "StartPositionTicks": 0,
+        "Name": "IntroStart#SA",
+        "MarkerType": "IntroStart",
+        "ChapterIndex": 1
+      },
+      {
+        "StartPositionTicks": 1382200000,
+        "Name": "IntroEnd#SA",
+        "MarkerType": "IntroEnd",
+        "ChapterIndex": 2
+      },
+      {
+        "StartPositionTicks": 3000000000,
+        "Name": "章节 2",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 3
+      },
+      {
+        "StartPositionTicks": 6000000000,
+        "Name": "章节 3",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 4
+      },
+      {
+        "StartPositionTicks": 9000000000,
+        "Name": "章节 4",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 5
+      },
+      {
+        "StartPositionTicks": 12000000000,
+        "Name": "章节 5",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 6
+      },
+      {
+        "StartPositionTicks": 15000000000,
+        "Name": "章节 6",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 7
+      },
+      {
+        "StartPositionTicks": 18000000000,
+        "Name": "章节 7",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 8
+      },
+      {
+        "StartPositionTicks": 21000000000,
+        "Name": "章节 8",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 9
+      },
+      {
+        "StartPositionTicks": 24000000000,
+        "Name": "章节 9",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 10
+      },
+      {
+        "StartPositionTicks": 27000000000,
+        "Name": "章节 10",
+        "MarkerType": "Chapter",
+        "ChapterIndex": 11
+      }
+    ]
+  }
+]
+```
