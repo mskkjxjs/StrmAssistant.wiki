@@ -8,7 +8,7 @@
 
 ![image](https://github.com/user-attachments/assets/b17bc2a6-368b-4662-91aa-dc25365e9e84)
 
-对于已扫出媒体信息的现有媒体，可运行以下计划任务完成持久化。跟插件设置是否开启持久化无关。
+对于已扫出媒体信息的现有媒体，可运行以下计划任务完成持久化。之上的插件设置是针对扫媒体信息时的持久化处理。
 
 ![image](https://github.com/user-attachments/assets/c529a4b7-50fb-4f7c-a66f-9a62ee21714f)
 
