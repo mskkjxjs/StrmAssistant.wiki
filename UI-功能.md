@@ -12,13 +12,13 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。现提供以下3
 **注意**：
 
 1. 这些都是动态魔改功能，暂不支持ARM平台
-2. 查看缺少的集有官方API，可做进一步自动化
+2. 查看缺少的集有官方API，可做进一步自动化操作。
 
 https://dev.emby.media/reference/RestAPI/TvShowsService/getShowsMissing.html
 ```
 curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpecials=false&IncludeUnaired=false&api_key=dae561d4567c49d2994669596d2e8f01' -H 'accept: application/json'
 ```
-3. 查看缺少的集有官方API，可做进一步自动化操作。
+
 ```
 {"Items":[{"Name":"第 21 集","ServerId":"48a3cda0a9464611901ad10049cfa649","PremiereDate":"0001-01-01T00:00:00.0000000Z","Overview":"　　为了使良工恢复记忆，唤起她与宁采臣的生死情缘，燕赤霞冒死来到阴间，与秋容一起晓之以理，终于感动了宦娘， 答应相助。 这时，吕家张灯结彩准备娶亲，宁采臣则气得灵魂出窃，差点儿不能生还人间。　　为了使良工恢复记忆，唤起她与宁采臣 的生死情缘，燕赤霞冒死来到阴间，与秋容一起晓之以理，终于感动了宦娘，答应相助。 这时，吕家张灯结彩准备娶亲，宁采臣则气得 灵魂出窃，差点儿不能生还人间。","ProductionYear":1,"IndexNumber":21,"ParentIndexNumber":1,"ProviderIds":{"Tmdb":"2849187"},"Type":"Episode","SeriesName":"人鬼情缘","SeriesId":"37111","SeriesPrimaryImageTag":"913e0afab5c41fb73258851c769e9c98","LocationType":"Virtual"},{"Name":"第 22 集","ServerId":"48a3cda0a9464611901ad10049cfa649","PremiereDate":"0001-01-01T00:00:00.0000000Z","Overview":"　　吕家婚宴之夜，宦娘装作良工大闹喜堂，大骂吕子凯。燕赤霞重新作法，魂魄合一，使聂、良合 为一人，恢复记忆。宁采臣与聂小倩幸福地拥在一起，众人皆喜。几乎疯狂的吕子凯前来拼命，与燕赤霞一场恶战，宦娘关键时刻前来相助，杀了吕子凯，与燕赤霞双双升天而去。","ProductionYear":1,"IndexNumber":22,"ParentIndexNumber":1,"ProviderIds":{"Tmdb":"2849188"},"Type":"Episode","SeriesName":"人鬼情缘","SeriesId":"37111","SeriesPrimaryImageTag":"913e0afab5c41fb73258851c769e9c98","LocationType":"Virtual"}],"TotalRecordCount":2}
 ```
@@ -27,7 +27,7 @@ curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpec
 
 1. 复制媒体库
 
-克隆一个配置相同的媒体库，非魔改功能，插件安装后即生效，无需配置。点击复制后刷新页面即可看到复制的媒体库。如果复制菜单项未出现，重启Emby并强制刷新页面，或者多点几次即可。仅Web端可用。并且提供了API，可做进一步自动化操作。
+克隆一个配置相同的媒体库，非魔改功能，插件安装后即生效，无需配置。点击复制后刷新页面即可看到复制的媒体库。如果复制菜单项未出现，重启Emby并强制刷新页面，或者多点几次即可。仅Web端可用。同时提供了API，可做进一步自动化操作。
 
 ```
 curl -X POST 'http://localhost:8096/Library/VirtualFolders/Copy' -H 'X-Emby-Token: dae561d4567c49d2994669596d2e8f01' -H 'accept: application/json' -H 'Content-Type: application/json' -d '{"Id": "35787"}'
