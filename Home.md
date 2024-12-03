@@ -28,9 +28,10 @@ STRM 助手尝试解决Strm使用过程中的一些痛点，让Strm更好用，�
 
 插件通过计划任务实现自动更新，默认周期为每周随机时间点，也可以手工运行立刻更新。更新成功后会有Emby原生提示重启生效。
 
-`dll`的权限和所有者须跟其他插件`dll`一致，否则自动更新可能因无写入权限而失败。
+**注意**：
 
-因GitHub API有限流阈值，如频繁遇到`Forbidden`更新错误或其他网络错误，可手工配置插件目录中的配置文件`configuration\Strm Assistant.json`中的如下配置项。`GitHubToken`用于解决更新检测遇到`Forbidden`的问题，至 https://github.com/settings/tokens 创建一个tokens (classic)，无需任何权限。`GitHubProxy`用于解决一般网络问题。
+1. `dll`的权限和所有者须跟其他插件`dll`一致，否则自动更新可能因无写入权限而失败。
+2. 因GitHub API有限流阈值，如频繁遇到`Forbidden`更新错误或其他网络错误，可手工配置插件目录中的配置文件`configuration\Strm Assistant.json`中的如下配置项。`GitHubToken`用于解决更新检测遇到`Forbidden`的问题，至 https://github.com/settings/tokens 创建一个tokens (classic)，无需任何权限。`GitHubProxy`用于解决一般网络问题。
 
 ```
 "GitHubToken": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
