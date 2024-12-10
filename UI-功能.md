@@ -32,10 +32,168 @@ curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpec
 ```
 curl -X POST 'http://localhost:8096/Library/VirtualFolders/Copy' -H 'X-Emby-Token: dae561d4567c49d2994669596d2e8f01' -H 'accept: application/json' -H 'Content-Type: application/json' -d '{"Id": "35787"}'
 ```
+![image](https://github.com/user-attachments/assets/3b1fc085-cdec-4fdb-aff4-54f06d72d3fa)
 
-![image](https://github.com/user-attachments/assets/db17f3fc-0c36-432b-9d09-8d7080d93b2d)
+2. 删除合集媒体库
 
-2. 优化剧集匹配
+为合集媒体库添加`移除`菜单项功能，如果后悔了可运行以下命令重新创建。
+
+![image](https://github.com/user-attachments/assets/66c2f947-545e-47ee-b086-7bbc5bdb0ee1)
+
+<details>
+<summary>查看创建合集媒体库命令</summary>
+
+```
+curl -X 'POST' \
+  'http://localhost:8096/emby/Library/VirtualFolders?api_key=f38fe0ed6bad4126abf46a1dc63d4666' \
+  -H 'accept: */*' \
+  -H 'Content-Type: application/json' \
+  -d '{
+      "Name": "合集",
+      "Locations": [],
+      "CollectionType": "boxsets",
+      "LibraryOptions": {
+        "EnableArchiveMediaFiles": false,
+        "EnablePhotos": true,
+        "EnableRealtimeMonitor": true,
+        "EnableMarkerDetection": false,
+        "EnableMarkerDetectionDuringLibraryScan": false,
+        "IntroDetectionFingerprintLength": 10,
+        "EnableChapterImageExtraction": false,
+        "ExtractChapterImagesDuringLibraryScan": false,
+        "DownloadImagesInAdvance": true,
+        "CacheImages": false,
+        "PathInfos": [],
+        "IgnoreHiddenFiles": false,
+        "IgnoreFileExtensions": [],
+        "SaveLocalMetadata": true,
+        "SaveMetadataHidden": false,
+        "SaveLocalThumbnailSets": false,
+        "ImportPlaylists": true,
+        "EnableAutomaticSeriesGrouping": true,
+        "ShareEmbeddedMusicAlbumImages": true,
+        "EnableEmbeddedTitles": false,
+        "EnableAudioResume": false,
+        "AutoGenerateChapters": true,
+        "AutomaticRefreshIntervalDays": 0,
+        "PlaceholderMetadataRefreshIntervalDays": 0,
+        "PreferredMetadataLanguage": "",
+        "PreferredImageLanguage": "",
+        "ContentType": "boxsets",
+        "MetadataCountryCode": "",
+        "MetadataSavers": [
+          "Nfo"
+        ],
+        "DisabledLocalMetadataReaders": [],
+        "LocalMetadataReaderOrder": [
+          "Nfo"
+        ],
+        "DisabledLyricsFetchers": [],
+        "SaveLyricsWithMedia": true,
+        "LyricsDownloadMaxAgeDays": 180,
+        "LyricsFetcherOrder": [],
+        "LyricsDownloadLanguages": [],
+        "DisabledSubtitleFetchers": [],
+        "SubtitleFetcherOrder": [],
+        "SkipSubtitlesIfEmbeddedSubtitlesPresent": false,
+        "SkipSubtitlesIfAudioTrackMatches": false,
+        "SubtitleDownloadLanguages": [],
+        "SubtitleDownloadMaxAgeDays": 180,
+        "RequirePerfectSubtitleMatch": true,
+        "SaveSubtitlesWithMedia": true,
+        "ForcedSubtitlesOnly": false,
+        "HearingImpairedSubtitlesOnly": false,
+        "TypeOptions": [
+          {
+            "Type": "BoxSet",
+            "MetadataFetchers": [
+              "TheMovieDb"
+            ],
+            "MetadataFetcherOrder": [
+              "TheMovieDb"
+            ],
+            "ImageFetchers": [
+              "FanArt",
+              "TheMovieDb",
+              "Dynamic Image Provider"
+            ],
+            "ImageFetcherOrder": [
+              "FanArt",
+              "TheMovieDb",
+              "Dynamic Image Provider"
+            ],
+            "ImageOptions": [
+              {
+                "Type": "Primary",
+                "Limit": 1,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Art",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "BoxRear",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Banner",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Box",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Disc",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Logo",
+                "Limit": 1,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Menu",
+                "Limit": 0,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Thumb",
+                "Limit": 1,
+                "MinWidth": 0
+              },
+              {
+                "Type": "Backdrop",
+                "Limit": 1,
+                "MinWidth": 1280
+              }
+            ]
+          }
+        ],
+        "CollapseSingleItemFolders": true,
+        "EnableAdultMetadata": false,
+        "ImportCollections": false,
+        "MinCollectionItems": 2,
+        "MinResumePct": 5,
+        "MaxResumePct": 90,
+        "MinResumeDurationSeconds": 120,
+        "ThumbnailImagesIntervalSeconds": -1,
+        "SampleIgnoreSize": 314572800
+      }
+}'
+```
+
+</details>
+
+参考方法来自 https://emby.media/community/index.php?/topic/127031-createrestore-collections-library-on-new-install/
+
+3. 优化剧集匹配
 
 动态移除以下剧集匹配正则，否则如下2个片名会被解析为`2022`季，导致元数据匹配失败。移除后会被匹配为只有集编号，然后默认匹配元数据的第1季。
 
