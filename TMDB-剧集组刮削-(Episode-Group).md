@@ -1,0 +1,35 @@
+### 用途
+
+同一部电视节目在不同的地区或不同的发行渠道，会因剪辑或内容的增删产生不同的季集。`TMDB`的解决方案就是剧集组，每一个剧集组可以对所有集（包括特别篇中的）进行重组来管理。当获得的片源不符合默认的季集，只有利用指定的剧集组刮削才能获得正确的元数据和图片。
+
+### 使用
+
+1. 以纸房子为例 https://www.themoviedb.org/tv/71446-la-casa-de-papel 默认为3季，同时提供了6个额外的剧集组
+
+![image](https://github.com/user-attachments/assets/b2b7c7c1-6fd3-4e0a-b47b-476ba8807686)
+
+2. 以下是NF发行的5季48集的版本，符合这个剧集组`Parts (edited version) (数字)` https://www.themoviedb.org/tv/71446-la-casa-de-papel/episode_group/5eb730dfca7ec6001f7beb51 尾部即为剧集组ID`5eb730dfca7ec6001f7beb51`
+
+![image](https://github.com/user-attachments/assets/855e8682-35f9-4e86-84f0-958c2d802e1d)
+
+3. 元数据增强区域启用`支持剧集组刮削 TMDB`
+
+![image](https://github.com/user-attachments/assets/fdbba4ca-4b5d-4d77-a4ad-f3c9d7ff21f3)
+
+4. 先按默认方式入库，完成后在节目系列上编辑元数据，输入剧集组ID`5eb730dfca7ec6001f7beb51`，保存后选择刷新媒体元数据，覆盖所有元数据且替换现有图像。
+
+![image](https://github.com/user-attachments/assets/860bcf99-5274-45e1-a461-6c9f882dec3b)
+
+### 效果展示
+
+以下为纸房子第5季的刮削结果
+
+![image](https://github.com/user-attachments/assets/b5aade94-6f36-40db-916b-fb67c26c4da5)
+
+### 缓存
+
+插件为任意剧集组实现了2层缓存，第一层为LRU内存缓存最近使用的20个剧集组信息，第二层为文件缓存，6小时内有效，保存在TMDB插件相同的缓存目录中。缓存失效后才会请求TMDB API获取。
+
+比如`C:\Users\admin\AppData\Roaming\Emby-Server\programdata\cache\tmdb-tv\71446`，71446为纸房子的TMDB ID，`5eb730dfca7ec6001f7beb51.json`即为剧集组的json文件缓存。
+
+![image](https://github.com/user-attachments/assets/cbfcd0cb-6b5a-4d82-9ef4-c4daeddd89bb)
