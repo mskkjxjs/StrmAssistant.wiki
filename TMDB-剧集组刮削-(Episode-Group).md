@@ -20,7 +20,7 @@
 
 ![image](https://github.com/user-attachments/assets/860bcf99-5274-45e1-a461-6c9f882dec3b)
 
-### 效果展示
+### 效果
 
 以下为纸房子第5季的刮削结果
 
@@ -28,8 +28,8 @@
 
 ### 缓存
 
-插件为任意剧集组实现了2层缓存，第一层为LRU内存缓存最近使用的20个剧集组信息，第二层为文件缓存，6小时内有效，保存在TMDB插件相同的缓存目录中。缓存失效后才会请求TMDB API获取。
+插件为任意剧集组实现了两层缓存，第一层为LRU内存缓存最近使用的20个剧集组信息，第二层为文件缓存，6小时内有效，保存在TMDB插件相同的缓存目录中。缓存失效后才会请求TMDB API获取。
 
-比如`C:\Users\admin\AppData\Roaming\Emby-Server\programdata\cache\tmdb-tv\71446`，71446为纸房子的TMDB ID，`5eb730dfca7ec6001f7beb51.json`即为剧集组的json文件缓存。
+比如`C:\Users\admin\AppData\Roaming\Emby-Server\programdata\cache\tmdb-tv\71446`这个目录，71446为纸房子的TMDB ID，`5eb730dfca7ec6001f7beb51.json`即为剧集组的json文件缓存。
 
 ![image](https://github.com/user-attachments/assets/cbfcd0cb-6b5a-4d82-9ef4-c4daeddd89bb)
