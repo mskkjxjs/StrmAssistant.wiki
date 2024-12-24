@@ -12,19 +12,28 @@
 
 ![image](https://github.com/user-attachments/assets/855e8682-35f9-4e86-84f0-958c2d802e1d)
 
-3. 元数据增强区域启用`支持剧集组刮削 TMDB`
+3. 元数据增强区域启用`支持剧集组刮削 TMDB`，关于本地剧集组，看[本地剧集组刮削](本地剧集组刮削)
 
-![image](https://github.com/user-attachments/assets/fdbba4ca-4b5d-4d77-a4ad-f3c9d7ff21f3)
+![image](https://github.com/user-attachments/assets/a9f03742-668e-4172-afec-8dd872c9f0ab)
 
 4. 先按默认方式入库，完成后在节目系列上编辑元数据，输入剧集组ID`5eb730dfca7ec6001f7beb51`，保存后选择刷新媒体元数据，覆盖所有元数据且替换现有图像。
 
 ![image](https://github.com/user-attachments/assets/860bcf99-5274-45e1-a461-6c9f882dec3b)
 
+### 说明
+
+1. 媒体库元数据语言为中文时，不会导入英语季标题（保留默认即第 1 季等），如果选了`TMDB`日语备选，会导入中文或日文的季标题。
+2. Emby对季的元数据有自动补全机制。入库后再次刷新缺失的元数据后，发行日期 (PremiereDate) 和年份 (ProductionYear) 会自动取季中所有集的最小值生成，另外还有评分和类型风格 (不过这个信息在集上不一定有)。
+
 ### 效果
 
-以下为纸房子第5季的刮削结果
+1. 以下为纸房子第5季的刮削结果
 
 ![image](https://github.com/user-attachments/assets/b5aade94-6f36-40db-916b-fb67c26c4da5)
+
+2. 以下为物语系列季标题的刮削结果，剧集组为 https://www.themoviedb.org/tv/46195/episode_group/5ad0ec240e0a26303f00d84d
+
+![image](https://github.com/user-attachments/assets/8968559b-744a-4f30-9d0a-5456511c426b)
 
 ### 缓存
 
