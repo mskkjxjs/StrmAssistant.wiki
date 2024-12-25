@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/b3a7565a-c7e7-4de5-85c7-0a657a9386e0)
 
-### 追更原生片头探测
+#### 追更原生片头探测说明
 
 1. 须同时启用`原生片头探测增强`，确保剧集媒体库设置启用了片头标记，选择"作为计划任务"，不要选"作为计划任务及添加媒体时"，避免可能的冲突。
 2. 当追更任务多选时，优先走原生片头探测的任务流程，不在范围内的会进入提取媒体信息的处理队列。
@@ -13,7 +13,7 @@
 
 ![image](https://github.com/user-attachments/assets/5484f903-1c57-445b-aa82-0e38d5681e64)
 
-### 最爱的处理规则:
+#### 最爱的处理规则:
 
 最爱与追更模式分离。`媒体信息提取`和`原生片头探测`有各自的最爱媒体库范围选择。
 
@@ -22,7 +22,7 @@
 3. 某一集加入最爱后，整个剧集被认为最爱，按以上逻辑处理
 4. 追更模式和计划任务同时运行时共享最大线程数
 
-### Favorites Processing Rules:
+#### Favorites Processing Rules:
 
 1. Process once movies or series are added to favorites
 2. Process once new items related to favorites are added
