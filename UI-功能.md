@@ -6,8 +6,9 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。现提供以下3
 2. 对于缺少元数据匹配的剧集集标题自动补全显示，与Plex一致，效果如下展示
 3. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`
 4. 首位管理员的自定义媒体库排序作用于所有用户
+5. 避免扫库时自动创建合集媒体库，搭配删除合集媒体库使用
 
-![image](https://github.com/user-attachments/assets/d1ea8b41-cc28-4ef3-a585-e8acb0405b8e)
+![image](https://github.com/user-attachments/assets/7c1f2adb-fb73-4f4f-b0a6-e7aee0907863)
 
 **注意**：
 
