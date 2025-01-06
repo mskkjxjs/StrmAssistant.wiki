@@ -20,11 +20,14 @@
 
 ![image](https://github.com/user-attachments/assets/860bcf99-5274-45e1-a461-6c9f882dec3b)
 
+5. 如果没有符合的剧集组怎么办？支持外部源，json文件格式参考[本地剧集组刮削](本地剧集组刮削)
+
+![image](https://github.com/user-attachments/assets/30c2c370-122f-4f60-bd1f-8e1c2c184afe)
+
 ### 说明
 
 1. 媒体库元数据语言为中文时，不会导入英语季标题（保留默认即第 1 季等），如果选了`TMDB`日语备选，除了中文也会导入日文的季标题。
 2. Emby对季的元数据有自动补全机制。入库后再次刷新缺失的元数据后，发行日期 (PremiereDate) 和年份 (ProductionYear) 会自动取季中所有集的最小值生成。
-3. 如果没有符合的剧集组怎么办？请看[本地剧集组刮削](本地剧集组刮削)
 
 ### 效果
 
