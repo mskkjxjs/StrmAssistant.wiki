@@ -9,6 +9,8 @@
 1. 计划任务全扫选择范围内的媒体库，扫完就完事了，有媒体信息的不会重复扫。默认需要手工运行，可以自己添加计划运行的周期。
 2. 另外一种是追更模式，电影洗版或者剧集有更新时会自动提取媒体信息，按需扫节省流量。
 
+**注意**：默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
+
 ### 独占模式
 
 为了便于软链接和直连方案屏蔽`ffprobe`和`ffmpeg`，插件提供了独占模式。打开后，Emby入库或刷新元数据时会自动禁用`ffprobe`和`ffmpeg`，类似Strm的效果。然后通过本插件的计划任务或追更模式多线程提取媒体信息或视频截图。独占模式会给播放请求放行。
