@@ -1,16 +1,13 @@
-1. 通过Emby即非本插件刷新元数据，会导致Strm已有的视频信息丢失，片头片尾标记失效。这属于Emby的已知问题或设计如此，以下帖子均反馈过此问题。如果扫库后已有视频信息丢失，建议关闭元数据保存`nfo`选项。
+1. 通过Emby即非本插件刷新元数据，会导致Strm已有的视频信息丢失，片头片尾标记失效。这属于Emby的已知问题或设计如此，以下帖子均反馈过此问题。~~如果扫库后已有视频信息丢失，建议关闭元数据保存`NFO`选项。~~ 启用插件的**独占模式**可避免媒体信息，视频截图以及片头片尾标记丢失。
 
 * https://emby.media/community/index.php?/topic/110725-manually-backup-and-restore-media-info-for-strm-files/
 * https://emby.media/community/index.php?/topic/110525-plugin-chapter-editor-chapterapi/page/3/#comment-1166591
 
-![image](https://github.com/user-attachments/assets/27b6021c-8134-4288-a155-cab0f0d08486)
-
-打开**独占模式**可避免媒体信息，视频截图以及片头片尾标记丢失
 ![image](https://github.com/user-attachments/assets/c01b28b6-f7c8-4be4-b39b-b395f1fcf6b1)
 
 2. 所有魔改功能暂不支持`ARM`平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
 
-3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖安装`Emby`套件版，以下是错误日志。经网友确认换用Emby Docker版问题解决，另外可参考 https://github.com/sjtuross/StrmAssistant/issues/6 或 https://imnks.com/11166.html 尝试解决。
+3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志，Docker版无此问题。因群晖系统限制，**每次重启后须运行`sudo mount -o remount,exec /tmp`后插件的魔改功能才能启用**，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 和 https://imnks.com/11166.html 尝试解决。
 
 ```
 2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
@@ -21,7 +18,7 @@
    at StrmAssistant.EnableImageCapture.PatchResourcePool()
 ```
 
-4. 某些封装不规范或者损坏的视频Emby无法提取媒体信息，这会导致计划任务重复处理。
+4. 某些封装不规范，或者编码特殊，或者损坏的视频，Emby的ffprobe无法提取媒体信息，这会导致计划任务重复处理。
 
 5. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。另外一种可能是内存太小，有网友在1GB内存系统中遇到此问题，增加到2GB问题消失。
 
