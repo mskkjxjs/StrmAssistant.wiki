@@ -20,7 +20,7 @@
 
 ![image](https://github.com/user-attachments/assets/860bcf99-5274-45e1-a461-6c9f882dec3b)
 
-5. 如果没有符合的剧集组怎么办？支持外部源，json文件格式参考[本地剧集组刮削](本地剧集组刮削)
+5. 如果没有符合的`TMDB`官方剧集组怎么办？支持外部源剧集组，json文件格式参考[本地剧集组刮削](本地剧集组刮削)
 
 ![image](https://github.com/user-attachments/assets/30c2c370-122f-4f60-bd1f-8e1c2c184afe)
 
