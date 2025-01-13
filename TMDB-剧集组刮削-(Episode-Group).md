@@ -24,6 +24,10 @@
 
 ![image](https://github.com/user-attachments/assets/30c2c370-122f-4f60-bd1f-8e1c2c184afe)
 
+6. 查看缺少的集支持基于剧集组
+
+![image](https://github.com/user-attachments/assets/912b171a-df2d-4770-bbc5-7c7f9ccd3e0f)
+
 ### 说明
 
 1. 媒体库元数据语言为中文时，不会导入英语季标题（保留默认即第 1 季等），如果选了`TMDB`日语备选，除了中文也会导入日文的季标题。
