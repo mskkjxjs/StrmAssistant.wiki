@@ -1,11 +1,11 @@
 ## 通用
 - [安装和更新](Home)
 - [中文搜索增强](中文搜索增强)
-- [变相多线程入库](变相多线程入库)
 - [通知系统 (Notification)](通知系统-(Notification))
 - [已知问题 (Known Issue)](已知问题-(Known-Issue))
 
 ## [媒体信息提取](媒体信息提取-(MediaInfo-Extract))
+- [变相多线程入库](变相多线程入库)
 - [追更模式 (Catch‐up Mode)](追更模式-(Catch‐up-Mode))
 - [视频截图预览增强](视频截图预览增强)
 - [独占媒体信息提取 (Exclusive Extract)](独占媒体信息提取-(Exclusive-Extract))
