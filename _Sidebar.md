@@ -16,9 +16,9 @@
 - [自定义 TMDB 备选语言](自定义-TMDB-备选语言)
 - [中文演员 (Chinese Actor)](中文演员-(Chinese-Actor))
 - [原语言海报 (Original Poster)](原语言海报--(Original-Poster))
+- [拼音首字母排序](拼音首字母排序)
 - [TMDB 剧集组刮削 (Episode Group)](TMDB-剧集组刮削-(Episode-Group))
 - [本地剧集组刮削](本地剧集组刮削)
-- [拼音首字母排序](拼音首字母排序)
 
 ## 片头片尾探测
 - [片头探测 ‐ 原生增强](片头探测-‐-原生增强)
