@@ -18,7 +18,7 @@
 
 **注意**：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
 
-![image](https://github.com/user-attachments/assets/437f2d76-3adb-45a7-8949-13402d35c880)
+![image](https://github.com/user-attachments/assets/9447a749-b8da-45d8-8ac4-b4b3ea7e9784)
 
 3. 魔改支持从`Nfo`导入演员头像链接（如下`thumb`标签），这是Emby默认不加载纯`Nfo`元数据演员头像的根本原因，没有链接只能运行刷新演员计划任务。
 
