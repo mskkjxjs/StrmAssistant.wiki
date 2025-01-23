@@ -1,6 +1,11 @@
-支持2个自定义事件，可以搭配任意接收方使用，比如tg, discord, webhook等等。
+1. 按电视节目分组的新增和删除通知中添加集信息
 
-1. 最爱有更新
-2. 片头片尾已更新
+![image](https://github.com/user-attachments/assets/5d40789f-aa66-469c-8fc5-b72a10a54be7)
 
-![image](https://github.com/user-attachments/assets/e50b9e47-bad9-48ba-a8fa-0d1c74a8108c)
+以下为tg通知示范，支持任意通知接收方，比如webhook等
+
+![image](https://github.com/user-attachments/assets/bfe5ee88-44b6-4d00-8eb2-2306b61bc5a4)
+
+2. 另外支持2个自定义事件，可搭配任意接收方使用，比如tg, discord, webhook等。
+
+![image](https://github.com/user-attachments/assets/e296fcde-0fc9-4458-b6c8-983bb70676fc)
