@@ -1,5 +1,7 @@
 1. 按电视节目分组的新增和删除通知中添加集信息
 
+![image](https://github.com/user-attachments/assets/6d0442e7-5a45-489d-adb7-baa88caed796)
+
 ![image](https://github.com/user-attachments/assets/5d40789f-aa66-469c-8fc5-b72a10a54be7)
 
 以下为tg通知示范，支持任意通知接收方，比如webhook等
