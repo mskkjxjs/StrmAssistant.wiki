@@ -34,3 +34,8 @@
 ![image](https://github.com/user-attachments/assets/6bee4d88-d30e-4b92-b1f5-cd4ec6ae614a)
 ![image](https://github.com/user-attachments/assets/9b19df1c-0746-4b06-b1ba-3943507373fc)
 ![image](https://github.com/user-attachments/assets/94593c8b-7456-44b7-94a5-334fe5d9bc3a)
+
+解锁支持含语言的背景图（剧照），官方默认是刮削不到这个片的这个图的。
+
+![image](https://github.com/user-attachments/assets/5b032d54-b9ba-42ab-a355-75914154d14c)
+![image](https://github.com/user-attachments/assets/aa507285-b24f-45be-b229-dfb9085b6f50)
