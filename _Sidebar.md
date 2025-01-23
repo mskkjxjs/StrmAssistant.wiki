@@ -2,7 +2,7 @@
 - [安装和更新](Home)
 - [中文搜索增强](中文搜索增强)
 - [追更模式 (Catch‐up Mode)](追更模式-(Catch‐up-Mode))
-- [通知系统 (Notification)](通知系统-(Notification))
+- [通知系统增强 (Notification)](通知系统增强-(Notification))
 - [已知问题 (Known Issue)](已知问题-(Known-Issue))
 
 ## [媒体信息提取](媒体信息提取-(MediaInfo-Extract))
