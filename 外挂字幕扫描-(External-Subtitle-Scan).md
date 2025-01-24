@@ -2,4 +2,4 @@
 
 ![image](https://github.com/user-attachments/assets/ad0aab79-3fd7-470e-8080-334c769524a8)
 
-另外，当启用独占模式时，扫库会屏蔽`ffprobe`和`ffmpeg`，但会自动对外挂字幕做变更检测，并在最多30秒内更新。
+另外，当启用独占模式时，扫库会屏蔽`ffprobe`和`ffmpeg`，但会自动对外挂字幕做变更检测。
