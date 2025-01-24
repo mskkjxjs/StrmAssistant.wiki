@@ -9,6 +9,8 @@
 1. 计划任务全扫选择范围内的媒体库，扫完就完事了，有媒体信息的不会重复扫。默认需要手工运行，可以自己添加计划运行的周期。
 2. 另外一种是追更模式，电影洗版或者剧集有更新时会自动提取媒体信息，按需扫节省流量。
 
+![image](https://github.com/user-attachments/assets/780fe246-6e1a-4b51-94b8-9736fbe89bad)
+
 **注意**：默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
 
 ### 独占模式
@@ -18,7 +20,5 @@
 ![image](https://github.com/user-attachments/assets/88b31904-5cb4-4f64-9668-5f589467d0b3)
 
 如果同时搭配追更模式使用，相当于取代了Emby默认单线程入库流程为多线程。
-
-![image](https://github.com/user-attachments/assets/09040cf8-d949-4ffe-9db6-8200cbb32c75)
 
 另外，计划任务提取媒体信息时，单任务超时时间会自动用设置的线程数乘以Emby默认的60秒，避免多线程情况下单任务超时导致有些片扫不出来。
