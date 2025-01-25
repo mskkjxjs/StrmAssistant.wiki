@@ -40,6 +40,6 @@ curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpec
 
 ![image](https://github.com/user-attachments/assets/de21edc0-eb73-451a-b4c0-360f10834049)
 
-查看缺少的集来自`TMDB`
+查看缺少的集来自`TMDB`，支持基于剧集组
 
 ![image](https://github.com/user-attachments/assets/97f6c0c3-1566-493f-afe5-24d829ba5fe3)
