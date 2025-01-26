@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/5d40789f-aa66-469c-8fc5-b72a10a54be7)
 
-以下为tg通知示范，支持任意通知接收方，比如webhook等
+以下为tg通知示范，支持任意通知接收方，比如webhook等。**开发者约定**：季集信息只会在`description`第一行显示，多季的集信息以`/`分隔。
 
 ![image](https://github.com/user-attachments/assets/bfe5ee88-44b6-4d00-8eb2-2306b61bc5a4)
 
