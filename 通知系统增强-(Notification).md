@@ -8,6 +8,8 @@
 
 ![image](https://github.com/user-attachments/assets/bfe5ee88-44b6-4d00-8eb2-2306b61bc5a4)
 
+**注意**：这是一个动态魔改功能，暂不支持`ARM`平台
+
 2. 另外支持2个自定义事件，可搭配任意接收方使用，比如tg, discord, webhook等。
 
 ![image](https://github.com/user-attachments/assets/e296fcde-0fc9-4458-b6c8-983bb70676fc)
