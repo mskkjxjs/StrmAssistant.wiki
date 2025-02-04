@@ -13,12 +13,13 @@
 - [外挂字幕扫描 (External Subtitle Scan)](外挂字幕扫描-(External-Subtitle-Scan))
 
 ## 元数据增强
-- [自定义 TMDB 备选语言](自定义-TMDB-备选语言)
+- [自定义备选语言](自定义备选语言)
 - [中文演员 (Chinese Actor)](中文演员-(Chinese-Actor))
 - [原语言海报 (Original Poster)](原语言海报--(Original-Poster))
 - [拼音首字母排序](拼音首字母排序)
 - [TMDB 剧集组刮削 (Episode Group)](TMDB-剧集组刮削-(Episode-Group))
 - [本地剧集组刮削](本地剧集组刮削)
+- [替代 TMDB 配置](替代-TMDB-配置)
 
 ## 片头片尾探测
 - [片头探测 ‐ 原生增强](片头探测-‐-原生增强)
@@ -28,5 +29,5 @@
 - [自动合并同目录多版本](自动合并同目录多版本)
 - [通知系统增强 (Notification)](通知系统增强-(Notification))
 - [复制媒体库](复制媒体库)
-- [删除合集媒体库](删除合集媒体库)
+- [隐藏合集媒体库](隐藏合集媒体库)
 - [UI 功能](UI-功能)
