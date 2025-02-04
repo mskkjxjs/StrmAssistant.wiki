@@ -10,6 +10,7 @@
 
 1. Emby最低版本要求 `4.8.5.0`
 2. 群晖套件安装参考矿神的文章 https://imnks.com/11166.html
+3. Lite版说明看 https://github.com/sjtuross/StrmAssistant/issues/62
 
 ### 更新
 
@@ -35,10 +36,6 @@ win
 ```
 Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant:" }
 ```
-
-### 注意
-
-如果有安装`InfuseSync`这个插件，建议删除。这个插件有线程安全的Bug，在某些CPU平台多线程提取媒体信息的时候会造成Emby崩溃，已知问题里有详细信息。其实现在Infuse连Emby都用直连模式了，这个插件没用了。
 
 ### Purpose
 
