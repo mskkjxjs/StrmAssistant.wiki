@@ -4,11 +4,12 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。
 
 1. 电影剧集页面按偏好隐藏演职人员，非删除，仍可搜索，支持隐藏`无头像人员`或`仅显示演员`
 2. 对于缺少元数据匹配的剧集集标题自动补全显示，与Plex一致，效果如下展示
-3. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`，支持基于剧集组
-4. 首位管理员的自定义媒体库排序作用于所有用户
-5. 避免扫库时自动创建合集媒体库，搭配删除合集媒体库使用
+3. 美化分集标题显示，效果如下展示
+4. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`，支持基于剧集组
+5. 首位管理员的自定义媒体库排序作用于所有用户
+6. 实现用户界面隐藏合集媒体库，非删除
 
-![image](https://github.com/user-attachments/assets/6e5be014-803c-4127-a777-902b21659247)
+![image](https://github.com/user-attachments/assets/7370d29f-057f-47e7-92da-722a5d336a89)
 
 **注意**：
 
@@ -43,3 +44,8 @@ curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpec
 查看缺少的集来自`TMDB`，支持基于剧集组
 
 ![image](https://github.com/user-attachments/assets/97f6c0c3-1566-493f-afe5-24d829ba5fe3)
+
+分集若为上下集时，附加部分标题显示为`下部分`，若多集则显示为`第X部分`
+
+![image](https://github.com/user-attachments/assets/cb39e89e-2f6e-425e-840f-56ae06ee2b16)
+![image](https://github.com/user-attachments/assets/23989bf0-82bb-4a32-a5c9-a6ff54cbaa7b)
