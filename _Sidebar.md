@@ -28,7 +28,7 @@
 ## 体验增强
 - [自动合并多版本](自动合并多版本)
 - [通知系统增强 (Notification)](通知系统增强-(Notification))
-- [深度删除 (Deep Delete)]深度删除-(Deep-Delete)
+- [深度删除 (Deep Delete)](深度删除-(Deep-Delete))
 - [隐藏合集媒体库](隐藏合集媒体库)
 - [复制媒体库](复制媒体库)
 - [UI 功能](UI-功能)
