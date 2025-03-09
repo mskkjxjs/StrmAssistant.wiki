@@ -7,7 +7,8 @@
 
 ## [媒体信息提取](媒体信息提取-(MediaInfo-Extract))
 - [变相多线程入库](变相多线程入库)
-- [视频截图预览增强](视频截图预览增强)
+- [视频截图增强 (Image Capture)](视频截图增强-(Image-Capture))
+- [视频预览缩略图增强 (Video Thumbnail)](视频预览缩略图增强-(Video-Thumbnail))
 - [独占媒体信息提取 (Exclusive Extract)](独占媒体信息提取-(Exclusive-Extract))
 - [媒体信息持久化 (MediaInfo Persist)](媒体信息持久化-(MediaInfo-Persist))
 - [外挂字幕扫描 (External Subtitle Scan)](外挂字幕扫描-(External-Subtitle-Scan))
