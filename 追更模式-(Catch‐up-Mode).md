@@ -11,7 +11,7 @@
 3. 6小时内刷新过的剧集不会重复刷新
 4. 刮削器API返回的数据相对于网站可能会有延迟，因此结果未必跟网站一致
 
-![image](https://github.com/user-attachments/assets/ac008e49-680e-45c9-bfbe-f06651f3b539)
+![image](https://github.com/user-attachments/assets/c5fc2307-df9f-4caf-884f-c87c12e7c543)
 
 #### 追更原生片头探测说明
 
