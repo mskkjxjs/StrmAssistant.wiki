@@ -1,0 +1,42 @@
+### 用途
+
+魔改支持Strm多线程视频截图，跳过内嵌封面。支持自定义视频截图位置，基于时长的百分比。
+
+![image](https://github.com/user-attachments/assets/6edceee3-d3a3-4701-82a0-e7631e1ae195)
+
+### 说明
+
+媒体库设置上启用`Image Capture`，提取媒体信息的计划任务或追更模式会查找缺失封面元数据的视频，然后多线程提交任务给Emby批量做视频截图，截图处理逻辑完全是Emby原生。
+
+![image](https://github.com/user-attachments/assets/b10e9a3f-87c9-4b12-bbf7-076c4faea82d)
+
+临时开启独占模式可选功能控制`尽可能全放行`，可实现单独为某剧集截图。刷新媒体元数据选择替换现有图像即可。
+
+小知识：Emby的视频截图是在选中的某一秒内截取24帧，然后挑选最静态的一张图片，所以看上去像照片特写。而mp的ffmpeg插件和tmm都是直接截某一帧，不少是动态模糊的，效果不够生动。
+
+### 注意
+
+1. 解锁Strm视频截图是一个魔改功能，暂不支持ARM平台
+2. 主线程数修改后需重启Emby才会对FFmpeg生效
+3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
+
+### 效果
+
+1. 之前有些片子截不出来或者截出广告是因为Emby优先导出内嵌图片造成的。插件魔改跳过了内嵌图片，速度反而更快。效果如图。
+
+<img width="557" alt="2A" src="https://github.com/user-attachments/assets/5442518c-c082-451b-a70b-9c898bf5e7f8">
+<img width="581" alt="2B" src="https://github.com/user-attachments/assets/b94344c9-2459-479e-8e2e-9e80991176ec">
+
+<img width="629" alt="1A" src="https://github.com/user-attachments/assets/b3014c5a-d960-462a-80ed-94073c524f0e">
+<img width="652" alt="1B" src="https://github.com/user-attachments/assets/e339caa3-ebc7-4f0a-9ea2-c5744ffb41d3">
+
+2. 自定义视频截图位置从10改为50后，避免截到片头固定画面
+
+![image](https://github.com/user-attachments/assets/2cf4c244-69c6-47ad-9faf-ede8106974c0)
+![image](https://github.com/user-attachments/assets/2401fdd6-9574-405e-b055-1143d095f515)
+
+### Image capture enhanced
+
+Support image capture for Strm. Skip embedded image for both Strm and Non-Strm videos.
+
+Enable `Image Capture` in library settings. For videos without primary image, MediaInfo Extract will submit multi-thread tasks to Emby to capture images.
