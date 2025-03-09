@@ -1,6 +1,6 @@
 ### 用途
 
-魔改支持Strm多线程视频截图，跳过内嵌封面。支持自定义视频截图位置，基于时长的百分比。
+多线程视频截图，解锁支持Strm，跳过内嵌封面。支持自定义视频截图位置，基于时长的百分比。
 
 ![image](https://github.com/user-attachments/assets/6edceee3-d3a3-4701-82a0-e7631e1ae195)
 
