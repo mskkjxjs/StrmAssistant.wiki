@@ -16,7 +16,11 @@
 
 ![image](https://github.com/user-attachments/assets/cfd82c61-d1ee-4d73-9aa5-2d92c86e15ed)
 
-**注意**：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
+**注意**：
+
+1. 配置文件`Strm Assistant_MetadataEnhanceOptions.json`中`RefreshPersonMode`可调整刷新策略。默认值为`Default`，不扫30天内刷新或保存过的，`FullRefresh`无视刷新时间全量扫，`NoAdult`不更新"成人"演员信息。比如：`"RefreshPersonMode": "FullRefresh,NoAdult"`代表全量扫但不更新成人演员。
+
+2. 演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
 
 ![image](https://github.com/user-attachments/assets/9447a749-b8da-45d8-8ac4-b4b3ea7e9784)
 
