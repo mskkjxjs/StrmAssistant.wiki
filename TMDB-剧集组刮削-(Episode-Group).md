@@ -40,9 +40,9 @@
 
 ![image](https://github.com/user-attachments/assets/b5aade94-6f36-40db-916b-fb67c26c4da5)
 
-2. 以下为物语系列季标题的刮削结果，剧集组为 https://www.themoviedb.org/tv/46195/episode_group/5ad0ec240e0a26303f00d84d
+2. 以下为物语系列季标题和季海报的刮削结果，剧集组为 https://www.themoviedb.org/tv/46195/episode_group/5ad0ec240e0a26303f00d84d
 
-![image](https://github.com/user-attachments/assets/8968559b-744a-4f30-9d0a-5456511c426b)
+![image](https://github.com/user-attachments/assets/2db9e582-bbe0-45a2-8be7-e18ead573cb1)
 
 ### 缓存
 
