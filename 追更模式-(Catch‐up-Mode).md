@@ -13,7 +13,7 @@
 
 ![image](https://github.com/user-attachments/assets/c5fc2307-df9f-4caf-884f-c87c12e7c543)
 
-**注意**：计划任务默认扫首播日期在365天内的剧集，在配置文件`Strm Assistant_MetadataEnhanceOptions.json`中可调整，比如`"EpisodeRefreshLookBackDays": 60`，代表扫首播日期在60天内的剧集。
+**注意**：计划任务默认扫首播日期在365天内的剧集，在配置文件`Strm Assistant_MetadataEnhanceOptions.json`中可调整，比如`"EpisodeRefreshLookBackDays": 60`，代表扫首播日期在60天内的剧集。另外，`"EpisodeRefreshNonChineseOverview": true`可包含简介非中文的剧集。
 
 #### 追更原生片头探测说明
 
