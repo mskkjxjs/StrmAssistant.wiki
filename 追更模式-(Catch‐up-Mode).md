@@ -8,12 +8,15 @@
 
 1. 新入库的剧集触发刷新同季其他无简介或无图的各集的元数据
 2. 新入库的以及需刷新的剧集的首播日期`Premiere Date`限制在90天内，此范围外的或者最后一集或者无首播日期的只能使用计划任务
-3. 6小时内刷新过的剧集不会重复刷新
-4. 刮削器API返回的数据相对于网站可能会有延迟，因此结果未必跟网站一致
+3. 计划任务默认扫首播日期在365天内或无首播日期的剧集，在配置文件`Strm Assistant_MetadataEnhanceOptions.json`中可调整回溯天数，比如`"EpisodeRefreshLookBackDays": 60`，代表扫首播日期在60天内的剧集。
 
 ![image](https://github.com/user-attachments/assets/c5fc2307-df9f-4caf-884f-c87c12e7c543)
 
-**注意**：计划任务默认扫首播日期在365天内的剧集，在配置文件`Strm Assistant_MetadataEnhanceOptions.json`中可调整，元数据增强保存一次会生成默认设置。比如`"EpisodeRefreshLookBackDays": 60`，代表扫首播日期在60天内的剧集。另外，`"EpisodeRefreshNonChineseOverview": true`可包含简介非中文的剧集。
+4. 元数据增强设置界面可选择剧集元数据刷新的范围
+
+![image](https://github.com/user-attachments/assets/ce5233e4-f14e-4475-be03-a4d14176c58b)
+
+5. **注意**：刮削器API返回的数据相对于网站可能会有延迟，因此结果未必跟网站一致
 
 #### 追更原生片头探测说明
 
