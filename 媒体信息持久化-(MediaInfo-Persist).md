@@ -2,7 +2,7 @@
 
 重新建库或者媒体库路径变化后，只能重扫媒体信息，带来不必要的流量和时间浪费。媒体信息持久化可以把提取的媒体信息保存一份至`json`文件，存于媒体文件同目录或指定根目录下，将来可用于恢复。
 
-![image](https://github.com/user-attachments/assets/23627225-9eb9-4ba8-a30b-731376cb8627)
+![image](https://github.com/user-attachments/assets/4f72ff62-5f2f-4cf3-add2-76ab65fed47f)
 
 ### 生成
 
