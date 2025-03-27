@@ -1,4 +1,4 @@
-为了便于软链接和直连方案屏蔽`ffprobe`和`ffmpeg`，插件提供了独占模式。打开后，Emby入库或刷新元数据时会自动禁用`ffprobe`和`ffmpeg`，类似Strm的效果。然后通过本插件的计划任务或追更模式多线程提取媒体信息或视频截图。播放请求以及Emby原生片头检测任务会自动放行。
+为了便于软链接和直连方案屏蔽`ffprobe`和`ffmpeg`，为了保护Strm媒体信息被刷掉，插件提供了独占模式。打开后，Emby入库或刷新元数据时会自动禁用`ffprobe`和`ffmpeg`，类似Strm的效果。然后通过本插件的计划任务或追更模式多线程提取媒体信息或视频截图。播放请求以及Emby原生片头检测任务会自动放行。
 
 ![image](https://github.com/user-attachments/assets/88b31904-5cb4-4f64-9668-5f589467d0b3)
 
