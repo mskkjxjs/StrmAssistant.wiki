@@ -4,3 +4,6 @@
 
 ![image](https://github.com/user-attachments/assets/26aa332d-65e2-4a6f-87a7-a08dc869db81)
 
+### 隐藏功能
+
+启用替代tmdb配置后，全局启用http gzip，刮削api流量可减半，仅4.9.0.37及之后有效。
