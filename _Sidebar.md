@@ -16,10 +16,11 @@
 ## 元数据增强
 - [自定义刮削备选语言](自定义刮削备选语言)
 - [中文演员 (Chinese Actor)](中文演员-(Chinese-Actor))
-- [原语言海报 (Original Poster)](原语言海报--(Original-Poster))
+- [原语言海报 (Original Poster)](原语言海报-(Original-Poster))
 - [拼音首字母排序](拼音首字母排序)
 - [TMDB 剧集组刮削 (Episode Group)](TMDB-剧集组刮削-(Episode-Group))
 - [本地剧集组刮削](本地剧集组刮削)
+- [剧集元数据刷新 (Episode Refresh)](剧集元数据刷新-(Episode-Refresh))
 - [替代 TMDB 配置](替代-TMDB-配置)
 
 ## 片头片尾探测
