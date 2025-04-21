@@ -12,6 +12,7 @@
 - [独占媒体信息提取 (Exclusive Extract)](独占媒体信息提取-(Exclusive-Extract))
 - [媒体信息持久化 (MediaInfo Persist)](媒体信息持久化-(MediaInfo-Persist))
 - [外挂字幕扫描 (External Subtitle Scan)](外挂字幕扫描-(External-Subtitle-Scan))
+- [提取 ISO 媒体信息](提取-ISO-媒体信息)
 
 ## 元数据增强
 - [自定义刮削备选语言](自定义刮削备选语言)
