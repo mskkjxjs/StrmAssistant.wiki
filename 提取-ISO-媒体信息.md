@@ -20,5 +20,3 @@ Emby原生播放器不支持播放原盘，提取ISO的媒体信息仅仅是获�
 2. 插件媒体信息提取的设置页中选择该ffprobe，然后保存。此自定义ffprobe仅用于提取ISO的媒体信息，其他类型的媒体以及Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
 
 ![image](https://github.com/user-attachments/assets/ef88ac88-6f07-4187-8284-758ab336bf10)
-
-3. 按常规方式提取媒体信息即可
