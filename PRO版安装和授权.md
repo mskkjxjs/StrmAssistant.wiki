@@ -3,7 +3,7 @@
 1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
 2. 授权文件放入`plugins/configurations`目录中
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
-4. 若有则删除社区版文件`StrmAssistant.dll`，插件配置可重用
+4. 若有须删除社区版文件`StrmAssistant.dll`，插件配置可重用
 5. 重启Emby至插件页面检查版本和设置
 6. 其他注意事项以及更新，请参看社区版的[安装和更新](Home)
 
