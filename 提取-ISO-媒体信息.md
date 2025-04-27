@@ -19,7 +19,7 @@ Emby原生播放器不支持播放原盘，提取ISO的媒体信息仅仅是获�
 
     1. 通用静态版，适用于所有docker镜像，比如`emby/embyserver`, `amilys/embyserver`, `linuxserver/emby`，可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffprobe 下载，出处来自 https://github.com/wader/static-ffmpeg
 
-    2. 借用 [jellyfin-ffmpeg](https://github.com/jellyfin/jellyfin-ffmpeg/releases) 项目发布的二进制，下载解压`jellyfin-ffmpeg_7.1.1-1_portable_linux64-gpl.tar.xz`获取ffprobe，但此ffprobe依赖`glibc`C语音库，可用于`linuxserver/emby`镜像，但不适用于`musl`C语言库的镜像，比如官方镜像`emby/embyserver`
+    2. 借用 [jellyfin-ffmpeg](https://github.com/jellyfin/jellyfin-ffmpeg/releases) 项目发布的二进制，下载解压`jellyfin-ffmpeg_7.1.1-1_portable_linux64-gpl.tar.xz`获取ffprobe，但此ffprobe依赖`glibc`C语言库，可用于`linuxserver/emby`镜像，但不适用于`musl`C语言库的镜像，比如官方镜像`emby/embyserver`
 
 2. ffprobe放入Emby的`config/bin`目录中（bin目录自己创建）并赋予可执行权限（建议755）
 
