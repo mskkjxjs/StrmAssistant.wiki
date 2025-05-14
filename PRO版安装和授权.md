@@ -3,9 +3,11 @@
 1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
 2. 授权文件放入`plugins/configurations`目录中
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
-4. 若有须删除社区版文件`StrmAssistant.dll`，插件配置可重用
+4. 如果存在，必须删除社区版`StrmAssistant.dll`，原有插件配置可重用
 5. 重启Emby至插件页面检查版本和设置
-6. 其他注意事项以及更新，请参看社区版的[安装和更新](Home)
+6. 常规注意事项以及更新，请参看社区版的[安装和更新](Home)
+
+**注意**：`amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.dll) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
 
 ### 关于授权
 
@@ -15,5 +17,6 @@
 {"LocalAddresses":[],"RemoteAddresses":[],"ServerName":"EMBY-PCGAME","Version":"4.9.0.50","Id":"48a3cda0a9464611901ad10049cfa649"}
 ```
 
-2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致
-3. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响
+2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件不可修改。
+3. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可，它是唯一的。多个Emby安装实例不可重复，有黑名单机制作废授权。
+
