@@ -14,7 +14,7 @@
 
 2. 运行以下计划任务，会同步更新媒体库中所有演员信息为`TMDB`最新的，删除重复的演员（之后再刷新元数据即会再次出现），尝试从别名`also_known_as`获取中文并做繁简转换，以及为不显示头像的演员刷出头像。此功能共用次线程数。
 
-![image](https://github.com/user-attachments/assets/cfd82c61-d1ee-4d73-9aa5-2d92c86e15ed)
+![image](https://github.com/user-attachments/assets/2edef5d2-0e5a-4959-8d9d-0246ddeb5d47)
 
 **注意**：
 
