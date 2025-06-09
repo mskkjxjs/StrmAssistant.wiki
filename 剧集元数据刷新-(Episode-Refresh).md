@@ -23,4 +23,4 @@
 
 `"EpisodeRefreshOptionScope": "NoOverview,NoImage,NonChineseOverview,DefaultEpisodeName,ReplaceCapturedImage"`
 
-![image](https://github.com/user-attachments/assets/9f567f3f-8c02-48a9-aa12-fa3143f11c61)
+![image](https://github.com/user-attachments/assets/66bd1c9b-0f59-44d5-ac0c-37896abda9b4)
