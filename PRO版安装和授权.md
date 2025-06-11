@@ -1,6 +1,6 @@
 ### 安装说明
 
-1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
+1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
 2. 授权文件放入`plugins/configurations`目录中
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
 4. 如果存在，必须删除社区版`StrmAssistant.dll`，原有插件配置可重用
@@ -30,3 +30,5 @@
 6. 拼音首字母排序标题对多音字的处理
 7. 自定义本地发现地址，可设置为本地反代地址
 8. 为Strm优化OpenSubtitles搜索和下载字幕
+9. 中文搜索词转换，主要用于语音搜索
+
