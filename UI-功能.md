@@ -8,13 +8,15 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。
 4. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`，支持基于剧集组
 5. 首位管理员的自定义媒体库排序作用于所有用户
 6. 实现用户界面隐藏合集媒体库，非删除
+7. 显示电视节目总集数而非未观看数
 
-![image](https://github.com/user-attachments/assets/7370d29f-057f-47e7-92da-722a5d336a89)
+![image](https://github.com/user-attachments/assets/05008a83-6790-47c3-968e-dd5e529ca045)
 
 **注意**：
 
 1. 这些都是动态魔改功能，暂不支持ARM平台
-2. 查看缺少的集有官方API，可做进一步自动化操作。
+2. 开启"总集数代替未观看数"后，无法在节目和季页面标记或反映所有的集已看完，但不影响每集的状态
+3. 查看缺少的集有官方API，可做进一步自动化操作。
 
 https://dev.emby.media/reference/RestAPI/TvShowsService/getShowsMissing.html
 ```
