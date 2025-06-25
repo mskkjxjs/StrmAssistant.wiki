@@ -10,7 +10,6 @@
 
 1. 如果媒体库设置指定了首选图像下载语言，如左图中文，还是第一优先级，没图才回退原语言。如果要完全原语言海报，此选项留空即可，如右图。
 2. 入库时本地海报优先级更高，有了就不会去刮削原语言海报了。
-3. 这是一个动态魔改功能，暂不支持ARM平台。
 
 ![image](https://github.com/user-attachments/assets/2aec9479-9c17-4535-9d0f-740414b9580f)
 ![image](https://github.com/user-attachments/assets/72c34080-1adc-422c-85c2-46c4f60fbd41)
