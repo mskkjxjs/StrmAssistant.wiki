@@ -8,8 +8,6 @@
 
 ![image](https://github.com/user-attachments/assets/88b31904-5cb4-4f64-9668-5f589467d0b3)
 
-注意：这是一个动态魔改功能，暂不支持ARM平台
-
 ### 具体说明
 
 #### 默认策略
