@@ -21,9 +21,8 @@
 
 ### 注意
 
-1. 解锁Strm视频预览缩略图是一个魔改功能，暂不支持ARM平台
-2. 主线程数修改后需重启Emby才会对FFmpeg生效
-3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。
+1. 主线程数修改后需重启Emby才会对FFmpeg生效
+2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。
 
 ### 效果
 
