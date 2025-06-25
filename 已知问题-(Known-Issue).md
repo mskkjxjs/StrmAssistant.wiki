@@ -5,9 +5,7 @@
 
 ![image](https://github.com/user-attachments/assets/c01b28b6-f7c8-4be4-b39b-b395f1fcf6b1)
 
-2. 所有魔改功能暂不支持`ARM`平台，等待上游魔改平台支持 https://github.com/MonoMod/MonoMod/issues/90
-
-3. 魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志，Docker版无此问题。因群晖系统限制，**每次重启后须运行`sudo mount -o remount,exec /tmp`后插件的魔改功能才能启用**，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 和 https://imnks.com/11166.html 尝试解决。
+2. 魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志，Docker版无此问题。因群晖系统限制，**每次重启后须运行`sudo mount -o remount,exec /tmp`后插件的魔改功能才能启用**，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 和 https://imnks.com/11166.html 尝试解决。
 
 ```
 2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
@@ -18,9 +16,9 @@
    at StrmAssistant.EnableImageCapture.PatchResourcePool()
 ```
 
-4. 某些封装不规范，或者编码特殊，或者损坏的视频，Emby的ffprobe无法提取媒体信息，这会导致计划任务重复处理。
+3. 某些封装不规范，或者编码特殊，或者损坏的视频，Emby的ffprobe无法提取媒体信息，这会导致计划任务重复处理。
 
-5. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。另外一种可能是内存太小，有网友在1GB内存系统中遇到此问题，增加到2GB问题消失。
+4. 在某些CPU平台运行时，线程数过高会导致Emby重启。开发时偶遇以下异常，可能有关。从`Stack Trace`来看，异常是由`InfuseSync`插件导致的。**经网友确认卸载`InfuseSync`之后问题消失**。估计`InfuseSync`插件的代码存在线程安全的问题。自从Infuse支持直连模式后，其实这个插件没什么用了。另外一种可能是内存太小，有网友在1GB内存系统中遇到此问题，增加到2GB问题消失。
 
 ```
 System.AccessViolationException
