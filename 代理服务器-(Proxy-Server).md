@@ -16,6 +16,8 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 > http://www.gstatic.com/generate_204
 >
 > http://www.google.com/generate_204
+>
+> http://cp.cloudflare.com/generate_204
 
 4. 代理服务器启用、关闭或变更须重启才能彻底生效
 5. 若代理服务器是HTTPS且无可信证书，可修改配置文件中的隐藏参数为`"IgnoreCertificateValidation": true`
