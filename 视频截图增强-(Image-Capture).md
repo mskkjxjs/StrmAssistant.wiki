@@ -9,17 +9,19 @@
 
 ### 说明
 
-媒体库设置上启用`Image Capture`，提取媒体信息的计划任务或追更模式会查找缺失封面元数据的视频，然后多线程提交任务给Emby批量做视频截图，截图处理逻辑完全是Emby原生。
+1. 媒体库设置上启用`Image Capture`，提取媒体信息的计划任务或追更模式会查找缺失封面元数据的视频，然后多线程提交任务给Emby批量做视频截图，截图处理逻辑完全是Emby原生。
 
 ![image](https://github.com/user-attachments/assets/b7038ef3-27f0-430b-8ea0-b46c7cbd463e)
 
 ![image](https://github.com/user-attachments/assets/b10e9a3f-87c9-4b12-bbf7-076c4faea82d)
 
-附带解锁支持提取Strm音乐的内嵌封面，媒体库设置上启用`Embedded Images`
+2. 附带解锁支持提取Strm音乐的内嵌封面，媒体库设置上启用`Embedded Images`
 
 ![image](https://github.com/user-attachments/assets/9f81ad48-0832-4bd4-8d9d-0665fd412fce)
 
-临时开启独占模式可选功能控制`尽可能全放行`，可实现单独为某剧集截图。刷新媒体元数据选择替换现有图像即可。
+3. 临时开启独占模式可选功能控制`尽可能全放行`，可实现单独为某剧集截图。刷新媒体元数据选择替换现有图像即可。
+
+4. 自动生成16:9的背景图（壁纸）适用于电影类型，家庭视频等主海报的后处理，剧集的集海报不会处理。
 
 小知识：Emby的视频截图是在选中的某一秒内截取24帧，然后挑选最静态的一张图片，所以看上去像照片特写。而mp的ffmpeg插件和tmm都是直接截某一帧，不少是动态模糊的，效果不够生动。
 
