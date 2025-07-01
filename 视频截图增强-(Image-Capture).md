@@ -1,8 +1,8 @@
 ### 用途
 
-多线程视频截图，解锁支持Strm，跳过内嵌封面。支持自定义视频截图位置，基于时长的百分比。附带解锁支持提取Strm音乐的内嵌封面。
+多线程视频截图，解锁支持Strm，跳过内嵌封面。支持自定义视频截图位置，基于时长的百分比。支持后处理，自动生成16:9的背景图（壁纸）。附带解锁支持提取Strm音乐的内嵌封面。
 
-![image](https://github.com/user-attachments/assets/6edceee3-d3a3-4701-82a0-e7631e1ae195)
+![image](https://github.com/user-attachments/assets/e15daf9d-1d4e-4a19-84dc-3968cbc4d937)
 
 ### 说明
 
