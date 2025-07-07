@@ -9,8 +9,9 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。
 5. 首位管理员的自定义媒体库排序作用于所有用户
 6. 实现用户界面隐藏合集媒体库，非删除
 7. 显示电视节目总集数而非未观看数
+8. 在电视节目页面显示合集时，同时考虑季的合集归属
 
-![image](https://github.com/user-attachments/assets/05008a83-6790-47c3-968e-dd5e529ca045)
+![image](https://github.com/user-attachments/assets/e046fa60-f0fc-4e49-9432-ce379ddec4c3)
 
 **注意**：
 
