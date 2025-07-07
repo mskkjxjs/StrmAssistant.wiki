@@ -6,11 +6,17 @@
 
 ### 生成
 
-媒体库设置上启用视频预览缩略图，首先扫出媒体信息，然后运行以下图示的由插件提供的计划任务，可多线程生成视频预览缩略图`BIF`
+1. 媒体库设置上启用视频预览缩略图，首先扫出媒体信息，然后运行以下图示的由插件提供的计划任务，可多线程生成视频预览缩略图`BIF`
 
 ![image](https://github.com/user-attachments/assets/26eabdec-9a74-459f-a3ed-04dc3b38f249)
 
 ![image](https://github.com/user-attachments/assets/91e6f8c3-aaaa-4c41-be36-010c0ddb3fb7)
+
+2. （可选）编辑元数据添加`videothumbnail-exclude`标签，排除当前以及从属视频（即黑名单）
+
+![image](https://github.com/user-attachments/assets/0a5ab75e-bd96-45fa-b9a1-11156e5c67b1)
+
+3. （可选）支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeKeywords": ""`为`"VideoThumbnailExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
 ### 恢复
 
