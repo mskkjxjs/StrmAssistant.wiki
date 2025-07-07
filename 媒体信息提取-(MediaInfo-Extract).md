@@ -11,7 +11,15 @@
 
 ![image](https://github.com/user-attachments/assets/780fe246-6e1a-4b51-94b8-9736fbe89bad)
 
-**注意**：默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"MediaInfoExcludeMediaContainers": ""`来启用并重启Emby生效。
+### 黑名单
+
+1. 编辑元数据添加`mediainfo-exclude`标签，排除当前以及从属视频（即黑名单）
+
+![image](https://github.com/user-attachments/assets/f9c8119a-e1c8-41d3-ba7d-2e373bf794fc)
+
+2. 支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeKeywords": ""`为`"MediaInfoExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
+
+3. 默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"MediaInfoExcludeMediaContainers": ""`来启用，重启Emby生效。
 
 ### 独占模式
 
