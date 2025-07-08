@@ -1,5 +1,5 @@
 ## 通用
-- [安装和更新](Home)
+- [安装更新卸载](Home)
 - [追更模式 (Catch‐up Mode)](追更模式-(Catch‐up-Mode))
 - [中文搜索增强](中文搜索增强)
 - [代理服务器 (Proxy Server)](代理服务器-(Proxy-Server))
