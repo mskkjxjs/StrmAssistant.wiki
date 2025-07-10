@@ -10,8 +10,9 @@ UI功能非美化，主要是优化或改造UI相关的逻辑。
 6. 实现用户界面隐藏合集媒体库，非删除
 7. 显示电视节目总集数而非未观看数
 8. 在电视节目页面显示合集时，同时考虑季的合集归属
+9. 按从新到旧显示日志
 
-![image](https://github.com/user-attachments/assets/e046fa60-f0fc-4e49-9432-ce379ddec4c3)
+<img width="962" height="824" alt="image" src="https://github.com/user-attachments/assets/624b596f-96e7-4168-81f9-46ed38641618" />
 
 **注意**：
 
