@@ -9,7 +9,7 @@
 **注意**:
 
 1. Emby最低版本要求 `4.8.5.0`
-2. 群晖套件安装参考矿神的文章 https://imnks.com/11166.html
+2. 群晖系统的原因，需要运行`sudo mount -o remount,exec /tmp`后再启动Emby才能启用插件的魔改功能，具体看 https://github.com/sjtuross/StrmAssistant/issues/6
 3. Lite版说明看 https://github.com/sjtuross/StrmAssistant/issues/62
 4. `dll`的权限和所有者须跟其他插件`dll`一致，否则插件可能无法被加载
 
