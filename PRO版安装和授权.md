@@ -9,7 +9,7 @@
 
 **注意**：
 
-1. `amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.dll) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
+1. `amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.zip) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
 2. 社区版更换PRO的过程中，如果"中文搜索增强"意外掉了，会造成数据库无法写入，日志中会出现以下大量错误。重新打开"中文搜索增强"重启一次即可。
 
 ```
