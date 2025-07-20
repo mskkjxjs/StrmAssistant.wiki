@@ -42,7 +42,8 @@ SQLitePCL.pretty.SQLiteException: Error: no such tokenizer: simple
 11. 视频截图增强支持后处理，可自动生成16:9的背景图
 12. 支持各媒体库自定义片头声纹探测时长
 13. 支持基于标签或关键字的黑名单机制，适用于媒体信息，声纹和BIF提取
-14. 更多UI功能
+14. 支持对分布在不同媒体库的多版本分开记录播放进度 - [多版本增强](https://github.com/sjtuross/StrmAssistant/wiki/多版本增强)
+15. 更多UI功能
     1. 电视节目可显示总集数而非未观看数
     2. 在电视节目页面显示合集时，同时考虑季的合集归属
     3. 按从新到旧显示日志
