@@ -1,14 +1,16 @@
 ### 用途
 
-添加自定义通知事件，增加额外的信息至通知内容中。"媒体深度删除"和"添加季集信息"为魔改功能。
+添加自定义通知事件，增加额外的信息至通知内容中。"媒体深度删除"，"添加季集信息"，"媒体图像更新"为魔改功能。
 
 ![image](https://github.com/user-attachments/assets/b33cb084-f29d-4e21-884c-3f66cac14e9a)
 
-### 媒体深度删除
+<img width="181" height="219" alt="image" src="https://github.com/user-attachments/assets/a9522240-c1b5-44c2-a267-67cd79c02774" />
+
+### 说明
+
+#### 1. 媒体深度删除
 
 主要用于接收方应用执行深度删除的操作。开启魔改开关后至通知设置界面中选择。
-
-![image](https://github.com/user-attachments/assets/f819f812-956d-497e-9982-eccdc3f13474)
 
 **说明**：
 
@@ -21,7 +23,7 @@
 
 ![image](https://github.com/user-attachments/assets/37654014-3ee3-40f3-a519-60c272ae9c5e)
 
-### 添加季集信息
+#### 2. 添加季集信息
 
 按电视节目分组的新增和删除通知中添加季集信息，支持任意通知接收方，比如webhook等，以下为tg通知示范。
 
@@ -31,10 +33,16 @@
 
 ![image](https://github.com/user-attachments/assets/01c94578-0c88-4988-abd8-b32cb8acc6ab)
 
-### 最爱有更新
+#### 3. 媒体图像更新
+
+手工从图像刮削器选图或上传自己的图片成功后发送通知。支持电影、节目、季和集的所有图像类型。
+
+**开发者约定**：`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
+
+#### 4. 最爱有更新
 
 最爱的剧集新增或者最爱的电影洗版时发送
 
-### 片头片尾已更新
+#### 5. 片头片尾已更新
 
 行为探测更新片头片尾时发送
