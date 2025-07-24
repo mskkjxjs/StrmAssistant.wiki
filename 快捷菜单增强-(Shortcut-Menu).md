@@ -16,3 +16,7 @@
 5. 节目和季的快捷菜单中添加`清除片头标记`
 
 ![image](https://github.com/user-attachments/assets/865dd14c-d0db-4b0d-aa50-7834e940b337)
+
+6. 右键删除个别重复或分裂的演员
+
+<img width="343" height="412" alt="image" src="https://github.com/user-attachments/assets/3c51695d-0d55-4973-951b-390478275f09" />
