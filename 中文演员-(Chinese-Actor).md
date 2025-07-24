@@ -46,9 +46,11 @@
 ![image](https://github.com/user-attachments/assets/28ae7f34-1a88-4ca8-89ab-6821fde9e369)
 ![image](https://github.com/user-attachments/assets/61a23649-f6fc-43a0-b7d9-71f3d0c9f84d)
 
-4. 删除"裂开"的演员
+4. 删除"裂开"的演员，也可单独右键删除个别演员
 
 ![image](https://github.com/user-attachments/assets/d11bfff5-c818-4149-89ab-1f132fd13b4f)
+
+<img width="343" height="412" alt="image" src="https://github.com/user-attachments/assets/3c51695d-0d55-4973-951b-390478275f09" />
 
 ### 日志
 
