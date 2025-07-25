@@ -70,3 +70,4 @@ echo -e "[Service]\nMemoryHigh=2G" | sudo tee /etc/systemd/system/emby-server.se
     1. 电视节目可显示总集数而非未观看数
     2. 在电视节目页面显示合集时，同时考虑季的合集归属
     3. 按从新到旧显示日志
+    4. 支持右键删除个别重复或分裂的演员
