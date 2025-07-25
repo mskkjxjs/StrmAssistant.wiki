@@ -16,6 +16,29 @@
 SQLitePCL.pretty.SQLiteException: Error: no such tokenizer: simple
 ```
 
+3. Emby 4.8 arm64 deb安装搭配插件，若遇到如下崩溃日志，可通过限制内存尝试解决。运行以下命令限制服务最多使用2G内存，按需调整。
+
+<details>
+<summary>点击查看出错日志</summary>
+
+```
+Operating system: Linux version 6.8.0-1027-oracle (buildd@bos03-arm64-047) (aarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubu
+Framework: .NET 6.0.36
+OS/Process: arm64/arm64
+System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12): Cannot allocate memory
+   at MonoMod.Core.Platforms.Systems.LinuxSystem.ProtectRWX(IntPtr addr, IntPtr size)
+   at MonoMod.Core.Platforms.Systems.LinuxSystem.PatchData(PatchTargetKind patchKind, IntPtr patchTarget, ReadOnlySpan`1 data, Span`1 backup)
+   at MonoMod.Core.Platforms.SimpleNativeDetour.UndoCore(Boolean disposing) 
+   at MonoMod.Core.Platforms.SimpleNativeDetour.Dispose(Boolean disposing)
+   at MonoMod.Core.Platforms.SimpleNativeDetour.Finalize()
+```
+
+</details>
+
+```
+echo -e "[Service]\nMemoryHigh=2G" | sudo tee /etc/systemd/system/emby-server.service.d/override.conf > /dev/null && sudo systemctl daemon-reexec && sudo systemctl daemon-reload && sudo systemctl restart emby-server
+```
+
 ### 关于授权
 
 1. 访问`http://你的IP:8096/emby/system/info/public`获取系统信息如下
