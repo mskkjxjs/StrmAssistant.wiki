@@ -26,3 +26,11 @@
 3. 媒体信息提取的设置页中选择该ffprobe，然后保存。此自定义ffprobe仅用于提取ISO的媒体信息，其他类型的媒体以及Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
 
 ![image](https://github.com/user-attachments/assets/ef88ac88-6f07-4187-8284-758ab336bf10)
+
+### 补充说明
+
+另外插件解决了此文中 https://post.smzdm.com/p/apvok92x/ 提到的无解的问题，支持从MLPS提取音轨语言和字幕语言
+
+![image](https://github.com/user-attachments/assets/f8e6d527-9520-45f7-b103-3e3109beacda)
+
+![image](https://github.com/user-attachments/assets/b4618258-f323-4498-a269-3467609f8c65)
