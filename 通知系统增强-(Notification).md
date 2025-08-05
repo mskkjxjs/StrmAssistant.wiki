@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/b33cb084-f29d-4e21-884c-3f66cac14e9a)
 
-<img width="181" height="219" alt="image" src="https://github.com/user-attachments/assets/a9522240-c1b5-44c2-a267-67cd79c02774" />
+![image](https://github.com/user-attachments/assets/065d365c-707b-49a2-8fb5-f2252292f454)
 
 ### 说明
 
@@ -39,10 +39,16 @@
 
 **开发者约定**：`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
 
-#### 4. 最爱有更新
+#### 4. 合集项目变更
+
+合集中添加或移除项目后发送通知。支持任意通知接收方，比如webhook等，以下为tg通知示范。
+
+![image](https://github.com/user-attachments/assets/2bf68d21-bbff-483d-afed-d2b56dde4979)
+
+#### 5. 最爱有更新
 
 最爱的剧集新增或者最爱的电影洗版时发送
 
-#### 5. 片头片尾已更新
+#### 6. 片头片尾已更新
 
 行为探测更新片头片尾时发送
