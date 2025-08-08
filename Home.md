@@ -2,7 +2,7 @@
 
 ### 安装
 
-1. 下载 `StrmAssistant.dll` 放入配置目录中的 `plugins` 目录
+1. 自[这里](https://github.com/sjtuross/StrmAssistant/releases/latest)下载 `StrmAssistant.dll` 放入配置目录中的 `plugins` 目录
 2. 重启Emby
 3. 至插件页面检查版本及设置
 
