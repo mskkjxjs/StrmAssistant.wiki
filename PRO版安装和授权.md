@@ -64,9 +64,11 @@ echo -e "[Service]\nMemoryHigh=2G" | sudo tee /etc/systemd/system/emby-server.se
 10. 中文搜索增强支持[结巴中文分词](https://github.com/sjtuross/StrmAssistant/wiki/中文搜索增强#结巴分词)
 11. 视频截图增强支持后处理，可自动生成16:9的背景图
 12. 支持各媒体库自定义片头声纹探测时长
-13. 支持基于标签或关键字的黑名单机制，适用于媒体信息，声纹和BIF提取
-14. 支持对分布在不同媒体库的多版本分开记录播放进度 - [多版本增强](https://github.com/sjtuross/StrmAssistant/wiki/多版本增强)
-15. 更多UI功能
+13. 并行计算提升声纹处理的性能，尽可能最大化利用CPU
+14. 支持基于标签或关键字的黑名单机制，适用于媒体信息，声纹和BIF提取
+15. 支持对分布在不同媒体库的多版本分开记录播放进度 - [多版本增强](https://github.com/sjtuross/StrmAssistant/wiki/多版本增强)
+16. 按偏好美化显示多版本（基于媒体信息或强制文件全名）
+17. 更多UI功能
     1. 电视节目可显示总集数而非未观看数
     2. 在电视节目页面显示合集时，同时考虑季的合集归属
     3. 按从新到旧显示日志
