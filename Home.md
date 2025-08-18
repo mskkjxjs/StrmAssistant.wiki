@@ -8,7 +8,7 @@
 
 **注意**:
 
-1. 社区版支持`4.8.5.0`至`4.9.0.48`，最新测试版的持续支持，ARM64/macOS的魔改支持，以及功能性的更新请支持PRO，加入tg群了解详情。
+1. 社区版支持`4.8.5.0`至`4.9.0.48`，最新测试版的持续支持，以及功能性的更新请支持PRO，加入tg群了解详情。
 2. 关于群晖套件，需要先运行`sudo mount -o remount,exec /tmp`，再启动Emby才能启用插件的魔改功能，具体看 https://github.com/sjtuross/StrmAssistant/issues/6
 3. Lite版说明看 https://github.com/sjtuross/StrmAssistant/issues/62
 4. `dll`的权限和所有者须跟其他插件`dll`一致，否则插件可能无法被加载。
@@ -47,20 +47,3 @@ win
 ```
 Get-Content -Path "$env:AppData\Emby-Server\programdata\logs\embyserver.txt" -Tail 30 -Wait | Where-Object { $_ -match "Strm Assistant:" }
 ```
-
-### Purpose
-
-1. Improve initial playback start speed
-2. Solve potential no progress bar issue
-3. Capture image for video without poster
-4. Playback behavior-based intro and credits detection
-
-### Install
-
-1. Download `StrmAssistant.dll` to the `plugins` folder
-2. Restart Emby
-3. Go to the Plugins page and check the plugin version and settings
-
-### Note
-
-Suggest removing `InfuseSync` plugin if installed. It might have thread-safe bug which could cause Emby to crash when media info extraction runs concurrently on some CPU platforms. For details, refer to known issue.
