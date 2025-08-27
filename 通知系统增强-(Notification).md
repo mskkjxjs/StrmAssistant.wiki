@@ -4,7 +4,7 @@
 
 ![image](https://github.com/user-attachments/assets/b33cb084-f29d-4e21-884c-3f66cac14e9a)
 
-![image](https://github.com/user-attachments/assets/065d365c-707b-49a2-8fb5-f2252292f454)
+![image](https://github.com/user-attachments/assets/e5cdee4a-3822-463a-a9b8-aa52922dacf3)
 
 ### 说明
 
@@ -33,22 +33,30 @@
 
 ![image](https://github.com/user-attachments/assets/01c94578-0c88-4988-abd8-b32cb8acc6ab)
 
-#### 3. 媒体图像更新
+#### 3. 媒体元数据更新
 
-手工从图像刮削器选图或上传自己的图片成功后发送通知。支持电影、节目、季和集的所有图像类型。
+仅限手工或通过RESTAPI更新元数据，且前后值不同，发送通知。
+
+**开发者约定**：`description`会列出变更的字段，支持以下19个字段变更检测，配置文件`Strm Assistant_ExperienceEnhanceOptions.json`中的默认设置为`"MetadataUpdateTrackedFields": "Name,Overview,OriginalTitle,Tags,Genres"`
+
+`Name, Overview, OriginalTitle, Tagline, OfficialRating, CustomRating, CriticRating, CommunityRating, IndexNumber, ParentIndexNumber, PremiereDate, ProductionYear, EndDate, RunTimeTicks, Tags, Genres, Studios, ProductionLocations, ProviderIds`
+
+#### 4. 媒体图像更新
+
+仅限手工或通过RESTAPI更新图像后发送通知，支持电影、合集、节目、季、集的所有图像类型。
 
 **开发者约定**：`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
 
-#### 4. 合集项目变更
+#### 5. 合集项目变更
 
 合集中添加或移除项目后发送通知。支持任意通知接收方，比如webhook等，以下为tg通知示范。
 
 ![image](https://github.com/user-attachments/assets/2bf68d21-bbff-483d-afed-d2b56dde4979)
 
-#### 5. 最爱有更新
+#### 6. 最爱有更新
 
 最爱的剧集新增或者最爱的电影洗版时发送
 
-#### 6. 片头片尾已更新
+#### 7. 片头片尾已更新
 
 行为探测更新片头片尾时发送
