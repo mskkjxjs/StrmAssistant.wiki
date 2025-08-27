@@ -39,7 +39,7 @@
 
 **开发者约定**：`description`会列出变更的字段，支持以下19个字段变更检测，配置文件`Strm Assistant_ExperienceEnhanceOptions.json`中的默认设置为`"MetadataUpdateTrackedFields": "Name,Overview,OriginalTitle,Tags,Genres"`
 
-`Name, Overview, OriginalTitle, Tagline, OfficialRating, CustomRating, CriticRating, CommunityRating, IndexNumber, ParentIndexNumber, PremiereDate, ProductionYear, EndDate, RunTimeTicks, Tags, Genres, Studios, ProductionLocations, ProviderIds`
+`Name,Overview,OriginalTitle,Tagline,OfficialRating,CustomRating,CriticRating,CommunityRating,IndexNumber,ParentIndexNumber,PremiereDate,ProductionYear,EndDate,RunTimeTicks,Tags,Genres,Studios,ProductionLocations,ProviderIds`
 
 #### 4. 媒体图像更新
 
