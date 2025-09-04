@@ -25,3 +25,13 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 
 5. 代理服务器启用、关闭和变更须重启才能彻底生效
 6. 若代理服务器是HTTPS且无可信证书，可修改配置文件`Strm Assistant.json`中的隐藏参数为`"IgnoreCertificateValidation": true`
+
+### 附加功能
+
+局域网中的客户端可能会通过UDP广播或者请求Emby的系统信息接口得到并使用默认8096端口的内网地址，导致不经意间走了非302反代播放。设置了自定义本地发现地址后，这些客户端就能自动得到你期望的入口地址。
+
+![image](https://github.com/user-attachments/assets/6a146b83-3e99-404e-a509-90e4aa402d49)
+
+查看控制台可确认生效
+
+![image](https://github.com/user-attachments/assets/c2bdcc3c-6fd6-4279-a9f6-7697d9ee8510)
