@@ -15,7 +15,7 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 >
 > http://cp.cloudflare.com/generate_204
 
-3. 默认启用"刮削白名单"模式，只代理以下域名
+3. [PRO]默认启用"刮削白名单"模式，只代理以下域名
 
 `*.mb3admin.com, *.embydata.com, *.emby.media, *.emby.tv, *.github.com, *.githubusercontent.com, *.themoviedb.org, *.tmdb.org, *.thetvdb.com, *.omdbapi.com, *.fanart.tv, *.anidb.net, *.anilist.co, *.anisearch.de, *.trakt.tv, *.opensubtitles.com, *.musicbrainz.org, *.theaudiodb.com, *.discogs.com, *.telegram.org, *.discord.com`
 
@@ -27,6 +27,8 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 6. 若代理服务器是HTTPS且无可信证书，可修改配置文件`Strm Assistant.json`中的隐藏参数为`"IgnoreCertificateValidation": true`
 
 ### 附加功能
+
+1. [PRO]自定义本地发现地址
 
 局域网中的客户端可能会通过UDP广播或者请求Emby的系统信息接口得到并使用默认8096端口的内网地址，导致不经意间走了非302反代播放。设置了自定义本地发现地址后，这些客户端就能自动得到你期望的入口地址。
 
