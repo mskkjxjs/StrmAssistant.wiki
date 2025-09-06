@@ -12,12 +12,6 @@
 
 ![image](https://github.com/user-attachments/assets/91e6f8c3-aaaa-4c41-be36-010c0ddb3fb7)
 
-2. （可选）编辑元数据添加`videothumbnail-exclude`标签，排除当前以及从属视频（即黑名单）
-
-![image](https://github.com/user-attachments/assets/0a5ab75e-bd96-45fa-b9a1-11156e5c67b1)
-
-3. （可选）支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeKeywords": ""`为`"VideoThumbnailExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
-
 ### 恢复
 
 1. 对于现有的`BIF`文件，只需和Strm文件放在同目录，提取媒体信息的同时即会被识别导入
@@ -25,10 +19,15 @@
 3. 若已有媒体信息，然后再把`BIF`文件放入Strm文件同目录，运行以上的计划任务时，会优先恢复已存在的`BIF`文件，没有才会去生成
 4. 也支持非Strm，`BIF`文件与媒体文件存于同目录即可
 
-### 注意
+### 黑名单
 
-1. 主线程数修改后需重启Emby才会对FFmpeg生效
-2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。
+1. [PRO]编辑元数据添加`videothumbnail-exclude`标签，排除当前以及从属视频（即黑名单）
+
+![image](https://github.com/user-attachments/assets/0a5ab75e-bd96-45fa-b9a1-11156e5c67b1)
+
+2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeKeywords": ""`为`"VideoThumbnailExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
+
+3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。
 
 ### 效果
 
