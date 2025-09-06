@@ -8,10 +8,9 @@
 
 **注意**:
 
-1. 社区版支持`4.8.5.0`至`4.9.0.48`，最新测试版的持续支持，以及功能性的更新请支持PRO，加入tg群了解详情。
+1. 社区版仅支持4.8.5.0-4.8.11.0, 4.9.0.0-4.9.0.48，不再适配其它任何版本。最新测试版和稳定版的持续支持，以及功能性的更新请支持PRO，加入tg群了解详情。
 2. 关于群晖套件，需要先运行`sudo mount -o remount,exec /tmp`，再启动Emby才能启用插件的魔改功能，具体看 https://github.com/sjtuross/StrmAssistant/issues/6
-3. Lite版说明看 https://github.com/sjtuross/StrmAssistant/issues/62
-4. `dll`的权限和所有者须跟其他插件`dll`一致，否则插件可能无法被加载。
+3. `dll`的权限和所有者须跟其他插件`dll`一致，否则插件可能无法被加载。
 
 ### 更新
 
