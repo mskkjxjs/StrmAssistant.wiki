@@ -33,7 +33,7 @@
 
 ![image](https://github.com/user-attachments/assets/01c94578-0c88-4988-abd8-b32cb8acc6ab)
 
-#### 3. 媒体元数据更新
+#### 3. [PRO]媒体元数据更新
 
 仅限手工或通过RESTAPI更新元数据，且前后值不同，发送通知。
 
@@ -41,13 +41,13 @@
 
 `Name,Overview,OriginalTitle,Tagline,OfficialRating,CustomRating,CriticRating,CommunityRating,IndexNumber,ParentIndexNumber,PremiereDate,ProductionYear,EndDate,RunTimeTicks,Tags,Genres,Studios,ProductionLocations,ProviderIds`
 
-#### 4. 媒体图像更新
+#### 4. [PRO]媒体图像更新
 
 仅限手工或通过RESTAPI更新图像后发送通知，支持电影、合集、节目、季、集的所有图像类型。
 
 **开发者约定**：`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
 
-#### 5. 合集项目变更
+#### 5. [PRO]合集项目变更
 
 合集中添加或移除项目后发送通知。支持任意通知接收方，比如webhook等，以下为tg通知示范。
 
