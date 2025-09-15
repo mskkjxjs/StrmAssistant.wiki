@@ -11,6 +11,10 @@
 
 ![image](https://github.com/user-attachments/assets/780fe246-6e1a-4b51-94b8-9736fbe89bad)
 
+关于超时：
+
+单个ffprobe任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExtractionTimeoutMs": 60000`，重启Emby生效。注意：超时太大会造成任务拥塞。
+
 ### 黑名单
 
 1. [PRO]编辑元数据添加`mediainfo-exclude`标签，排除当前以及从属视频（即黑名单）
