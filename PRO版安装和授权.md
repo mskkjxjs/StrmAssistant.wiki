@@ -7,6 +7,8 @@
 5. 重启Emby至插件页面检查版本和设置
 6. 常规注意事项以及更新，请参看社区版的[安装和更新](Home)
 
+**注意**：`amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.zip) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
+
 ### 关于授权
 
 1. 访问`http://你的IP:8096/emby/system/info/public`获取系统信息如下
