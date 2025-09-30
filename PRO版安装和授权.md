@@ -7,7 +7,28 @@
 5. 重启Emby至插件页面检查版本和设置
 6. 常规注意事项以及更新，请参看社区版的[安装和更新](Home)
 
-**注意**：`amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/tree/main/stub) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
+**注意**：
+
+1. `amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.zip) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
+
+2. Emby 4.8 arm64或mac平台，若遇到如下崩溃日志，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
+
+<details>
+<summary>点击查看崩溃日志</summary>
+
+```
+Operating system: Linux version 6.8.0-1027-oracle (buildd@bos03-arm64-047) (aarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubu
+Framework: .NET 6.0.36
+OS/Process: arm64/arm64
+System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12): Cannot allocate memory
+   at MonoMod.Core.Platforms.Systems.LinuxSystem.ProtectRWX(IntPtr addr, IntPtr size)
+   at MonoMod.Core.Platforms.Systems.LinuxSystem.PatchData(PatchTargetKind patchKind, IntPtr patchTarget, ReadOnlySpan`1 data, Span`1 backup)
+   at MonoMod.Core.Platforms.SimpleNativeDetour.UndoCore(Boolean disposing) 
+   at MonoMod.Core.Platforms.SimpleNativeDetour.Dispose(Boolean disposing)
+   at MonoMod.Core.Platforms.SimpleNativeDetour.Finalize()
+```
+
+</details>
 
 ### 关于授权
 
@@ -17,7 +38,7 @@
 {"LocalAddresses":[],"RemoteAddresses":[],"ServerName":"EMBY-PCGAME","Version":"4.9.0.50","Id":"48a3cda0a9464611901ad10049cfa649"}
 ```
 
-2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件不可修改。
+2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件的内容和文件名均不可修改。
 3. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可，它是唯一的。多个Emby安装实例不可重复，有黑名单机制作废授权。
 
 ### [PRO版的功能](PRO版的功能)
