@@ -11,7 +11,9 @@
 
 1. `amilys/embyserver`镜像内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.zip) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
 
-2. Emby 4.8 arm64或mac平台，若遇到如下崩溃日志，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
+2. Emby 4.9 win平台，若要使用中文搜索增强，须替换`%appdata%\Emby-Server\system\sqlite3.dll`为神医自编译版，从[这里](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/sqlite/win/sqlite-dll-win-x64-3490200-hardened.zip)下载解压。
+
+3. Emby 4.8 arm64或mac平台，若遇到如下崩溃日志，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
 
 <details>
 <summary>点击查看崩溃日志</summary>
