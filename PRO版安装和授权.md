@@ -41,6 +41,10 @@ System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12):
 ```
 
 2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件的内容和文件名均不可修改。
-3. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可，它是唯一的。多个Emby安装实例不可重复，有黑名单机制作废授权。
+
+### 授权迁移
+
+1. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可。
+2. 多个Emby安装实例id不可重复，有黑名单机制作废授权。不再使用PRO版插件的Emby，建议删除`data/device.txt`后重启一次，Emby会自动重新生成一个id。
 
 ### [PRO版的功能](PRO版的功能)
