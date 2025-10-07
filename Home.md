@@ -36,6 +36,8 @@
 SQLitePCL.pretty.SQLiteException: Error: no such tokenizer: simple
 ```
 
+手工恢复的方法：[中文搜索增强#手工恢复](中文搜索增强#手工恢复)
+
 ### 日志
 
 linux
