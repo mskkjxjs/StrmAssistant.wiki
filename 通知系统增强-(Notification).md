@@ -19,7 +19,7 @@
 3. 通知仅发送给操作删除的用户。
 4. 支持任意通知接收方，比如webhook等，以下为tg通知示范。
 
-**开发者约定**：`description`字段中`Mount Paths`为Strm或软链接的目标路径列表，每行一个，仅媒体文件，本地路径以及http链接都包含。
+**开发者约定**：事件id为`deep.delete`，`description`字段中`Mount Paths`为Strm或软链接的目标路径列表，每行一个，仅媒体文件，本地路径以及http链接都包含。
 
 ![image](https://github.com/user-attachments/assets/37654014-3ee3-40f3-a519-60c272ae9c5e)
 
@@ -37,7 +37,7 @@
 
 仅限手工或通过RESTAPI更新元数据，且前后值不同，发送通知。
 
-**开发者约定**：`description`会列出变更的字段，支持以下19个字段变更检测，配置文件`Strm Assistant_ExperienceEnhanceOptions.json`中的默认设置为`"MetadataUpdateTrackedFields": "Name,Overview,OriginalTitle,Tags,Genres"`
+**开发者约定**：事件id为`metadata.update`，`description`会列出变更的字段，支持以下19个字段变更检测，配置文件`Strm Assistant_ExperienceEnhanceOptions.json`中的默认设置为`"MetadataUpdateTrackedFields": "Name,Overview,OriginalTitle,Tags,Genres"`
 
 `Name,Overview,OriginalTitle,Tagline,OfficialRating,CustomRating,CriticRating,CommunityRating,IndexNumber,ParentIndexNumber,PremiereDate,ProductionYear,EndDate,RunTimeTicks,Tags,Genres,Studios,ProductionLocations,ProviderIds`
 
@@ -45,7 +45,7 @@
 
 仅限手工或通过RESTAPI更新图像后发送通知，支持电影、合集、节目、季、集的所有图像类型。
 
-**开发者约定**：`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
+**开发者约定**：事件id为`image.update`，`description`字段含图像类型，比如`Image Type: Primary`代表主海报。
 
 #### 5. [PRO]合集项目变更
 
@@ -53,10 +53,16 @@
 
 ![image](https://github.com/user-attachments/assets/2bf68d21-bbff-483d-afed-d2b56dde4979)
 
+**开发者约定**：事件id为`collection.items.added`或`collection.items.removed`
+
 #### 6. 最爱有更新
 
 最爱的剧集新增或者最爱的电影洗版时发送
 
+**开发者约定**：事件id为`favorites.update`
+
 #### 7. 片头片尾已更新
 
 行为探测更新片头片尾时发送
+
+**开发者约定**：事件id为`introskip.update`
