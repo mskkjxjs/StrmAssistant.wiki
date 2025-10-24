@@ -13,7 +13,7 @@
 
 ![image](https://github.com/user-attachments/assets/ac6bbb16-63f8-4f22-a9c6-3d10696edabf)
 
-5. 节目和季的快捷菜单中添加`清除片头标记`，支持多选批量操作
+5. 节目和季的快捷菜单中添加`清除片头标记`，支持多选批量操作，包括声纹fp文件，数据库缓存会被全部清理干净
 
 ![image](https://github.com/user-attachments/assets/865dd14c-d0db-4b0d-aa50-7834e940b337)
 
