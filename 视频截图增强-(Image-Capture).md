@@ -3,9 +3,10 @@
 1. 多线程视频截图，解锁支持Strm，跳过内嵌封面
 2. 支持自定义视频截图位置，基于时长的百分比
 3. 附带解锁支持提取Strm音乐的内嵌封面
-4. [PRO]支持后处理，自动生成16:9的背景图（壁纸），用于横屏展示
+4. [PRO]支持后处理，电影或家庭视频截图时，自动生成16:9的背景图（壁纸），用于横屏展示
+5. [PRO]支持后处理，确保集图像比例为16:9，比如21:9的剧集视频，截图自动调整为16:9
 
-![image](https://github.com/user-attachments/assets/e15daf9d-1d4e-4a19-84dc-3968cbc4d937)
+![image](https://github.com/user-attachments/assets/e551de22-332f-4d96-84af-2c47a370b07f)
 
 ### 说明
 
@@ -29,7 +30,7 @@
 
 1. 主线程数修改后需重启Emby才会对FFmpeg生效
 2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
-3. 单个ffmpeg截图任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认60000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。
+3. 单个ffmpeg截图任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认60000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。ISO提取若默认超时小于60秒，自动调整为120秒。
 
 ### 效果
 
@@ -46,7 +47,7 @@
 ![image](https://github.com/user-attachments/assets/2cf4c244-69c6-47ad-9faf-ede8106974c0)
 ![image](https://github.com/user-attachments/assets/2401fdd6-9574-405e-b055-1143d095f515)
 
-3. 自动生成16:9的背景图（壁纸），用于横屏展示
+3. 电影或家庭视频截图时，自动生成16:9的背景图（壁纸），用于横屏展示
 
 ![image](https://github.com/user-attachments/assets/8c709cc8-703c-4dd1-b482-df84d5833a72)
 
