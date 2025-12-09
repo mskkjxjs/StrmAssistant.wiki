@@ -13,7 +13,7 @@
 
 关于超时：
 
-单个ffprobe任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExtractionTimeoutMs": 60000`，重启Emby生效。注意：超时太大会造成任务拥塞。
+单个ffprobe任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExtractionTimeoutMs": 60000`，重启Emby生效。注意：超时太大会造成任务拥塞。ISO提取若默认超时小于60秒，自动调整为120秒。
 
 ### 黑名单
 
