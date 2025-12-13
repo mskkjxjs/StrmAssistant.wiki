@@ -6,7 +6,7 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 
 ### 说明
 
-1. 支持用户名密码验证，代理服务器地址格式为：`http[s]://[<username>:<password>@]<host>:<port>`
+1. 支持用户名密码验证，代理服务器地址格式为：`http://user:pass@ip:port`
 2. 关于代理检测，以下任意一个请求在2000毫秒内返回204响应即可
 
 > http://www.gstatic.com/generate_204
@@ -17,7 +17,7 @@ Emby服务器所有对外HTTP请求使用代理服务器，包括刮削请求，
 
 3. [PRO]默认启用"刮削白名单"模式，只代理以下域名
 
-`*.mb3admin.com, *.embydata.com, *.emby.media, *.emby.tv, *.github.com, *.githubusercontent.com, *.themoviedb.org, *.tmdb.org, *.thetvdb.com, *.omdbapi.com, *.fanart.tv, *.anidb.net, *.anilist.co, *.anisearch.de, *.trakt.tv, *.opensubtitles.com, *.musicbrainz.org, *.theaudiodb.com, *.discogs.com, *.telegram.org, *.discord.com`
+`*.mb3admin.com, *.embydata.com, *.emby.media, *.emby.tv, *.github.com, *.githubusercontent.com, *.themoviedb.org, *.tmdb.org, *.thetvdb.com, *.omdbapi.com, *.fanart.tv, *.anidb.net, *.anilist.co, *.anisearch.de, *.trakt.tv, *.opensubtitles.com, *.musicbrainz.org, *.theaudiodb.com, *.discogs.com, *.telegram.org, *.discord.com, *.wikidata.org`
 
 4. 全局代理模式仅不代理以下RFC1918私有网段地址，但不支持域名解析至这些地址。插件非分流工具，请在你的代理软件中配置分流规则。
 
