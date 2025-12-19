@@ -63,7 +63,7 @@ User=sjtuross
 Group=sjtuross
 ```
 
-4. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
+4. 媒体信息提取的设置页中选择自定义ffmpeg，点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
 
 ```
 Input #0, lavfi, from 'color=c=black:s=16x16:d=1':
