@@ -46,21 +46,21 @@
 
 1. 修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
 2. 安装mesa vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认
-3. 通过deb方式安装Emby后，需修改运行用户为"UID大于等于1000"的用户，默认的emby用户UID为999，以下为相关命令和修改内容，sjtuross为示范账号。
+3. 通过deb方式安装Emby后，需修改运行用户为"UID大于等于1000"的用户，默认的emby用户UID为999，以下为相关命令和修改内容，替换testuser为你自己的用户名。
 
 ```
-id sjtuross
+id testuser
 sudo systemctl stop emby-server
 sudo systemctl edit emby-server.service
 sudo systemctl daemon-reload
-sudo chown -R sjtuross:sjtuross /var/lib/emby
+sudo chown -R testuser:testuser /var/lib/emby
 sudo systemctl restart emby-server
 ```
 
 ```
 [Service]
-User=sjtuross
-Group=sjtuross
+User=testuser
+Group=testuser
 ```
 
 4. 媒体信息提取的设置页中选择自定义ffmpeg，点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
