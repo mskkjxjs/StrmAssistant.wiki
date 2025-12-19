@@ -37,14 +37,15 @@
 
 1. 需要GPU，支持win，不支持mac和arm64，实验性支持linux，但因技术原因需以下额外步骤，暂不支持docker安装，且仅支持glibc的系统比如Ubuntu/Debian
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
-3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后会自动做可用性验证。此自定义ffmpeg仅用于DV P5视频截图，其他类型的视频以及Emby自身功能还是使用原生自带的ffmpeg，不会有任何副作用。
+3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后会自动做可用性验证，成功或失败都可从Emby日志中查看具体信息。此自定义ffmpeg仅用于DV P5视频截图，其他类型的视频以及Emby自身功能还是使用原生自带的ffmpeg，不会有任何副作用。
 
 ![image](https://github.com/user-attachments/assets/e3c5c65d-2594-47ab-9feb-15e9c2cf63b0)
 
 <details>
 <summary>点击查看linux的额外步骤</summary>
 
-通过deb方式安装Emby后，需修改运行用户为UID大于等于1000的用户，默认的emby用户UID为999，以下为相关命令和修改内容，sjtuross为示范账号。
+1. 修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
+2. 通过deb方式安装Emby后，需修改运行用户为"UID大于等于1000"的用户，默认的emby用户UID为999，以下为相关命令和修改内容，sjtuross为示范账号。
 
 ```
 id sjtuross
@@ -61,7 +62,7 @@ User=sjtuross
 Group=sjtuross
 ```
 
-点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
+3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
 
 ```
 Input #0, lavfi, from 'color=c=black:s=16x16:d=1':
