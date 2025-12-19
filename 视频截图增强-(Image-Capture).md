@@ -33,7 +33,7 @@
 2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
 3. 单个ffmpeg截图任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认60000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。
 
-### 杜比视界
+### Dolby Vision
 
 1. 需要GPU，支持win，不支持mac和arm64，实验性支持linux，但因技术原因需以下额外步骤，暂不支持docker，且仅支持glibc的系统比如Ubuntu/Debian
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
