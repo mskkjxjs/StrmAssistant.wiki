@@ -88,11 +88,11 @@ frame=   25 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.00 bitrate=N/A speed=1.47x
 
 1. 之前有些片子截不出来或者截出广告是因为Emby优先导出内嵌图片造成的。插件魔改跳过了内嵌图片，速度反而更快。效果如图。
 
-![image](https://github.com/user-attachments/assets/5442518c-c082-451b-a70b-9c898bf5e7f8)
-![image](https://github.com/user-attachments/assets/b94344c9-2459-479e-8e2e-9e80991176ec)
+<img width="557" alt="2A" src="https://github.com/user-attachments/assets/5442518c-c082-451b-a70b-9c898bf5e7f8">
+<img width="581" alt="2B" src="https://github.com/user-attachments/assets/b94344c9-2459-479e-8e2e-9e80991176ec">
 
-![image](https://github.com/user-attachments/assets/b3014c5a-d960-462a-80ed-94073c524f0e)
-![image](https://github.com/user-attachments/assets/e339caa3-ebc7-4f0a-9ea2-c5744ffb41d3)
+<img width="629" alt="1A" src="https://github.com/user-attachments/assets/b3014c5a-d960-462a-80ed-94073c524f0e">
+<img width="652" alt="1B" src="https://github.com/user-attachments/assets/e339caa3-ebc7-4f0a-9ea2-c5744ffb41d3">
 
 2. 自定义视频截图位置从10改为50后，避免截到片头固定画面
 
