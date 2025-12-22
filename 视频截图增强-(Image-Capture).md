@@ -35,7 +35,7 @@
 
 ### Dolby Vision
 
-1. 需要GPU，支持win，不支持mac和arm64，实验性支持linux，但因技术原因需以下额外步骤，暂不支持docker，且仅支持glibc的系统比如Ubuntu/Debian
+1. 需要GPU，支持win，不支持mac和arm64，实验性支持linux，但因技术原因需以下额外步骤，且仅支持glibc的系统比如Ubuntu/Debian
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
 3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后会自动做可用性验证，成功或失败都可从Emby日志中查看具体信息。此自定义ffmpeg仅用于DV P5视频截图，其他类型的视频以及Emby自身功能还是使用原生自带的ffmpeg，不会有任何副作用。
 
@@ -46,40 +46,26 @@
 
 1. 修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
 2. 安装mesa vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认
-3. 通过deb方式安装Emby后，需修改运行用户为"UID大于等于1000"的用户，默认的emby用户UID为999，以下为相关命令和修改内容，替换testuser为你自己的用户名。
+3. 如果选择自定义ffmpeg后验证失败，可尝试CPU模式，以下为相关命令和修改内容。
 
 ```
-id testuser
 sudo systemctl stop emby-server
 sudo systemctl edit emby-server.service
 sudo systemctl daemon-reload
-sudo chown -R testuser:testuser /var/lib/emby
 sudo systemctl restart emby-server
 ```
 
 ```
 [Service]
-User=testuser
-Group=testuser
+Environment="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json"
 ```
 
-4. 媒体信息提取的设置页中选择自定义ffmpeg，点击保存后插件会自动做可用性验证，以下为成功的日志，成功或失败都可从Emby日志中查看。
+4. docker可用linuxserver/emby镜像（因为是glibc的底层系统），添加以下环境变量。VK_ICD_FILENAMES可选，用途同上。
 
 ```
-Input #0, lavfi, from 'color=c=black:s=16x16:d=1':
-  Duration: N/A, start: 0.000000, bitrate: N/A
-  Stream #0:0: Video: wrapped_avframe, yuv420p, 16x16 [SAR 1:1 DAR 1:1], 25 fps, 25 tbr, 25 tbn
-Stream mapping:
-  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
-Press [q] to stop, [?] for help
-Output #0, null, to 'pipe:':
-  Metadata:
-    encoder         : Lavf61.7.100
-  Stream #0:0: Video: wrapped_avframe, yuv420p(progressive), 16x16 [SAR 1:1 DAR 1:1], q=2-31, 200 kb/s, 25 fps, 25 tbn
-      Metadata:
-        encoder         : Lavc61.19.101 wrapped_avframe
-[out#0/null @ 0x5b5b3bcaa480] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame=   25 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.00 bitrate=N/A speed=1.47x
+- DOCKER_MODS=linuxserver/mods:universal-package-install
+- INSTALL_PACKAGES=mesa-vulkan-drivers|vulkan-tools
+- VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
 ```
 
 </details>
