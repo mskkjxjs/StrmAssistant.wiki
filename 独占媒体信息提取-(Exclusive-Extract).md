@@ -1,6 +1,7 @@
 ### 前置阅读
 
-[变相多线程入库](变相多线程入库)
+1. [设计原理简介（必看）](https://raw.githubusercontent.com/wiki/sjtuross/StrmAssistant/docs/独占模式_20260102_v1.pdf)
+2. [变相多线程入库](变相多线程入库)
 
 ### 用途
 
