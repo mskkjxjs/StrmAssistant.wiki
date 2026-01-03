@@ -24,3 +24,7 @@
 8. [PRO]右键删除个别重复或分裂的演员
 
 ![image](https://github.com/user-attachments/assets/3c51695d-0d55-4973-951b-390478275f09)
+
+9. [PRO]为节目和季"刷新元数据"窗口添加是否递归刷新的选项（仅支持4.9）
+
+![image](https://github.com/user-attachments/assets/2090f246-6e03-417a-8df9-5225cbddc410)
