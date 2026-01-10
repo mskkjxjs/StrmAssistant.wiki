@@ -3,23 +3,21 @@
 UI功能非美化，主要是优化或改造UI相关的逻辑。
 
 1. 电影剧集页面按偏好隐藏演职人员，非删除，仍可搜索，支持隐藏`无头像人员`或`仅显示演员`
-2. 对于缺少元数据匹配的剧集集标题自动补全显示，与Plex一致，效果如下展示
-3. 美化分集标题显示，效果如下展示
-4. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`，支持基于剧集组
-5. 首位管理员的自定义媒体库排序作用于所有用户
-6. 实现用户界面隐藏合集媒体库，非删除
-7. [PRO]显示电视节目总集数而非未观看数
-8. [PRO]当前集播放完成后，自动将之前有播放进度的集标记为已播放
-9. [PRO]优化媒体项目显示顺序
-10. [PRO]在电视节目页面显示合集时，同时考虑季的合集归属
-11. [PRO]按从新到旧显示日志
+2. 对于缺少元数据匹配的剧集集标题自动补全显示，与Plex一致，美化多部分标题显示
+3. 查看缺少的集支持`TMDB`，原生只支持`TVDB`，遵照媒体库设置的优先级，若无则`TMDB`，支持基于剧集组
+4. 首位管理员的自定义媒体库排序作用于所有用户
+5. 用户界面隐藏合集媒体库，非删除
+6. [PRO]显示电视节目总集数而非未观看数
+7. [PRO]按偏好调整项目的显示顺序，支持倒序显示季集
+8. [PRO]在电视节目页面显示合集时，同时考虑季的合集归属
+9. [PRO]按从新到旧显示日志
 
-![image](https://github.com/user-attachments/assets/699d79a2-7742-440d-8f8b-9b9398f5a850)
+![image](https://github.com/user-attachments/assets/07164e16-1776-4249-99ad-b857a7c63b86)
 
 ### 说明
 
 1. 开启"总集数代替未观看数"后，无法在节目和季页面标记或反映所有的集已看完，但不影响每集的状态
-2. 关于"优化媒体项目显示顺序"
+2. 关于"按偏好调整项目的显示顺序"
     1. 优化自然排序算法用于按"标题"排序：比如"白蛇：缘起"会排在"白蛇2：青蛇劫起"之前
     2. 优化库内合集按"加入日期"排序：考虑合集内项目的最早或最晚入库时间
 3. 查看缺少的集有官方API，可做进一步自动化操作。
@@ -45,15 +43,20 @@ curl -X GET 'http://localhost:8096/emby/Shows/Missing?ParentId=37111&IncludeSpec
 
 ### 效果展示
 
-原始文件名为`廉政狙击.Mission.Run.2022.E01.60FPS.2160p.WEB-DL.H265.AAC.2Audio-SeeWEB.mkv`，在隐藏功能的作用下，所有集都正常匹配到第1季。由于TMDB没有第27集，Emby默认用文件名展示，优化后显示成第27集，图片来自视频截图。
+1. 原始文件名为`廉政狙击.Mission.Run.2022.E01.60FPS.2160p.WEB-DL.H265.AAC.2Audio-SeeWEB.mkv`，在隐藏功能的作用下，所有集都正常匹配到第1季。由于TMDB没有第27集，Emby默认用文件名展示，优化后显示成第27集，图片来自视频截图。
 
 ![image](https://github.com/user-attachments/assets/de21edc0-eb73-451a-b4c0-360f10834049)
 
-查看缺少的集来自`TMDB`，支持基于剧集组
+2. 查看缺少的集来自`TMDB`，支持基于剧集组
 
 ![image](https://github.com/user-attachments/assets/97f6c0c3-1566-493f-afe5-24d829ba5fe3)
 
-分集若为上下集时，附加部分标题显示为`下部分`，若多集则显示为`第X部分`
+3. 多部分若为上下集时，附加部分标题显示为`下部分`，若多集则显示为`第X部分`
 
 ![image](https://github.com/user-attachments/assets/cb39e89e-2f6e-425e-840f-56ae06ee2b16)
 ![image](https://github.com/user-attachments/assets/23989bf0-82bb-4a32-a5c9-a6ff54cbaa7b)
+
+4. 倒序显示季集
+
+![image](https://github.com/user-attachments/assets/827c14e8-e456-4db0-92ad-804dca960b8e)
+![image](https://github.com/user-attachments/assets/5b679667-47e9-4a8f-9247-48a994a55cf0)
