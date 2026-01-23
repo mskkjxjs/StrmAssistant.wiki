@@ -12,7 +12,7 @@ System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12):
    at MonoMod.Core.Platforms.SimpleNativeDetour.Finalize()
 ```
 
-2. 魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志。因群晖系统限制，每次重启后须运行`sudo mount -o remount,exec /tmp`后再启动Emby套件，插件的魔改功能才能启用，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 解决。
+2. [PRO版已解决]魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志。因群晖系统限制，每次重启后须运行`sudo mount -o remount,exec /tmp`后再启动Emby套件，插件的魔改功能才能启用，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 解决。
 
 ```
 2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
