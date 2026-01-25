@@ -37,4 +37,6 @@
 ![image](https://github.com/user-attachments/assets/5b032d54-b9ba-42ab-a355-75914154d14c)
 ![image](https://github.com/user-attachments/assets/aa507285-b24f-45be-b229-dfb9085b6f50)
 
-附带支持读取`season00-poster.jpg`命名规范的特别篇的海报，可兼容其他刮削软件，默认仅支持`season-specials-poster.jpg`
+### 隐藏功能
+
+附带支持读取`season00-poster.jpg`命名规范的特别篇的海报，可兼容其他刮削软件，Emby官方仅支持`season-specials-poster.jpg`
