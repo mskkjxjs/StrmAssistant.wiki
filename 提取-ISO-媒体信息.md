@@ -3,6 +3,7 @@
 1. [PRO]支持提取ISO和BDMV的媒体信息，可记录播放进度，为各播放器提供更丰富的信息
 2. [PRO]支持为ISO和BDMV从MLPS提取音轨语言，字幕语言以及章节
 3. [PRO]支持检测双层杜比P7原盘，正确显示增强层媒体信息
+4. [PRO]自定义ffprobe可用于处理smb协议的链接
 
 **注意**：支持本地或直连挂载以及本地路径形式的Strm，不支持http形式的目标为ISO的Strm
 
@@ -33,3 +34,26 @@
 ![image](https://github.com/user-attachments/assets/f8e6d527-9520-45f7-b103-3e3109beacda)
 
 ![image](https://github.com/user-attachments/assets/b4618258-f323-4498-a269-3467609f8c65)
+
+### SMB协议
+
+自定义ffprobe还可用于处理如下smb协议的链接，但ffprobe需自编译，并启用了`--enable-libsmbclient`编译选项
+
+`smb://media:password@192.168.1.202/media/moviepilot/movie/F1：狂飙飞车 (2025) {tmdb-911430}/F1：狂飙飞车.F1.The.Movie.2025.2160p.WEB-DL.DDP5.1.Atmos.H265.HDR.DV-DIY@HDSWEB.mkv`
+
+<details>
+<summary>点击查看ffprobe自编译</summary>
+
+```
+sudo apt update
+sudo apt install -y build-essential git pkg-config yasm nasm libsmbclient-dev libbluray-dev
+git clone --depth 1 --branch release/7.1 https://git.ffmpeg.org/ffmpeg.git
+cd ffmpeg
+./configure --enable-libsmbclient --enable-libbluray --enable-gpl --enable-version3
+make -j$(nproc)
+sudo make install
+```
+
+</details>
+
+编译安装完成后，可运行`/usr/local/bin/ffprobe -hide_banner -protocols`确认支持的协议包含smb
