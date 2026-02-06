@@ -1,8 +1,13 @@
+### 功能
+
+1. 支持所有图像类型的原语言海报
+2. 解锁支持刮削含语言的fanart（剧照/背景图）
+3. 附带支持读取`season00-poster.jpg`命名规范的特别篇的海报，可兼容其他刮削软件，Emby官方仅支持`season-specials-poster.jpg`
+4. [PRO]支持跨多个图像刮削器优选原语言海报，原语言由第一个图像刮削器的数据决定。
+
 ### 使用
 
-打开魔改开关，媒体库设置中选择需要的图像获取器，支持`TMDB`, `TVDB`, `Fanart`原语言海报，然后刷新媒体元数据并勾选替换现有图像即可。支持所有图像类型的原语言海报。
-
-[PRO]支持跨多个图像刮削器优选原语言海报，原语言由第一个图像刮削器的数据决定。
+打开魔改开关，媒体库设置中选择需要的图像获取器，支持`TMDB`, `TVDB`, `Fanart`原语言海报，然后刷新媒体元数据并勾选替换现有图像即可。
 
 ![image](https://github.com/user-attachments/assets/0567c44e-3844-4a26-9dbe-13050a6c6e45)
 
@@ -36,7 +41,3 @@
 
 ![image](https://github.com/user-attachments/assets/5b032d54-b9ba-42ab-a355-75914154d14c)
 ![image](https://github.com/user-attachments/assets/aa507285-b24f-45be-b229-dfb9085b6f50)
-
-### 隐藏功能
-
-附带支持读取`season00-poster.jpg`命名规范的特别篇的海报，可兼容其他刮削软件，Emby官方仅支持`season-specials-poster.jpg`
