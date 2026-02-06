@@ -4,6 +4,12 @@
 
 ![image](https://github.com/user-attachments/assets/42824be3-df5e-46f3-bce6-91a03f2640db)
 
+#### 处理机制
+
+基于媒体新增入库事件，媒体被加入追更队列，每30秒处理一批。对于"媒体信息提取"和"原生片头探测"的追更任务，媒体入库事件发生后至少等待10秒才会被处理，可手工修改插件目录的配置文件`configuration\Strm Assistant.json`中的配置项`"CatchupMinimumDelaySeconds": 10`来调整，重启Emby生效（具体用途参考 [https://github.com/sjtuross/StrmAssistant/issues/176](https://github.com/sjtuross/StrmAssistant/issues/176)）
+
+流程说明：扫库入库 -> 刮削元数据和图片完成 -> 新增入库事件触发 -> 追更任务处理
+
 #### 追更剧集元数据刷新说明
 
 **注意**：刮削器API返回的数据相对于网站可能会有延迟，因此结果未必跟网站一致
