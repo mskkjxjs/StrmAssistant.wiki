@@ -13,7 +13,7 @@
 
 关于超时：
 
-单个ffprobe任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExtractionTimeoutMs": 60000`，重启Emby生效。注意：超时太大会造成任务拥塞。ISO提取若默认超时小于120秒，自动调整为120秒。
+单个ffprobe任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExtractionTimeoutMs": 60000`，重启Emby生效。注意：超时太大会造成任务拥塞。ISO提取若默认超时小于120秒，自动调整为120秒。
 
 ### 黑名单
 
@@ -21,9 +21,9 @@
 
 ![image](https://github.com/user-attachments/assets/f9c8119a-e1c8-41d3-ba7d-2e373bf794fc)
 
-2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeKeywords": ""`为`"MediaInfoExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
+2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeKeywords": ""`为`"MediaInfoExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
-3. 默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"MediaInfoExcludeMediaContainers": ""`来启用，重启Emby生效。
+3. 默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"MediaInfoExcludeMediaContainers": ""`来启用，重启Emby生效。
 
 ### 独占模式
 
