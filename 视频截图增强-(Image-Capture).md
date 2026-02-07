@@ -30,7 +30,7 @@
 ### 注意
 
 1. 主线程数修改后需重启Emby才会对FFmpeg生效
-2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
+2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
 3. 单个ffmpeg截图任务默认超时时间为60秒，主线程数每多一个，每个任务增加5秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认60000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。
 
 ### Dolby Vision
@@ -44,7 +44,7 @@
 <details>
 <summary>点击查看linux的额外步骤</summary>
 
-1. 修改插件目录的配置文件`configuration\Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
+1. 修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
 2. 安装mesa vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认
 3. 如果选择自定义ffmpeg后验证失败，可尝试CPU模式，以下为相关命令和修改内容。
 
