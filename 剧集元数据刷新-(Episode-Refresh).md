@@ -12,15 +12,10 @@
 
 ![image](https://github.com/user-attachments/assets/c5fc2307-df9f-4caf-884f-c87c12e7c543)
 
-4. 元数据增强设置界面可选择剧集元数据刷新的媒体库范围以及回溯天数
+4. 元数据增强设置界面可选择剧集元数据刷新的偏好设置，回溯天数以及媒体库范围
+
+![image](https://github.com/user-attachments/assets/66bd1c9b-0f59-44d5-ac0c-37896abda9b4)
 
 ![image](https://github.com/user-attachments/assets/090f77c2-beb7-463b-8bd7-67f334a9a653)
 
-**注意**：
-
-1. 媒体库范围同时作用于追更模式和计划任务。
-2. 刷新选项范围一般都全部启用，故设置界面已隐藏，可在配置文件`Strm Assistant_MetadataEnhanceOptions.json`中按需修改，重启生效。
-
-`"EpisodeRefreshOptionScope": "NoOverview,NoImage,NonChineseOverview,DefaultEpisodeName,ReplaceCapturedImage"`
-
-![image](https://github.com/user-attachments/assets/66bd1c9b-0f59-44d5-ac0c-37896abda9b4)
+**注意**：媒体库范围同时作用于追更模式和计划任务。
