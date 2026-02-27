@@ -12,6 +12,8 @@
 3. 若id对应的媒体已有媒体信息，直接生成json并返回，即本地数据优先原则
 4. 无论是来自请求的json还是返回的json，都会清除外挂字幕和片头片尾的信息
 5. 若来自请求的json无大小和时长，或者真实提取媒体信息失败，都会返回空的json
+6. 若启用了恢复模式，不会做真实的媒体信息提取
+7. 该请求不会做视频截图
 
 ![image](https://github.com/user-attachments/assets/1759fad3-d614-43f5-a53d-133a5b9be89c)
 
@@ -23,9 +25,9 @@
 
 #### Emby服务端
 
-以docker为例，`/config`为映射的Emby配置目录，说明配置步骤。更好地理解架构和设置，请阅读 https://github.com/joshuaboniface/rffmpeg 项目的相关文档。
+以docker为例，`/config`为映射的Emby配置目录，说明配置步骤。更好地理解架构，了解功能和设置，请阅读 https://github.com/joshuaboniface/rffmpeg 项目的相关文档。
 
-1. 下载放入rffmpeg并设置可执行权限，然后创建软连接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`
+1. 下载放入rffmpeg并设置可执行权限，然后创建软链接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`
 2. 在宿主机上创建ssh公私钥`ssh-keygen -t rsa -b 4096 -f ./id_rsa -N "" && cat ./id_rsa.pub >> ./authorized_keys`，私钥id_rsa放入`/config/bin`目录中，并设置600权限
 3. 下载放入配置文件rffmpeg.yaml，一般只需调整id_rsa的真实路径，按本示例即为`/config/bin/id_rsa`
 4. 下载放入静态ssh二进制（win/mac不需要）
@@ -117,7 +119,7 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 
 媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`。此自定义ffprobe将用于插件的追更任务和计划任务，Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
 
-![image](https://github.com/user-attachments/assets/ef88ac88-6f07-4187-8284-758ab336bf10)
+![image](https://github.com/user-attachments/assets/c74c9a8a-0e72-48d0-b13b-ef1231fc62a9)
 
 ```
 2026-02-27 16:39:48.323 Info Strm Assistant: Running custom ffprobe as user: bin
