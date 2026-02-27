@@ -17,20 +17,23 @@
 
 ### 负载均衡方案
 
-利用一个本地封装器rffmpeg，通过ssh在远程服务器或docker中执行ffprobe命令，支持多个节点负载均衡。相关文件可从此 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/rffmpeg 目录中下载。
+利用一个本地封装器rffmpeg，通过ssh在远程服务器或docker中执行ffprobe命令，支持多个节点负载均衡。相关路径需在节点中可访问，此过程无路径转换功能。
+
+相关文件可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/rffmpeg 下载。
 
 #### Emby服务端
 
-以docker为例，/config为映射的Emby配置目录
+以docker为例，`/config`为映射的Emby配置目录，说明配置步骤。更好地理解架构和设置，请阅读 https://github.com/joshuaboniface/rffmpeg 项目的相关文档。
 
-1. 下载放入rffmpeg并创建软连接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`
-2. 在宿主机上创建ssh公私钥`ssh-keygen -t rsa -b 4096 -f ./id_rsa -N "" && cat ./id_rsa.pub >> ./authorized_keys`，私钥id_rsa放入/config/bin目录中，并设置600权限
-3. 下载放入配置文件rffmpeg.yaml，只需调整id_rsa的真实路径，按本示例即改为`/config/bin/id_rsa`
-4. 下载放入静态ssh（win/mac不需要）
+1. 下载放入rffmpeg并设置可执行权限，然后创建软连接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`
+2. 在宿主机上创建ssh公私钥`ssh-keygen -t rsa -b 4096 -f ./id_rsa -N "" && cat ./id_rsa.pub >> ./authorized_keys`，私钥id_rsa放入`/config/bin`目录中，并设置600权限
+3. 下载放入配置文件rffmpeg.yaml，一般只需调整id_rsa的真实路径，按本示例即为`/config/bin/id_rsa`
+4. 下载放入静态ssh二进制（win/mac不需要）
 5. 进入docker控制台，运行`./rffmpeg status`初始化数据库和日志文件，运行`./rffmpeg add -w 1 -n ubuntu-focal 192.168.1.132`添加节点，支持添加多个节点
 
 ```
 cd /config/bin
+
 /config/bin # ls -l
 total 13270
 lrwxrwxrwx    1 bin      bin              9 Feb 21 23:31 ffmpeg -> ./rffmpeg
@@ -85,12 +88,13 @@ services:
     restart: unless-stopped
 ```
 
-#### 测试
+#### 测试验证
 
-回到Emby服务端，进入docker控制台，运行`./ffprobe -version`命令，即可获得以下来自节点的输出结果。
+回到Emby服务端，进入docker控制台，运行`./ffprobe -version`命令，即可获得如下来自节点的输出结果。配置文件rffmpeg.yaml中可启用debug模式排查问题。
 
 ```
 cd /config/bin
+
 /config/bin # ./ffprobe -version
 Feb 27 16:32:00 INF database in use: sqlite
 Feb 27 16:32:00 INF starting rffmpeg args=-version as=./ffprobe
