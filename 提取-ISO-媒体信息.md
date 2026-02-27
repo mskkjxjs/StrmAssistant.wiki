@@ -25,7 +25,7 @@
 
 3. 媒体信息提取的设置页中选择该ffprobe，然后保存。此自定义ffprobe仅用于提取ISO的媒体信息，其他类型的媒体以及Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
 
-![image](https://github.com/user-attachments/assets/ef88ac88-6f07-4187-8284-758ab336bf10)
+![image](https://github.com/user-attachments/assets/c74c9a8a-0e72-48d0-b13b-ef1231fc62a9)
 
 ### 补充说明
 
@@ -37,9 +37,9 @@
 
 ### SMB协议
 
-自定义ffprobe还可用于处理如下smb协议的链接，但ffprobe需自编译，并启用了`--enable-libsmbclient`编译选项
+自定义ffprobe还可用于处理如下smb协议的链接，但ffprobe需自编译，并启用了`--enable-libsmbclient`编译选项。另外也可采用外置节点的方案，具体参考[分布式媒体信息提取 (Distributed Extract)](分布式媒体信息提取-(Distributed-Extract))
 
-`smb://media:password@192.168.1.202/media/moviepilot/movie/F1：狂飙飞车 (2025) {tmdb-911430}/F1：狂飙飞车.F1.The.Movie.2025.2160p.WEB-DL.DDP5.1.Atmos.H265.HDR.DV-DIY@HDSWEB.mkv`
+`smb://user:password@192.168.1.202/media/moviepilot/movie/F1：狂飙飞车 (2025) {tmdb-911430}/F1：狂飙飞车.F1.The.Movie.2025.2160p.WEB-DL.DDP5.1.Atmos.H265.HDR.DV-DIY@HDSWEB.mkv`
 
 <details>
 <summary>点击查看ffprobe自编译</summary>
