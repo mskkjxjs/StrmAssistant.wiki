@@ -27,7 +27,7 @@
 
 以docker为例，`/config`为映射的Emby配置目录，说明配置步骤。更好地理解架构，了解功能和设置，请阅读 https://github.com/joshuaboniface/rffmpeg 项目的相关文档。
 
-1. 下载放入rffmpeg并设置可执行权限，然后创建软链接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`
+1. 下载放入rffmpeg并设置可执行权限，然后创建软链接`ln -s ./rffmpeg ffprobe`和`ln -s ./rffmpeg ffmpeg`（Windows上的创建命令为`mklink ffprobe.exe rffmpeg.exe`和`mklink rffmpeg.exe rffmpeg.exe`）
 2. 在宿主机上创建ssh公私钥`ssh-keygen -t rsa -b 4096 -f ./id_rsa -N "" && cat ./id_rsa.pub >> ./authorized_keys`，私钥id_rsa放入`/config/bin`目录中，并设置600权限
 3. 下载放入配置文件rffmpeg.yaml，一般只需调整id_rsa的真实路径，按本示例即为`/config/bin/id_rsa`
 4. 下载放入静态ssh二进制（win/mac不需要）
