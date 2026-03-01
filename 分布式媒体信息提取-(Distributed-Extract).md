@@ -5,7 +5,7 @@
 
 ### 集中共享方案
 
-中央服务应用收集视频或音频的哈希值和媒体信息json，调度所有用户"提取媒体信息"的请求，执行提取、恢复、收集媒体信息等操作，以实现不同用户之间共享媒体信息。在这个流程中，插件的作用是提供接口`POST /Items/SyncMediaInfo`，按以下规则处理。Id和Path为url参数，Id优先，支持基于Path查询Id。
+中央服务应用收集视频或音频的哈希值和媒体信息json，调度所有用户"提取媒体信息"的请求，执行提取、恢复、收集媒体信息等操作，以实现不同用户之间共享媒体信息。在这个流程中，插件的作用是提供接口`POST /Items/SyncMediaInfo`，按以下规则处理。Id和Path为url参数，Id优先，支持基于Path查询Id，注意Path需url编码。
 
 1. POST请求体为空时，Id对应的媒体无媒体信息，执行真实的媒体信息提取，并返回json
 2. POST请求体为json时，Id对应的媒体无媒体信息，直接恢复媒体信息，并返回json
@@ -17,7 +17,11 @@
 
 ![image](https://github.com/user-attachments/assets/f5efdc72-cd49-4818-bc50-45a5fb2b248a)
 
-**注意**：Path是指Emby中媒体文件的路径，编辑元数据可查看。
+**注意**：Path是指Emby中媒体文件的路径，编辑元数据可查看，此为示例请求。
+
+```
+http://localhost:8096/emby/Items/SyncMediaInfo?Path=%2Fmnt%2Fmedia%2Fmovie%2FF1%EF%BC%9A%E7%8B%82%E9%A3%99%E9%A3%9E%E8%BD%A6%20%282025%29%20%7Btmdb-911430%7D%2FF1%EF%BC%9A%E7%8B%82%E9%A3%99%E9%A3%9E%E8%BD%A6.F1.The.Movie.2025.2160p.WEB-DL.DDP5.1.Atmos.H265.HDR.DV-DIY%40HDSWEB.strm&api_key=dae561d4567c49d2994669596d2e8f01
+```
 
 ![image](https://github.com/user-attachments/assets/246cf134-ca63-4b2b-82bc-dbf074b9054a)
 
