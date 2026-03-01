@@ -5,17 +5,21 @@
 
 ### 集中共享方案
 
-中央服务应用收集视频或音频的哈希值和媒体信息json，调度所有用户"提取媒体信息"的请求，执行提取、恢复、收集媒体信息等操作，以实现不同用户之间共享媒体信息。在这个流程中，插件的作用是提供接口`POST /Items/{Id}/SyncMediaInfo`，按以下规则处理：
+中央服务应用收集视频或音频的哈希值和媒体信息json，调度所有用户"提取媒体信息"的请求，执行提取、恢复、收集媒体信息等操作，以实现不同用户之间共享媒体信息。在这个流程中，插件的作用是提供接口`POST /Items/SyncMediaInfo`，按以下规则处理。Id和Path为url参数，Id优先，支持基于Path查询Id。
 
-1. POST请求体为空时，id对应的媒体无媒体信息，执行真实的媒体信息提取，并返回json
-2. POST请求体为json时，id对应的媒体无媒体信息，直接恢复媒体信息，并返回json
+1. POST请求体为空时，Id对应的媒体无媒体信息，执行真实的媒体信息提取，并返回json
+2. POST请求体为json时，Id对应的媒体无媒体信息，直接恢复媒体信息，并返回json
 3. 若id对应的媒体已有媒体信息，直接生成json并返回，即本地数据优先原则
 4. 无论是来自请求的json还是返回的json，都会清除外挂字幕和片头片尾的信息
 5. 若来自请求的json无大小和时长，或者真实提取媒体信息失败，都会返回空的json
 6. 若启用了恢复模式，不会做真实的媒体信息提取
 7. 该请求不会做视频截图
 
-![image](https://github.com/user-attachments/assets/1759fad3-d614-43f5-a53d-133a5b9be89c)
+![image](https://github.com/user-attachments/assets/f5efdc72-cd49-4818-bc50-45a5fb2b248a)
+
+**注意**：Path是指Emby中媒体文件的路径，编辑元数据可查看。
+
+![image](https://github.com/user-attachments/assets/246cf134-ca63-4b2b-82bc-dbf074b9054a)
 
 ### 负载均衡方案
 
