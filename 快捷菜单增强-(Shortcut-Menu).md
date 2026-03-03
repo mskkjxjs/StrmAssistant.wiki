@@ -28,3 +28,7 @@
 9. [PRO]为节目和季"刷新元数据"窗口添加是否递归刷新的选项（仅支持4.9）
 
 ![image](https://github.com/user-attachments/assets/2090f246-6e03-417a-8df9-5225cbddc410)
+
+10. [PRO]季页面多选集，快捷菜单添加删除、下载、转换选项
+
+![image](https://github.com/user-attachments/assets/f8c30cad-168c-4b32-9a35-02b6644e2f40)
