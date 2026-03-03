@@ -15,9 +15,13 @@
 6. 若启用了恢复模式，不会做真实的媒体信息提取
 7. 该请求不会做视频截图
 
-![image](https://github.com/user-attachments/assets/f5efdc72-cd49-4818-bc50-45a5fb2b248a)
+![image](https://github.com/user-attachments/assets/718e3f74-90e5-4163-aede-9b4bd0bd6e20)
 
-**注意**：Path是指Emby中媒体文件的路径，编辑元数据可查看，此为示例请求。
+**注意**：
+
+1. 如果基于Id或Path找不到媒体，或者不是视频，http响应为400 Bad Request
+2. 如果无媒体信息，比如提取失败，http响应为200 OK，但响应体的内容为空数组`[]`
+3. Path是指Emby中媒体文件的路径，编辑元数据可查看，以下为示例请求
 
 ```
 http://localhost:8096/emby/Items/SyncMediaInfo?Path=%2Fmnt%2Fmedia%2Fmovie%2FF1%EF%BC%9A%E7%8B%82%E9%A3%99%E9%A3%9E%E8%BD%A6%20%282025%29%20%7Btmdb-911430%7D%2FF1%EF%BC%9A%E7%8B%82%E9%A3%99%E9%A3%9E%E8%BD%A6.F1.The.Movie.2025.2160p.WEB-DL.DDP5.1.Atmos.H265.HDR.DV-DIY%40HDSWEB.strm&api_key=dae561d4567c49d2994669596d2e8f01
