@@ -5,7 +5,8 @@
 3. 附带解锁支持提取Strm音乐的内嵌封面
 4. [PRO]支持后处理，电影或家庭视频截图时，自动生成16:9的fanart（背景图/壁纸），用于横屏展示
 5. [PRO]支持后处理，确保图像比例最佳（横屏16:9 / 竖屏2:3），比如21:9的剧集视频，截图自动调整为16:9
-6. [PRO]自定义ffmpeg可用于DV P5视频截图（含章节图），解决截图发绿的问题
+6. [PRO]自定义ffmpeg可用于DV P5视频截图和章节图，解决截图发绿的问题
+7. [PRO]自定义ffmpeg支持ISO视频截图和章节图
 
 ![image](https://github.com/user-attachments/assets/e551de22-332f-4d96-84af-2c47a370b07f)
 
@@ -30,7 +31,7 @@
 ### 注意
 
 1. 主线程数修改后需重启Emby才会对FFmpeg生效
-2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。
+2. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"ImageCaptureExcludeMediaContainers": ""`来启用并重启Emby生效。如果要排除ISO原盘视频截图，则填写`Iso,BlurayIso,Bluray`
 3. 单个ffmpeg截图任务默认超时时间为120秒，主线程数每多一个，每个任务增加10秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认120000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。
 
 ### Dolby Vision
@@ -39,14 +40,13 @@
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
 3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后会自动做可用性验证，成功或失败都可从Emby日志中查看具体信息。此自定义ffmpeg仅用于DV P5视频截图，其他类型的视频以及Emby自身功能还是使用原生自带的ffmpeg，不会有任何副作用。
 
-![image](https://github.com/user-attachments/assets/e3c5c65d-2594-47ab-9feb-15e9c2cf63b0)
+![image](https://github.com/user-attachments/assets/18804ac4-9785-4cc0-bd5d-fb4a7f2948c3)
 
 <details>
 <summary>点击查看linux的额外步骤</summary>
 
-1. 修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureMesaVulkan": true`来启用
-2. 安装mesa vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认
-3. 如果选择自定义ffmpeg后验证失败，可尝试CPU模式，以下为相关命令和修改内容。
+1. 安装Mesa Vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认。注意：测试成功的Mesa驱动版本号为23.2.1，高版本反而可能会有问题。
+2. 如果选择自定义ffmpeg后验证失败，可尝试CPU模式，以下为相关命令和修改内容。
 
 ```
 sudo systemctl stop emby-server
@@ -60,7 +60,7 @@ sudo systemctl restart emby-server
 Environment="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json"
 ```
 
-4. docker可用linuxserver/emby镜像（因为是glibc的底层系统），添加以下环境变量。VK_ICD_FILENAMES可选，用途同上。
+3. docker可用linuxserver/emby镜像（因为是glibc的底层系统），添加以下环境变量。VK_ICD_FILENAMES可选，用途同上。
 
 ```
 - DOCKER_MODS=linuxserver/mods:universal-package-install
