@@ -4,6 +4,8 @@
 - [中文搜索增强](中文搜索增强)
 - [代理服务器 (Proxy Server)](代理服务器-(Proxy-Server))
 - [已知问题 (Known Issue)](已知问题-(Known-Issue))
+- [PRO版安装和授权](PRO版安装和授权)
+- [PRO版的功能](PRO版的功能)
 
 ## [媒体信息提取](媒体信息提取-(MediaInfo-Extract))
 - [变相多线程入库](变相多线程入库)
