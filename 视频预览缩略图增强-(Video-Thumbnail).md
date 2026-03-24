@@ -1,11 +1,10 @@
 ### 用途
 
 1. 多线程生成章节图，视频预览缩略图`BIF`，解锁支持Strm，与媒体信息持久化的`JSON`文件搭配可实现恢复。
-
-![image](https://github.com/user-attachments/assets/8d07cffb-ca41-40f2-a0f7-0107b117b8d1)
-
-2. [PRO]支持后处理，确保图像比例最佳，比如21:9的视频，截图自动调整为16:9
+2. [PRO]支持后处理，确保图像比例最佳，比如21:9的视频，章节图或BIF自动调整为16:9
 3. [PRO]自定义ffmpeg支持提取ISO章节图（不含BIF）
+
+![image](https://github.com/user-attachments/assets/e551de22-332f-4d96-84af-2c47a370b07f)
 
 ### 生成
 
