@@ -38,9 +38,16 @@
 
 1. 需要GPU，支持win，不支持mac和arm64，实验性支持linux，但因技术原因需以下额外步骤，且仅支持glibc的系统比如Ubuntu/Debian
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
-3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后会自动做可用性验证，成功或失败都可从Emby日志中查看具体信息。此自定义ffmpeg仅用于DV P5视频截图，其他类型的视频以及Emby自身功能还是使用原生自带的ffmpeg，不会有任何副作用。
+3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会做自检，看到`Custom ffmpeg supports vulkan+libplacebo: True`代表自检通过。
 
 ![image](https://github.com/user-attachments/assets/18804ac4-9785-4cc0-bd5d-fb4a7f2948c3)
+
+```
+2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg supports bluray input protocol: True
+2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg supports smb input protocol: False
+2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg supports vulkan+libplacebo: True
+2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg uses rffmpeg backend: False
+```
 
 <details>
 <summary>点击查看linux的额外步骤</summary>
