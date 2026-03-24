@@ -16,9 +16,9 @@
 
 ![image](https://github.com/user-attachments/assets/2edef5d2-0e5a-4959-8d9d-0246ddeb5d47)
 
-[PRO]演员刷新偏好设置可组合设置刷新策略，支持仅刷无头像演员。
+[PRO]演员刷新偏好设置可组合设置刷新策略
 
-![image](https://github.com/user-attachments/assets/549e0fef-fd06-44f0-ad83-69f94b9ae3d4)
+![image](https://github.com/user-attachments/assets/6a81df78-e1ee-498d-89e3-9eb06ee1ba06)
 
 社区版可手工修改配置文件`Strm Assistant_MetadataEnhanceOptions.json`中`RefreshPersonMode`调整刷新策略。默认值为`Default`，不扫30天内刷新或保存过的演员。`FullRefresh`无视刷新时间全量扫，`NoAdult`不更新"成人"演员信息。比如：`"RefreshPersonMode": "FullRefresh,NoAdult"`代表全量扫但不更新成人演员。`FullImageRefresh`代表无论是否有头像都刷新。保存设置后重启生效。
 
