@@ -34,3 +34,16 @@
 如果同时搭配追更模式使用，相当于取代了Emby默认单线程入库流程为多线程。
 
 另外，计划任务提取媒体信息时，单任务超时时间会自动用设置的线程数乘以Emby默认的60秒，避免多线程情况下单任务超时导致有些片扫不出来。
+
+### 补充说明
+
+1. 为避免各种广告，内嵌的元数据和图片会被自动清理，只对电影和剧集视频生效。如果是自制的视频，有使用内嵌元信息的需求，启用如下的媒体库设置即可。
+
+![image](https://github.com/user-attachments/assets/944ce73c-bcc8-4b10-aa25-24c179aadd9c)
+
+2. 因Emby自带的ffprobe版本过老，某些媒体信息的细节未能识别，比如奈飞带Atmos的EAC3音轨。可安装"Emby Diagnostics"插件，指定新版的ffprobe，即可全局启用。
+
+![image](https://github.com/user-attachments/assets/76759448-5fd8-4026-afb4-53bd6c37edec)
+
+![image](https://github.com/user-attachments/assets/b639a129-49ff-4881-b090-a98f6d0ddfd8)
+![image](https://github.com/user-attachments/assets/cfb93d70-a7bc-4233-8530-570b184ab5f4)
