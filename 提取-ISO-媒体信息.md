@@ -4,6 +4,7 @@
 2. [PRO]支持为ISO和BDMV从MLPS提取音轨语言，字幕语言以及章节
 3. [PRO]支持检测双层杜比P7原盘，正确显示增强层媒体信息
 4. [PRO]自定义ffprobe可用于处理smb协议的链接
+5. [PRO]自定义ffmpeg支持ISO视频截图和章节图
 
 **注意**：支持本地或直连挂载以及本地路径形式的Strm，不支持http形式的目标为ISO的Strm
 
@@ -11,7 +12,7 @@
 
 #### Windows
 
-无需任何设置
+仅提取媒体信息，则无需任何设置
 
 #### Linux & macOS
 
@@ -25,7 +26,11 @@
 
 3. 媒体信息提取的设置页中选择该ffprobe，然后保存。此自定义ffprobe仅用于提取ISO的媒体信息，其他类型的媒体以及Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
 
-![image](https://github.com/user-attachments/assets/c74c9a8a-0e72-48d0-b13b-ef1231fc62a9)
+![image](https://github.com/user-attachments/assets/bf71a655-f0a1-4bb7-8997-47e90338af38)
+
+4. 自定义ffmpeg的设置要求类似，支持ISO视频截图和章节图（不含BIF，因资源消耗过大），下图为原盘章节图。
+
+![image](https://github.com/user-attachments/assets/8434fa91-1667-4779-9904-c217b91af517)
 
 ### 补充说明
 
