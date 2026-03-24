@@ -4,6 +4,7 @@
 2. 解锁支持刮削含语言的fanart（剧照/背景图）
 3. 附带支持读取`season00-poster.jpg`命名规范的特别篇的海报，可兼容其他刮削软件，Emby官方仅支持`season-specials-poster.jpg`
 4. [PRO]支持跨多个图像刮削器优选原语言海报
+5. [PRO]支持区分简中和繁中的海报和徽标
 
 ### 使用
 
@@ -20,6 +21,8 @@
 ![image](https://github.com/user-attachments/assets/2aec9479-9c17-4535-9d0f-740414b9580f)
 ![image](https://github.com/user-attachments/assets/72c34080-1adc-422c-85c2-46c4f60fbd41)
 
+4. [PRO]区分简中和繁中海报是基于tmdb的图像元数据，因有些繁中海报的语言在tmdb还是zh-CN，需改成zh-TW或者zh-HK才行，反之亦然。
+
 ### 效果
 
 ![image](https://github.com/user-attachments/assets/4011fce1-5b08-4af1-9c70-6b559cef8eef)
@@ -28,7 +31,7 @@
 ![image](https://github.com/user-attachments/assets/c80cf352-374b-44ef-aa05-fb849f898203)
 ![image](https://github.com/user-attachments/assets/c38d7686-b2eb-4b2b-a796-aa16a36ff271)
 
-**剧集原语言季海报**
+原语言季海报
 
 ![image](https://github.com/user-attachments/assets/e15502f3-54ee-41fb-baf2-e5ffa5b0d1f8)
 
@@ -42,3 +45,7 @@
 
 ![image](https://github.com/user-attachments/assets/5b032d54-b9ba-42ab-a355-75914154d14c)
 ![image](https://github.com/user-attachments/assets/aa507285-b24f-45be-b229-dfb9085b6f50)
+
+支持区分简中和繁中的海报和徽标
+
+![image](https://github.com/user-attachments/assets/8e8d4dc4-4bd6-43ef-9954-17692ab78e70)
