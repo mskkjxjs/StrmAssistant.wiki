@@ -5,6 +5,7 @@
 ![image](https://github.com/user-attachments/assets/8d07cffb-ca41-40f2-a0f7-0107b117b8d1)
 
 2. [PRO]支持后处理，确保图像比例最佳，比如21:9的视频，截图自动调整为16:9
+3. [PRO]自定义ffmpeg支持提取ISO章节图（不含BIF）
 
 ### 生成
 
@@ -29,7 +30,7 @@
 
 2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeKeywords": ""`为`"VideoThumbnailExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
-3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。
+3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。如果要排除ISO原盘提取章节图，则填写`Iso,BlurayIso,Bluray`
 
 ### 效果
 
