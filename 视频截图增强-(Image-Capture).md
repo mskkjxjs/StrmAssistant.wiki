@@ -5,8 +5,8 @@
 3. 附带解锁支持提取Strm音乐的内嵌封面
 4. [PRO]支持后处理，电影或家庭视频截图时，自动生成16:9的fanart（背景图/壁纸），用于横屏展示
 5. [PRO]支持后处理，确保图像比例最佳（横屏16:9 / 竖屏2:3），比如21:9的剧集视频，截图自动调整为16:9
-6. [PRO]自定义ffmpeg可用于DV P5视频截图和章节图，解决截图发绿的问题
-7. [PRO]自定义ffmpeg支持ISO视频截图和章节图
+6. [PRO]自定义ffmpeg可用于DV P5视频截图，解决截图发绿的问题
+7. [PRO]自定义ffmpeg支持ISO视频截图
 
 ![image](https://github.com/user-attachments/assets/e551de22-332f-4d96-84af-2c47a370b07f)
 
