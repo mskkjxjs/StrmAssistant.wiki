@@ -102,6 +102,46 @@ services:
     restart: unless-stopped
 ```
 
+以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，以下为进阶设置说明：
+
+1. 替换使用群友制作的worker镜像`ghcr.io/wontdoanything/rffmpeg-worker:latest`，支持Dobly Vision以及ISO视频截图
+2. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
+
+```
+cat /etc/exports
+/mnt/user/appdata/embyserver/cache/temp 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,fsid=0)
+```
+
+3. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
+4. 环境变量VK_ICD_FILENAMES用于启用Vulkan的CPU模拟模式，x64设置为`/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`，arm64设置为`/usr/share/vulkan/icd.d/lvp_icd.aarch64.json`
+
+```
+services:
+  rffmpeg-worker:
+    image: ghcr.io/wontdoanything/rffmpeg-worker:latest
+    container_name: rffmpeg-worker
+    network_mode: bridge
+    ports:
+      - "2222:22"
+    environment:
+      SSH_USER: emby
+      SSH_UID: 99
+      SSH_GID: 100
+      VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+    volumes:
+      - ./.ssh:/host_ssh:ro
+      - emby-temp:/config/cache/temp
+    restart: unless-stopped
+
+volumes:
+  emby-temp:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: addr=192.168.1.202,rw,nfsvers=4,hard,timeo=600,retrans=2
+      device: ":/"
+```
+
 #### 测试验证
 
 回到Emby服务端，进入docker控制台，运行`./ffprobe -version`命令，即可获得如下来自节点的输出结果。配置文件rffmpeg.yaml中可启用debug模式排查问题。
@@ -129,16 +169,93 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 
 #### 插件设置
 
-媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`。此自定义ffprobe将用于插件的追更任务和计划任务，Emby自身还是使用原生自带的ffprobe，不会有任何副作用。
+媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`。此自定义ffprobe将用于插件的追更任务和计划任务，Emby自身还是使用原生自带的ffprobe，不会有任何副作用。ffmpeg设置类似。以下为设置之后自检的日志。
 
-![image](https://github.com/user-attachments/assets/c74c9a8a-0e72-48d0-b13b-ef1231fc62a9)
+![image](https://github.com/user-attachments/assets/bf71a655-f0a1-4bb7-8997-47e90338af38)
 
 ```
-2026-02-27 16:39:48.323 Info Strm Assistant: Running custom ffprobe as user: bin
-2026-02-27 16:39:48.323 Info Strm Assistant: ProcessRun 'ffprobe' Execute: /config/bin/ffprobe -hide_banner -protocols
-2026-02-27 16:39:48.330 Debug Strm Assistant: ProcessRun 'ffprobe' Started.
-2026-02-27 16:39:48.845 Info Strm Assistant: ProcessRun 'ffprobe' Process exited with code 0
-2026-02-27 16:39:48.846 Info Strm Assistant: Custom ffprobe supports bluray input protocol: True
-2026-02-27 16:39:48.846 Info Strm Assistant: Custom ffprobe supports smb input protocol: True
-2026-02-27 16:39:48.846 Info Strm Assistant: Custom ffprobe uses rffmpeg backend: True
+2026-03-29 00:25:43.548 Info Strm Assistant: Running custom ffprobe as user: emby
+2026-03-29 00:25:43.550 Info Strm Assistant: ProcessRun 'ffprobe' Execute: /var/lib/emby/bin/ffprobe -version
+2026-03-29 00:25:43.551 Debug Strm Assistant: ProcessRun 'ffprobe' Started.
+2026-03-29 00:25:43.961 Info Strm Assistant: ProcessRun 'ffprobe' Process exited with code 0 - Succeeded
+2026-03-29 00:25:43.963 Debug Strm Assistant: ffprobe stdout:
+	ffprobe version 7.1.3-7.1.3 Copyright (c) 2007-2025 the FFmpeg developers
+	built with gcc 14 (Debian 14.2.0-19)
+	configuration: --disable-debug --disable-doc --disable-ffplay --enable-ffmpeg --enable-ffprobe --enable-libsmbclient --enable-libbluray --enable-gpl --enable-version3 --enable-openssl --enable-vulkan --enable-libplacebo --extra-version=7.1.3 --prefix=/usr/local
+	libavutil      59. 39.100 / 59. 39.100
+	libavcodec     61. 19.101 / 61. 19.101
+	libavformat    61.  7.100 / 61.  7.100
+	libavdevice    61.  3.100 / 61.  3.100
+	libavfilter    10.  4.100 / 10.  4.100
+	libswscale      8.  3.100 /  8.  3.100
+	libswresample   5.  3.100 /  5.  3.100
+	libpostproc    58.  3.100 / 58.  3.100
+	
+2026-03-29 00:25:43.963 Debug Strm Assistant: ffprobe stderr:
+	Mar 29 00:25:43 INF database in use: sqlite
+	Mar 29 00:25:43 INF starting rffmpeg args=-version as=/var/lib/emby/bin/ffprobe
+	Mar 29 00:25:43 DBG trying host=ubuntu-focal
+	Mar 29 00:25:43 DBG running ssh test
+	Mar 29 00:25:43 DBG ssh test succeeded
+	Mar 29 00:25:43 DBG selecting host as idle
+	Mar 29 00:25:43 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
+	Mar 29 00:25:43 INF running command host=ubuntu-focal
+	Mar 29 00:25:43 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffprobe -version"
+	Pseudo-terminal will not be allocated because stdin is not a terminal.
+	Mar 29 00:25:43 INF finished rffmpeg successfully
+	
+2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe supports bluray input protocol: True
+2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe supports smb input protocol: True
+2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe uses rffmpeg backend: True
+```
+
+```
+2026-03-29 00:30:18.113 Info Strm Assistant: Running custom ffmpeg as user: emby
+2026-03-29 00:30:18.113 Info Strm Assistant: ProcessRun 'ffmpeg' Execute: /var/lib/emby/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf "libplacebo" -f null -
+2026-03-29 00:30:18.113 Debug Strm Assistant: ProcessRun 'ffmpeg' Started.
+2026-03-29 00:30:19.199 Info Strm Assistant: ProcessRun 'ffmpeg' Process exited with code 0 - Succeeded
+2026-03-29 00:30:19.199 Debug Strm Assistant: ffmpeg stdout:
+	
+2026-03-29 00:30:19.199 Debug Strm Assistant: ffmpeg stderr:
+	Mar 29 00:30:18 INF database in use: sqlite
+	Mar 29 00:30:18 INF starting rffmpeg args="-init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -" as=/var/lib/emby/bin/ffmpeg
+	Mar 29 00:30:18 DBG trying host=ubuntu-focal
+	Mar 29 00:30:18 DBG running ssh test
+	Mar 29 00:30:18 DBG ssh test succeeded
+	Mar 29 00:30:18 DBG selecting host as idle
+	Mar 29 00:30:18 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
+	Mar 29 00:30:18 INF running command host=ubuntu-focal
+	Mar 29 00:30:18 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -"
+	Pseudo-terminal will not be allocated because stdin is not a terminal.
+	ffmpeg version 7.1.3-7.1.3 Copyright (c) 2000-2025 the FFmpeg developers
+	  built with gcc 14 (Debian 14.2.0-19)
+	  configuration: --disable-debug --disable-doc --disable-ffplay --enable-ffmpeg --enable-ffprobe --enable-libsmbclient --enable-libbluray --enable-gpl --enable-version3 --enable-openssl --enable-vulkan --enable-libplacebo --extra-version=7.1.3 --prefix=/usr/local
+	  libavutil      59. 39.100 / 59. 39.100
+	  libavcodec     61. 19.101 / 61. 19.101
+	  libavformat    61.  7.100 / 61.  7.100
+	  libavdevice    61.  3.100 / 61.  3.100
+	  libavfilter    10.  4.100 / 10.  4.100
+	  libswscale      8.  3.100 /  8.  3.100
+	  libswresample   5.  3.100 /  5.  3.100
+	  libpostproc    58.  3.100 / 58.  3.100
+	Input #0, lavfi, from 'color=c=black:s=16x16:d=1':
+	  Duration: N/A, start: 0.000000, bitrate: N/A
+	  Stream #0:0: Video: wrapped_avframe, yuv420p, 16x16 [SAR 1:1 DAR 1:1], 25 fps, 25 tbr, 25 tbn
+	Stream mapping:
+	  Stream #0:0 -> #0:0 (wrapped_avframe (native) -> wrapped_avframe (native))
+	Press [q] to stop, [?] for help
+	Output #0, null, to 'pipe:':
+	  Metadata:
+	    encoder         : Lavf61.7.100
+	  Stream #0:0: Video: wrapped_avframe, yuv420p(progressive), 16x16 [SAR 1:1 DAR 1:1], q=2-31, 200 kb/s, 25 fps, 25 tbn
+	      Metadata:
+	        encoder         : Lavc61.19.101 wrapped_avframe
+	[out#0/null @ 0x55b5dbf897c0] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+	frame=   25 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.00 bitrate=N/A speed=1.29x    
+	Mar 29 00:30:19 INF finished rffmpeg successfully
+	
+2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports bluray input protocol: True
+2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports smb input protocol: True
+2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports vulkan+libplacebo: True
+2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg uses rffmpeg backend: True
 ```
