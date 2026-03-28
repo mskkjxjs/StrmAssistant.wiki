@@ -104,7 +104,7 @@ services:
 
 以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，以下为进阶设置说明：
 
-1. 替换使用群友制作的worker镜像`ghcr.io/wontdoanything/rffmpeg-worker:latest`，支持Dobly Vision以及ISO视频截图
+1. 使用群友制作的worker镜像`ghcr.io/wontdoanything/rffmpeg-worker:latest`，支持Dobly Vision以及ISO视频截图
 2. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
 
 ```
@@ -113,7 +113,7 @@ cat /etc/exports
 ```
 
 3. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
-4. 环境变量VK_ICD_FILENAMES用于启用Vulkan的CPU模拟模式，x64设置为`/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`，arm64设置为`/usr/share/vulkan/icd.d/lvp_icd.aarch64.json`
+4. 设置环境变量VK_ICD_FILENAMES用于启用Vulkan的CPU模拟模式，x64设置为`/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`，arm64设置为`/usr/share/vulkan/icd.d/lvp_icd.aarch64.json`
 
 ```
 services:
@@ -169,9 +169,11 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 
 #### 插件设置
 
-媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`。此自定义ffprobe将用于插件的追更任务和计划任务，Emby自身还是使用原生自带的ffprobe，不会有任何副作用。ffmpeg设置类似。以下为设置之后自检的日志。
+媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`，ffmpeg设置类似。
 
 ![image](https://github.com/user-attachments/assets/bf71a655-f0a1-4bb7-8997-47e90338af38)
+
+ffprobe自检日志
 
 ```
 2026-03-29 00:25:43.548 Info Strm Assistant: Running custom ffprobe as user: emby
@@ -208,6 +210,8 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe supports smb input protocol: True
 2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe uses rffmpeg backend: True
 ```
+
+ffmpeg自检日志
 
 ```
 2026-03-29 00:30:18.113 Info Strm Assistant: Running custom ffmpeg as user: emby
