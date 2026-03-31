@@ -36,7 +36,7 @@
 
 ### Dolby Vision
 
-1. 实验性支持linux，不支持mac，但因技术原因需以下额外步骤，或者使用群友构建的Emby镜像 https://hub.docker.com/r/bxgms/emby-vulkan
+1. 实验性支持linux，不支持mac，但因技术原因需以下额外步骤，或者使用群友构建的Emby镜像 https://hub.docker.com/r/bxgms/emby-vulkan 且已内置可用的自定义ffmpeg
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
 3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会做自检，看到`Custom ffmpeg supports vulkan+libplacebo: True`代表自检通过。
 
