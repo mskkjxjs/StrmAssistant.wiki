@@ -109,7 +109,7 @@ services:
 
 ```
 cat /etc/exports
-/mnt/user/appdata/embyserver/cache/temp 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash,fsid=0)
+/mnt/user/appdata/embyserver/cache/temp 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
 ```
 
 3. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
@@ -137,9 +137,9 @@ volumes:
   emby-temp:
     driver: local
     driver_opts:
-      type: nfs
-      o: addr=192.168.1.202,rw,nfsvers=4,hard,timeo=600,retrans=2
-      device: ":/"
+      type: nfs4
+      o: addr=192.168.1.56,rw,soft,timeo=10,retrans=2
+      device: ":/mnt/user/appdata/embyserver/cache/temp"
 ```
 
 #### 测试验证
