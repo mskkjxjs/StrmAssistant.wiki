@@ -104,7 +104,7 @@ services:
 
 以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，以下为进阶设置说明：
 
-1. 使用群友制作的worker镜像`ghcr.io/wontdoanything/rffmpeg-worker:latest`，支持Dobly Vision以及ISO视频截图
+1. 使用群友构建的worker镜像 https://hub.docker.com/r/bxgms/rffmpeg-worker-vulkan 支持Dobly Vision以及ISO视频截图
 2. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
 
 ```
