@@ -118,7 +118,7 @@ cat /etc/exports
 ```
 services:
   rffmpeg-worker:
-    image: ghcr.io/wontdoanything/rffmpeg-worker:latest
+    image: bxgms/rffmpeg-worker-vulkan:trixie-mesa23.2.1
     container_name: rffmpeg-worker
     network_mode: bridge
     ports:
