@@ -2,7 +2,8 @@
 
 1. 多线程生成章节图，视频预览缩略图`BIF`，解锁支持Strm，与媒体信息持久化的`JSON`文件搭配可实现恢复。
 2. [PRO]支持后处理，确保图像比例最佳，比如21:9的视频，章节图或BIF自动调整为16:9
-3. [PRO]自定义ffmpeg支持提取ISO章节图（不含BIF）
+3. [PRO]自定义ffmpeg可用于DV P5章节图和BIF，解决图像发绿的问题
+4. [PRO]自定义ffmpeg支持提取ISO章节图（不含BIF）
 
 ![image](https://github.com/user-attachments/assets/e551de22-332f-4d96-84af-2c47a370b07f)
 
