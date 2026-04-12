@@ -18,15 +18,20 @@
 
 [PRO]演员刷新偏好设置可组合设置刷新策略
 
-![image](https://github.com/user-attachments/assets/6a81df78-e1ee-498d-89e3-9eb06ee1ba06)
+![image](https://github.com/user-attachments/assets/1c50d80a-8baa-46a8-a017-e9b1108e8e2b)
 
 社区版可手工修改配置文件`Strm Assistant_MetadataEnhanceOptions.json`中`RefreshPersonMode`调整刷新策略。默认值为`Default`，不扫30天内刷新或保存过的演员。`FullRefresh`无视刷新时间全量扫，`NoAdult`不更新"成人"演员信息。比如：`"RefreshPersonMode": "FullRefresh,NoAdult"`代表全量扫但不更新成人演员。`FullImageRefresh`代表无论是否有头像都刷新。保存设置后重启生效。
 
-**注意**：演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
+**注意**：
+
+1. 演员是共享的，没有媒体库的概念，确保以下高级设置的首选元数据语言为中文。
+2. [PRO]演员头像刷新只是刮削了链接，打开媒体页面时才会懒加载实际头像图片。"预先下载头像"策略在刷新演员时即会下载头像图片，缺点是整个刷新过程会变慢。
 
 ![image](https://github.com/user-attachments/assets/9447a749-b8da-45d8-8ac4-b4b3ea7e9784)
 
 3. 魔改支持从`Nfo`导入演员头像链接（如下`thumb`标签），这是Emby默认不加载纯`Nfo`元数据演员头像的根本原因，没有链接只能运行刷新演员计划任务。
+
+**注意**：自NfoMetadata插件1.0.86.0版开始，已支持导入演员头像链接，此功能会自动屏蔽
 
 ![image](https://github.com/user-attachments/assets/33ae035d-e20c-4a08-83b5-32d6b7ebfdbb)
 
