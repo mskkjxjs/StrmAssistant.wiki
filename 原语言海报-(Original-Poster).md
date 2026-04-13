@@ -21,7 +21,7 @@
 ![image](https://github.com/user-attachments/assets/2aec9479-9c17-4535-9d0f-740414b9580f)
 ![image](https://github.com/user-attachments/assets/72c34080-1adc-422c-85c2-46c4f60fbd41)
 
-4. [PRO]区分简中和繁中海报是基于tmdb的图像元数据，因有些繁中海报的语言在tmdb还是zh-CN，需改成zh-TW或者zh-HK才行，反之亦然。
+4. [PRO]区分简中和繁中海报是基于tmdb的图像元数据，因有些繁中海报的语言在tmdb还是zh-CN，需改成zh-TW或者zh-HK才行，反之亦然。首次启用后，须重启一次生效。
 
 ### 效果
 
