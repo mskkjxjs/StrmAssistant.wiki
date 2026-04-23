@@ -1,6 +1,6 @@
 ### 功能介绍
 
-类似于通过TMDB刮削元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [introdb.app](https://introdb.app) 和 [theintrodb.org](https://theintrodb.org)，在此对这些由社区共同贡献和维护的数据服务表示感谢。
+类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [introdb.app](https://introdb.app) 和 [theintrodb.org](https://theintrodb.org)，在此对这些由社区共同贡献和维护的数据服务表示感谢。
 
 ### 操作说明
 
@@ -19,5 +19,5 @@
 ### 注意事项
 
 1. 为避免影响扫库速度，新增入库的剧集不做自动的片头片尾刮削
-2. 先有数据以美剧为主，建议避免刮削国产剧，造成大量无效请求
+2. 现有数据以美剧为主，可提前去网站查看，建议避免刮削国产剧，造成大量无效请求
 3. 优先请求 [introdb.app](https://introdb.app) 若无片头片尾数据则回退 [theintrodb.org](https://theintrodb.org)，后者需优质的科学IP才能正常访问
