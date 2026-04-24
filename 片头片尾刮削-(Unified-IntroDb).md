@@ -1,12 +1,12 @@
 ### 功能介绍
 
-类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [introdb.app](https://introdb.app) 和 [theintrodb.org](https://theintrodb.org)，在此对这些由社区共同贡献和维护的数据服务表示感谢。
+类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [introdb.app](https://introdb.app) 和 [theintrodb.org](https://theintrodb.org)
 
 为避免产生大量刮削请求，本功能仅在手动刷新剧集时触发，旨在为待看剧集刮削片头片尾，用于各播放器，全库刷新不会触发。
 
 ### 操作说明
 
-1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`，名为"片头片尾聚合刮削器"
+1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`（片头片尾聚合刮削器）
  
 ![image](https://github.com/user-attachments/assets/772feb85-dfae-4f1f-83cd-8a65600336f2)
 
