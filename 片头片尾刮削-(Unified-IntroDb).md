@@ -10,7 +10,7 @@
  
 ![image](https://github.com/user-attachments/assets/772feb85-dfae-4f1f-83cd-8a65600336f2)
 
-2. （可选）查看网站是否已有片头片尾数据，比如：绝命毒师 https://introdb.app/shows/tt0903747
+2. （可选）查看网站是否已有片头片尾数据，比如：绝命毒师 https://introdb.app/shows/tt0903747 或 https://theintrodb.org/tv/1396
 
 3. 刷新元数据，如果之前没有片头，选"搜索缺少的元数据"即可，否则选替换或者预先清除片头标记
 
