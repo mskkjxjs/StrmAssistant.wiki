@@ -2,11 +2,11 @@
 
 类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [introdb.app](https://introdb.app) 和 [theintrodb.org](https://theintrodb.org)
 
-为避免产生大量刮削请求，本功能仅在手动刷新剧集时触发，旨在为待看剧集刮削片头片尾，用于各播放器，全库刷新不会触发。
+为避免产生大量刮削请求，本功能仅在手动刷新剧集或电影时触发，旨在为待看剧集刮削片头片尾，用于各播放器，全库刷新不会触发。
 
 ### 操作说明
 
-1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`（片头片尾聚合刮削器）
+1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`（片头片尾聚合刮削器），也支持电影媒体库（仅theintrodb有数据）
  
 ![image](https://github.com/user-attachments/assets/772feb85-dfae-4f1f-83cd-8a65600336f2)
 
@@ -23,5 +23,7 @@
 ### 注意事项
 
 1. 现有数据以美剧为主，建议提前去网站查看，避免刮削国产剧，造成大量无效请求
-2. 优先请求 [introdb.app](https://introdb.app) 若无片头片尾数据则回退 [theintrodb.org](https://theintrodb.org)，后者需优质的科学IP才能正常访问
-3. 遇到刮削问题时，请查看日志中的网络请求记录，重点关注是否出现超时或如403,429等状态码
+2. 遇到刮削问题时，请查看日志中的网络请求记录，重点关注是否出现超时或如403,404,429等状态码
+3. 优先请求 [introdb.app](https://introdb.app) 若无片头片尾数据则回退 [theintrodb.org](https://theintrodb.org)，后者需优质的科学IP才能正常访问。优先级可在片头片尾增强页面设置，提供apikey可提高每日使用限额，Tidb为theintrodb的简称。
+
+![image](https://github.com/user-attachments/assets/be875f32-6f95-43bf-b7d5-77757607182e)
