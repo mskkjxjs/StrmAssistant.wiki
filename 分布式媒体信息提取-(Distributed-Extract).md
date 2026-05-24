@@ -102,7 +102,9 @@ services:
     restart: unless-stopped
 ```
 
-以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，以下为进阶设置说明：
+以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，片头声纹提取，以下为进阶设置说明。
+
+#### 安装节点（进阶）
 
 1. 使用群友构建的worker镜像 https://hub.docker.com/r/bxgms/rffmpeg-worker-vulkan 支持Dobly Vision以及ISO视频截图
 2. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
@@ -167,13 +169,10 @@ libpostproc    58.  3.100 / 58.  3.100
 Feb 27 16:32:01 INF finished rffmpeg successfully
 ```
 
-#### 插件设置
+以下是Emby日志中插件的自检日志，点击查看。
 
-媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`，ffmpeg设置类似。
-
-![image](https://github.com/user-attachments/assets/bf71a655-f0a1-4bb7-8997-47e90338af38)
-
-ffprobe自检日志
+<details>
+<summary>自定义ffprobe自检日志</summary>
 
 ```
 2026-03-29 00:25:43.548 Info Strm Assistant: Running custom ffprobe as user: emby
@@ -211,29 +210,32 @@ ffprobe自检日志
 2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe uses rffmpeg backend: True
 ```
 
-ffmpeg自检日志
+</details>
+
+<details>
+<summary>自定义ffmpeg自检日志</summary>
 
 ```
-2026-03-29 00:30:18.113 Info Strm Assistant: Running custom ffmpeg as user: emby
-2026-03-29 00:30:18.113 Info Strm Assistant: ProcessRun 'ffmpeg' Execute: /var/lib/emby/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf "libplacebo" -f null -
-2026-03-29 00:30:18.113 Debug Strm Assistant: ProcessRun 'ffmpeg' Started.
-2026-03-29 00:30:19.199 Info Strm Assistant: ProcessRun 'ffmpeg' Process exited with code 0 - Succeeded
-2026-03-29 00:30:19.199 Debug Strm Assistant: ffmpeg stdout:
+2026-05-23 17:19:30.890 Info Strm Assistant: Running custom ffmpeg as user: emby
+2026-05-23 17:19:30.890 Info Strm Assistant: ProcessRun 'ffmpeg' Execute: /var/lib/emby/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf "libplacebo" -f null -
+2026-05-23 17:19:30.890 Debug Strm Assistant: ProcessRun 'ffmpeg' Started.
+2026-05-23 17:19:32.433 Info Strm Assistant: ProcessRun 'ffmpeg' Process exited with code 0 - Succeeded
+2026-05-23 17:19:32.433 Debug Strm Assistant: ffmpeg stdout:
 	
-2026-03-29 00:30:19.199 Debug Strm Assistant: ffmpeg stderr:
-	Mar 29 00:30:18 INF database in use: sqlite
-	Mar 29 00:30:18 INF starting rffmpeg args="-init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -" as=/var/lib/emby/bin/ffmpeg
-	Mar 29 00:30:18 DBG trying host=ubuntu-focal
-	Mar 29 00:30:18 DBG running ssh test
-	Mar 29 00:30:18 DBG ssh test succeeded
-	Mar 29 00:30:18 DBG selecting host as idle
-	Mar 29 00:30:18 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
-	Mar 29 00:30:18 INF running command host=ubuntu-focal
-	Mar 29 00:30:18 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -"
+2026-05-23 17:19:32.433 Debug Strm Assistant: ffmpeg stderr:
+	May 23 17:19:30 INF database in use: sqlite
+	May 23 17:19:30 INF starting rffmpeg args="-init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -" as=/var/lib/emby/bin/ffmpeg
+	May 23 17:19:30 DBG trying host=ubuntu-focal
+	May 23 17:19:30 DBG running ssh test
+	May 23 17:19:31 DBG ssh test succeeded
+	May 23 17:19:31 DBG selecting host as idle
+	May 23 17:19:31 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
+	May 23 17:19:31 INF running command host=ubuntu-focal
+	May 23 17:19:31 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -"
 	Pseudo-terminal will not be allocated because stdin is not a terminal.
 	ffmpeg version 7.1.3-7.1.3 Copyright (c) 2000-2025 the FFmpeg developers
 	  built with gcc 14 (Debian 14.2.0-19)
-	  configuration: --disable-debug --disable-doc --disable-ffplay --enable-ffmpeg --enable-ffprobe --enable-libsmbclient --enable-libbluray --enable-gpl --enable-version3 --enable-openssl --enable-vulkan --enable-libplacebo --extra-version=7.1.3 --prefix=/usr/local
+	  configuration: --disable-debug --disable-doc --disable-ffplay --enable-ffmpeg --enable-ffprobe --enable-libsmbclient --enable-libbluray --enable-chromaprint --enable-gpl --enable-version3 --enable-openssl --enable-vulkan --enable-libplacebo --extra-version=7.1.3 --prefix=/usr/local
 	  libavutil      59. 39.100 / 59. 39.100
 	  libavcodec     61. 19.101 / 61. 19.101
 	  libavformat    61.  7.100 / 61.  7.100
@@ -254,12 +256,21 @@ ffmpeg自检日志
 	  Stream #0:0: Video: wrapped_avframe, yuv420p(progressive), 16x16 [SAR 1:1 DAR 1:1], q=2-31, 200 kb/s, 25 fps, 25 tbn
 	      Metadata:
 	        encoder         : Lavc61.19.101 wrapped_avframe
-	[out#0/null @ 0x55b5dbf897c0] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-	frame=   25 fps=0.0 q=-0.0 Lsize=N/A time=00:00:01.00 bitrate=N/A speed=1.29x    
-	Mar 29 00:30:19 INF finished rffmpeg successfully
+	[out#0/null @ 0x562985f970c0] video:11KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+	frame=   25 fps= 22 q=-0.0 Lsize=N/A time=00:00:01.00 bitrate=N/A speed=0.887x    
+	May 23 17:19:32 INF finished rffmpeg successfully
 	
-2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports bluray input protocol: True
-2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports smb input protocol: True
-2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg supports vulkan+libplacebo: True
-2026-03-29 00:30:19.199 Info Strm Assistant: Custom ffmpeg uses rffmpeg backend: True
+2026-05-23 17:19:32.433 Info Strm Assistant: Custom ffmpeg supports bluray input protocol: True
+2026-05-23 17:19:32.433 Info Strm Assistant: Custom ffmpeg supports smb input protocol: True
+2026-05-23 17:19:32.433 Info Strm Assistant: Custom ffmpeg supports chromaprint: True
+2026-05-23 17:19:32.433 Info Strm Assistant: Custom ffmpeg supports vulkan+libplacebo: True
+2026-05-23 17:19:32.433 Info Strm Assistant: Custom ffmpeg uses rffmpeg backend: True
 ```
+
+</details>
+
+#### 插件设置
+
+媒体信息提取的设置页中选择以上步骤创建的ffprobe软链接，保存后会有如下日志`rffmpeg backend: True`，ffmpeg设置类似。
+
+![image](https://github.com/user-attachments/assets/bf71a655-f0a1-4bb7-8997-47e90338af38)
