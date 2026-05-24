@@ -116,6 +116,7 @@ cat /etc/exports
 
 3. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
 4. 设置环境变量VK_ICD_FILENAMES用于启用Vulkan的CPU模拟模式，x64设置为`/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`，arm64设置为`/usr/share/vulkan/icd.d/lvp_icd.aarch64.json`
+5. 分布式片头声纹提取需同时满足`chromaprint: True`和`rffmpeg backend: True`，可通过以下自定义ffmpeg自检日志确认。
 
 ```
 services:
