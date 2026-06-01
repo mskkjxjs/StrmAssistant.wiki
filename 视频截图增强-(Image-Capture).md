@@ -37,7 +37,7 @@
 
 ### Dolby Vision
 
-1. 实验性支持linux，不支持mac，但因技术原因需以下额外步骤，或者使用群友构建的Emby镜像 https://hub.docker.com/r/bxgms/emby-vulkan 且已内置可用的自定义ffmpeg
+1. 对于docker，需使用基于`linuxserver/emby`构建的自定义镜像 [https://hub.docker.com/r/sjtuross/emby-vulkan](https://hub.docker.com/r/sjtuross/emby-vulkan)，不支持官方镜像。
 2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
 3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会做自检，看到`Custom ffmpeg supports vulkan+libplacebo: True`代表自检通过。
 
@@ -51,29 +51,26 @@
 ```
 
 <details>
-<summary>点击查看linux的额外步骤</summary>
-
-1. 安装Mesa Vulkan驱动：`sudo apt-get install mesa-vulkan-drivers vulkan-tools`，完成后可运行`vulkaninfo | head`来确认。注意：测试成功的Mesa驱动版本号为23.2.1，高版本反而可能会有问题。
-2. 如果选择自定义ffmpeg后验证失败，可尝试CPU模式，以下为相关命令和修改内容。
+<summary>点击查看示例docker compose</summary>
 
 ```
-sudo systemctl stop emby-server
-sudo systemctl edit emby-server.service
-sudo systemctl daemon-reload
-sudo systemctl restart emby-server
-```
-
-```
-[Service]
-Environment="VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json"
-```
-
-3. docker可用linuxserver/emby镜像（因为是glibc的底层系统），添加以下环境变量。VK_ICD_FILENAMES可选，用途同上。
-
-```
-- DOCKER_MODS=linuxserver/mods:universal-package-install
-- INSTALL_PACKAGES=mesa-vulkan-drivers|vulkan-tools
-- VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+services:
+  emby:
+    image: sjtuross/emby-vulkan:latest
+    container_name: emby
+    hostname: emby
+    restart: unless-stopped
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.x86_64.json
+    volumes:
+      - ./config:/config
+      - ./media:/media
+    network_mode: bridge
+    ports:
+      - 8096:8096
 ```
 
 </details>
