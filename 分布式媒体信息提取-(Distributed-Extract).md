@@ -63,7 +63,7 @@ drwxr-xr-x    1 bin      bin              4 Feb 27 15:50 logs
 
 /config/bin # ./rffmpeg add -w 1 -n ubuntu-focal 192.168.1.132
 Feb 27 16:08:05 INF database in use: sqlite
-Feb 27 16:08:05 INF succesfully added host
+Feb 27 16:08:05 INF successfully added host
 
 /config/bin # ./rffmpeg status
 Feb 27 16:08:32 INF database in use: sqlite
@@ -88,7 +88,7 @@ ubuntu-focal  192.168.1.132  2   1       idle   N/A
 ```
 services:
   rffmpeg-worker:
-    image: ghcr.io/sjtuross/rffmpeg-worker:latest
+    image: sjtuross/rffmpeg-worker-vulkan:latest
     container_name: rffmpeg-worker
     network_mode: bridge
     ports:
@@ -102,26 +102,25 @@ services:
     restart: unless-stopped
 ```
 
-以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图，片头声纹提取，以下为进阶设置说明。
-
 #### 安装节点（进阶）
 
-1. 使用群友构建的worker镜像 https://hub.docker.com/r/bxgms/rffmpeg-worker-vulkan 支持Dobly Vision以及ISO视频截图
-2. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
+以上配置只能支持ffprobe即媒体信息提取，若需要分布式视频截图（支持Dobly Vision以及ISO视频截图），片头声纹提取，以下为进阶设置说明。
+
+1. NFS共享Emby配置目录中的temp目录，比如Emby所在的宿主机为192.168.1.202，配置目录为`/mnt/user/appdata/embyserver`，需要共享的temp目录即为`/mnt/user/appdata/embyserver/cache/temp`，以下为NFS共享示例。另外此Emby为docker，内部映射的temp目录路径为`/config/cache/temp`
 
 ```
 cat /etc/exports
 /mnt/user/appdata/embyserver/cache/temp 192.168.1.0/24(rw,sync,no_subtree_check,no_root_squash)
 ```
 
-3. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
+2. 如下docker compose所示，以docker卷的形式挂载以上NFS共享至worker内部，注意SSH_UID和SSH_GID须跟Emby的运行用户身份一致，此挂载路径`/config/cache/temp`须跟Emby实际访问路径一致，比如Emby docker内的路径，目的是确保temp目录可同时被worker和Emby读写。
+3. 分布式片头声纹提取需同时满足`chromaprint: True`和`rffmpeg backend: True`，可通过以下自定义ffmpeg自检日志确认。
 4. 设置环境变量VK_ICD_FILENAMES用于启用Vulkan的CPU模拟模式，x64设置为`/usr/share/vulkan/icd.d/lvp_icd.x86_64.json`，arm64设置为`/usr/share/vulkan/icd.d/lvp_icd.aarch64.json`
-5. 分布式片头声纹提取需同时满足`chromaprint: True`和`rffmpeg backend: True`，可通过以下自定义ffmpeg自检日志确认。
 
 ```
 services:
   rffmpeg-worker:
-    image: bxgms/rffmpeg-worker-vulkan:trixie-mesa23.2.1
+    image: sjtuross/rffmpeg-worker-vulkan:latest
     container_name: rffmpeg-worker
     network_mode: bridge
     ports:
@@ -202,8 +201,7 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 	Mar 29 00:25:43 DBG selecting host as idle
 	Mar 29 00:25:43 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
 	Mar 29 00:25:43 INF running command host=ubuntu-focal
-	Mar 29 00:25:43 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffprobe -version"
-	Pseudo-terminal will not be allocated because stdin is not a terminal.
+	Mar 29 00:25:43 DBG remote command="/var/lib/emby/bin/ssh -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffprobe -version"
 	Mar 29 00:25:43 INF finished rffmpeg successfully
 	
 2026-03-29 00:25:43.965 Info Strm Assistant: Custom ffprobe supports bluray input protocol: True
@@ -232,8 +230,7 @@ Feb 27 16:32:01 INF finished rffmpeg successfully
 	May 23 17:19:31 DBG selecting host as idle
 	May 23 17:19:31 DBG found optimal host hostname=192.168.1.132 id=1 servername=ubuntu-focal
 	May 23 17:19:31 INF running command host=ubuntu-focal
-	May 23 17:19:31 DBG remote command="/var/lib/emby/bin/ssh -t -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -"
-	Pseudo-terminal will not be allocated because stdin is not a terminal.
+	May 23 17:19:31 DBG remote command="/var/lib/emby/bin/ssh -o ConnectTimeout=1 -o ConnectionAttempts=1 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ControlMaster=auto -o ControlPath=/tmp/ssh-%%r@%%h:%%p -o ControlPersist=300 -i /var/lib/emby/bin/id_rsa -p 2222 emby@192.168.1.132 /usr/local/bin/ffmpeg -init_hw_device vulkan=vulkan -filter_hw_device vulkan -f lavfi -i color=c=black:s=16x16:d=1 -vf libplacebo -f null -"
 	ffmpeg version 7.1.3-7.1.3 Copyright (c) 2000-2025 the FFmpeg developers
 	  built with gcc 14 (Debian 14.2.0-19)
 	  configuration: --disable-debug --disable-doc --disable-ffplay --enable-ffmpeg --enable-ffprobe --enable-libsmbclient --enable-libbluray --enable-chromaprint --enable-gpl --enable-version3 --enable-openssl --enable-vulkan --enable-libplacebo --extra-version=7.1.3 --prefix=/usr/local
