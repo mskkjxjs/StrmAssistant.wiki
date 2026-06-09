@@ -37,9 +37,8 @@
 
 ### Dolby Vision
 
-1. 对于docker，需使用基于`linuxserver/emby`构建的自定义镜像 [https://hub.docker.com/r/sjtuross/emby-vulkan](https://hub.docker.com/r/sjtuross/emby-vulkan)，不支持官方镜像。
-2. 提供一个自定义的ffmpeg且启用了`--enable-vulkan --enable-libplacebo`编译选项，可通过运行`ffmpeg -version`来确认。通用静态版可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载，出处来自 https://github.com/BtbN/FFmpeg-Builds
-3. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会做自检，看到`Custom ffmpeg supports vulkan+libplacebo: True`代表自检通过。
+1. 从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffmpeg 下载对应平台的静态版ffmpeg
+2. 媒体信息提取的设置页中选择该ffmpeg，点击保存后插件会做自检，看到`Custom ffmpeg supports vulkan+libplacebo: True`代表自检通过。
 
 ![image](https://github.com/user-attachments/assets/18804ac4-9785-4cc0-bd5d-fb4a7f2948c3)
 
@@ -49,6 +48,8 @@
 2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg supports vulkan+libplacebo: True
 2026-03-24 12:11:31.811 Info Strm Assistant: Custom ffmpeg uses rffmpeg backend: False
 ```
+
+3. 对于docker，需使用基于`linuxserver/emby`构建的自定义镜像 [https://hub.docker.com/r/sjtuross/emby-vulkan](https://hub.docker.com/r/sjtuross/emby-vulkan)，不支持官方镜像。
 
 <details>
 <summary>点击查看示例docker compose</summary>
