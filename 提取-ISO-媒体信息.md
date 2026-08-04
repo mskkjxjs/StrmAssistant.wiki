@@ -3,8 +3,10 @@
 1. [PRO]支持提取ISO和BDMV的媒体信息，可记录播放进度，为各播放器提供更丰富的信息
 2. [PRO]支持为ISO和BDMV从MLPS提取音轨语言，字幕语言以及章节
 3. [PRO]支持检测双层杜比P7原盘，正确显示增强层媒体信息
-4. [PRO]支持本地路径，http链接、smb链接，后缀为ISO的Strm
+4. [PRO]支持本地路径，http链接、smb链接
 5. [PRO]自定义ffmpeg支持ISO视频截图和章节图
+
+**注意**：对于http链接的iso的识别，要求链接末尾为`.iso`或者strm文件名后缀为`.iso.strm`
 
 ### 设置
 
