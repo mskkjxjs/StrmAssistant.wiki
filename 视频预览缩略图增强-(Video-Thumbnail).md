@@ -30,7 +30,7 @@
 
 2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeKeywords": ""`为`"VideoThumbnailExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
-3. 默认不对ts/m2ts做视频截图，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"VideoThumbnailExcludeMediaContainers": ""`来启用并重启Emby生效。[PRO]如果要排除ISO原盘提取章节图，则填写`Iso`
+3. 由于ts/m2ts的特殊性，机能较弱的主机视频截图可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": ""`为`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。[PRO]如果要排除ISO原盘提取章节图，则填写`Iso`
 
 ### 效果
 
