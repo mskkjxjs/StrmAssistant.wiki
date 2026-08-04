@@ -23,7 +23,7 @@
 
 2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeKeywords": ""`为`"MediaInfoExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
-3. 默认不扫ts/m2ts，因为网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`为`"MediaInfoExcludeMediaContainers": ""`来启用，重启Emby生效。另外，如果要排除ISO，则填`Iso`，如果要排除AVI，则填`Avi`
+3. 由于ts/m2ts的特殊性，网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": ""`为`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。另外，如果要排除ISO，则填`Iso`，如果要排除AVI，则填`Avi`
 
 ### 独占模式
 
@@ -37,7 +37,7 @@
 
 ### 补充说明
 
-1. 为避免各种广告，内嵌的元数据和图片会被自动清理，只对电影和剧集视频生效。如果是自制的视频，有使用内嵌元信息的需求，启用如下的媒体库设置即可。没这个需求的，请务必关闭。
+1. 为避免各种广告，内嵌的元数据和图片会被自动清理，只对电影和剧集视频生效。如果是自制的视频，有使用内嵌元信息的需求，启用如下的媒体库设置即可。没这个需求的，请务必关闭。不启用此媒体库设置但仍希望保留视频的内嵌元数据，可手工修改配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ClearEmbeddedMetadata": "false"`，重启Emby生效。
 
 ![image](https://github.com/user-attachments/assets/944ce73c-bcc8-4b10-aa25-24c179aadd9c)
 
