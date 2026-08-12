@@ -9,9 +9,13 @@
 
 ### 生成
 
-1. 媒体库设置上启用视频预览缩略图，首先扫出媒体信息，然后运行以下图示的由插件提供的计划任务，可多线程生成视频预览缩略图`BIF`
+1. 媒体库设置上启用视频预览缩略图，选择"作为计划任务"，不要选"作为计划任务及添加媒体时"，避免原生的计划任务启动。
 
-![image](https://github.com/user-attachments/assets/26eabdec-9a74-459f-a3ed-04dc3b38f249)
+**注意**：对于Emby 4.9，请勿取消此设置"为不包含内嵌章节信息的视频生成章节"，否则没有章节的视频就无法生成章节图或BIF
+
+![image](https://github.com/user-attachments/assets/17abe011-f9b4-4bb7-801b-fa959ed2e6b69)
+
+2. 首先扫出媒体信息，然后运行以下图示的由插件提供的计划任务，即可多线程生成章节图或视频预览缩略图`BIF`
 
 ![image](https://github.com/user-attachments/assets/91e6f8c3-aaaa-4c41-be36-010c0ddb3fb7)
 
