@@ -40,11 +40,14 @@ System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12):
 {"LocalAddresses":[],"RemoteAddresses":[],"ServerName":"EMBY-PCGAME","Version":"4.9.0.50","Id":"48a3cda0a9464611901ad10049cfa649"}
 ```
 
-2. 对应的授权文件名则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件的内容和文件名均不可修改。
+2. 对应的授权文件则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件的内容和文件名均不可修改。
 
 ### 授权迁移
 
-1. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可。
+1. PRO版永久授权绑定一个Emby安装实例，配置迁移不影响。如果重新安装，恢复`data/device.txt`的内容为授权id即可，授权id就是授权文件名。
+
+**注意**：`data/device.txt`中的id末尾切勿有换行，否则会造成Emby前端显示错乱
+
 2. 多个Emby安装实例id不可重复，有黑名单机制作废授权。不再使用PRO版插件的Emby，建议删除`data/device.txt`后重启一次，Emby会自动重新生成一个id。
 
 ### [PRO版的功能](PRO版的功能)
