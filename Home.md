@@ -20,11 +20,11 @@
 **注意**：
 
 1. `dll`的权限和所有者须跟其他插件`dll`一致，否则自动更新可能因无写入权限而失败。
-2. 因GitHub API有限流阈值，如频繁遇到`Forbidden`更新错误或其他网络错误，可手工配置插件目录中的配置文件`configurations/Strm Assistant.json`中的如下配置项。`GitHubToken`用于解决更新检测遇到`Forbidden`的问题，至 https://github.com/settings/tokens 创建一个tokens (classic)，无需任何权限。`GitHubProxy`用于解决一般网络问题，有代理则不建议设置。
+2. 因GitHub API有限流阈值，如频繁遇到`Forbidden`更新错误或其他网络错误，可手工配置插件目录中的配置文件`configurations/Strm Assistant.json`中的如下配置项。`GitHubToken`用于解决更新检测遇到`Forbidden`的问题，至 https://github.com/settings/tokens 创建一个tokens (classic)，无需任何权限。`GitHubProxy`用于设置GitHub下载加速代理，有科学代理则不建议设置，可选的值有：`https://gh-proxy.com`, `https://ghproxy.net`等等。
 
 ```
 "GitHubToken": "ghp_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
-"GitHubProxy": "https://ghfast.top",
+"GitHubProxy": "",
 ```
 
 ### 卸载
