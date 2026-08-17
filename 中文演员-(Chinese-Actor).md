@@ -5,6 +5,7 @@
 3. 相同演员可能会重复，出现所谓"裂开"的效果
 4. 每季的页面不显示演职人员（不同季的演员可能不同）
 5. 节目系列的演职人员总是最后一季
+6. 打开演员页面卡顿，因为每隔一段时间Emby就会请求所有刮削器更新人物简介
 
 ### 解决方案
 
@@ -20,7 +21,11 @@
 
 ![image](https://github.com/user-attachments/assets/1c50d80a-8baa-46a8-a017-e9b1108e8e2b)
 
+"刷新30天未更新元数据"和"全量刷新元数据"用于控制是否全量刷演员的元数据；"刷新缺失头像"和"全量刷新头像"用于控制是否全量刷演员的头像；全量优先级高，但如果全都不选，所有演员都将跳过刷新。
+
 社区版可手工修改配置文件`Strm Assistant_MetadataEnhanceOptions.json`中`RefreshPersonMode`调整刷新策略。默认值为`Default`，不扫30天内刷新或保存过的演员。`FullRefresh`无视刷新时间全量扫，`NoAdult`不更新"成人"演员信息。比如：`"RefreshPersonMode": "FullRefresh,NoAdult"`代表全量扫但不更新成人演员。`FullImageRefresh`代表无论是否有头像都刷新。保存设置后重启生效。
+
+3. [PRO]打开演员页面时，避免请求所有刮削器更新人物简介
 
 **注意**：
 
