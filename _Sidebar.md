@@ -24,7 +24,7 @@
 - [拼音首字母排序](拼音首字母排序)
 - [TMDB 剧集组刮削 (Episode Group)](TMDB-剧集组刮削-(Episode-Group))
 - [本地剧集组刮削](本地剧集组刮削)
-- [剧集元数据刷新 (Episode Refresh)](剧集元数据刷新-(Episode-Refresh))
+- [元数据刷新 (Metadata Refresh)](元数据刷新-(Metadata-Refresh))
 - [替代 TMDB 配置](替代-TMDB-配置)
 - [构建本地元数据刮削源](构建本地元数据刮削源)
 - [豆瓣辅助刮削](豆瓣辅助刮削)
