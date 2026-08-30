@@ -36,6 +36,10 @@
 
 3. 由于ts/m2ts的特殊性，机能较弱的主机视频截图可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"VideoThumbnailExcludeMediaContainers": ""`为`"VideoThumbnailExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。[PRO]如果要排除ISO原盘提取章节图，则填写`Iso`
 
+### 超时
+
+[PRO]章节图和BIF的默认超时时间分别为10分钟和30分钟，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageExtractionTimeoutMultiplier": 2.0`调整超时倍率，默认值为2.0。倍率支持1.0至10.0范围内的数值，重启Emby生效。注意：超时太大会造成任务拥塞。
+
 ### 效果
 
 ![image](https://github.com/user-attachments/assets/9a1f5826-72f6-4a27-938c-a3533842e7c2)
