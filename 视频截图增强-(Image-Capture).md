@@ -33,7 +33,7 @@
 
 1. 主线程数修改后需重启Emby才会对FFmpeg生效
 2. 由于ts/m2ts的特殊性，机能较弱的主机视频截图可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageCaptureExcludeMediaContainers": ""`为`"ImageCaptureExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。[PRO]如果要排除ISO原盘视频截图，则填写`Iso`
-3. 单个ffmpeg截图任务默认超时时间为120秒，主线程数每多一个，每个任务增加10秒超时。如有需要可手工修改系统配置文件`config/system.xml`中的配置项`"ImageExtractionTimeoutMs": 0`（0代表默认120000毫秒），重启Emby生效。注意：超时太大会造成任务拥塞。
+3. 单个ffmpeg截图任务默认超时时间为120秒，主线程数每多一个，每个任务增加10秒超时。如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ImageExtractionTimeoutMultiplier": 2.0`调整超时倍率，默认值为2.0（因为原生默认超时为60秒）。倍率支持1.0至10.0范围内的数值，重启Emby生效。注意：超时太大会造成任务拥塞。
 
 ### Dolby Vision
 
