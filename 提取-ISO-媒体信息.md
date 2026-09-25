@@ -5,8 +5,9 @@
 3. [PRO]支持检测双层杜比P7原盘，正确显示增强层媒体信息
 4. [PRO]支持本地路径，http链接、smb链接
 5. [PRO]自定义ffmpeg支持ISO视频截图和章节图
+6. [PRO]支持DVD ISO且自动识别ISO是DVD还是蓝光
 
-**注意**：对于http链接的iso的识别，要求链接末尾为`.iso`或者strm文件名后缀为`.iso.strm`
+**注意**：对于http链接的iso的识别，要求链接末尾为`.iso`或者末段含`.iso.`或者strm文件名后缀为`.iso.strm`
 
 ### 设置
 
