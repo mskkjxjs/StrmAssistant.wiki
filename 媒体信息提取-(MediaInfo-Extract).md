@@ -23,7 +23,7 @@
 
 2. [PRO]支持基于关键字的黑名单，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeKeywords": ""`为`"MediaInfoExcludeKeywords": "trailer,sample"`（此为示例）来启用，重启Emby生效。
 
-3. 由于ts/m2ts的特殊性，网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": ""`为`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。另外，如果要排除ISO，则填`Iso`，如果要排除AVI，则填`Avi`
+3. 由于ts/m2ts的特殊性，网盘场景可能会扫很久并失败，如有需要可手工修改插件目录的配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"MediaInfoExcludeMediaContainers": ""`为`"MediaInfoExcludeMediaContainers": "MpegTs,Ts,M2Ts"`来排除，重启Emby生效。另外，如果要排除ISO，则填`Iso,BlurayIso,DvdIso`，如果要排除AVI，则填`Avi`
 
 ### 独占模式
 
@@ -41,7 +41,11 @@
 
 ![image](https://github.com/user-attachments/assets/944ce73c-bcc8-4b10-aa25-24c179aadd9c)
 
-2. 因Emby自带的ffprobe版本过老，某些媒体信息的细节未能识别，比如奈飞带Atmos的EAC3音轨。可安装"Emby Diagnostics"插件，指定新版的ffprobe，即可全局启用。
+2. [PRO]支持HDR Vivid媒体信息识别，要求文件名含`HDRVivid`或`HDR Vivid`或`HDR.Vivid`（注意：非strm文件的内容），并且配置了自定义ffprobe，可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffprobe 下载，如果不能满足文件命名的要求，也可按第3点的方法全局设置该静态版ffprobe
+
+![image](https://github.com/user-attachments/assets/05d50769-ae10-4320-8a8c-440a01d4abd2)
+
+3. 因Emby自带的ffprobe版本过老，某些媒体信息的细节未能识别，比如奈飞带Atmos的EAC3音轨。可安装"Emby Diagnostics"插件，指定新版的ffprobe，即可全局启用。
 
 ![image](https://github.com/user-attachments/assets/76759448-5fd8-4026-afb4-53bd6c37edec)
 
