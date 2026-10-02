@@ -5,15 +5,15 @@
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
 4. 如果存在，必须删除社区版`StrmAssistant.dll`，原有插件配置可重用
 5. 重启Emby至插件页面检查版本和设置
-6. 常规注意事项以及更新，请参看社区版的[安装和更新](Home)
+6. 关于更新、卸载和日志，请参看[安装和更新](Home)
 
 **注意**：
 
-1. Emby 4.9 win平台，若要使用中文搜索增强，须替换`%appdata%\Emby-Server\system\sqlite3.dll`为神医自编译版，从[这里](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/sqlite/win/sqlite-dll-win-x64-3490200-hardened.zip)下载解压。
+1. Emby 4.9 win平台，若要使用中文搜索增强，须替换`%appdata%\Emby-Server\system\sqlite3.dll`为神医自编译版，从[这里](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/sqlite/win_x64/sqlite-dll-win-x64-3490200-hardened.zip)下载解压。
 
 2. `amilys/embyserver`镜像可能内置社区版，不能与Pro的dll共存，请下载[占位空壳dll](https://github.com/sjtuross/StrmAssistant.Releases/blob/main/stub/StrmAssistant.zip) (仅3.5KB) 与`StrmAssistantPro.dll`一起放入plugins目录，这样既可避免共存问题，又不会影响Pro之后的自动更新。
 
-3. Emby 4.8 arm64或mac平台，若遇到如下崩溃日志，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
+3. Emby 4.8 arm64以及mac平台的所有Emby版本，若遇到如下崩溃日志或偶发的魔改失败，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
 
 <details>
 <summary>点击查看崩溃日志</summary>
