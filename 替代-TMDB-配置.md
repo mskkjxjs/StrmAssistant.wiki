@@ -9,4 +9,4 @@
 
 ### 隐藏功能
 
-启用替代tmdb配置后，全局启用http gzip，刮削api流量可减半，仅4.9.0.37及之后有效。
+启用替代tmdb配置后，全局启用http gzip，刮削api流量可减半，仅4.9.0.37及之后有效。如果遇到gzip相关的问题，比如AniDB刮削请求失败，可手工修改配置文件`configurations/Strm Assistant.json`中的配置项为`"EnableAutomaticDecompression": false`，重启Emby生效。
