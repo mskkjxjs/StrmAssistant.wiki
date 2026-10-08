@@ -1,4 +1,4 @@
-1. Emby 4.8 arm64或mac平台，若遇到如下崩溃日志，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
+1. Emby 4.8 arm64以及mac平台的所有Emby版本，若遇到如下崩溃日志或偶发的魔改失败，可设置环境变量`DOTNET_TieredCompilation=0`解决。因各种安装环境和方式不同，请询问AI正确有效的设置方式。
 
 ```
 Operating system: Linux version 6.8.0-1027-oracle (buildd@bos03-arm64-047) (aarch64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubu
@@ -12,16 +12,7 @@ System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12):
    at MonoMod.Core.Platforms.SimpleNativeDetour.Finalize()
 ```
 
-2. [PRO版已解决]魔改可能在某些定制的`Linux`系统上失败，比如群晖套件版，以下是错误日志。因群晖系统限制，每次重启后须运行`sudo mount -o remount,exec /tmp`后再启动Emby套件，插件的魔改功能才能启用，具体看 https://github.com/sjtuross/StrmAssistant/issues/6 解决。
-
-```
-2024-09-12 23:56:04.908 Debug Strm Assistant: Patch FFmpeg ResourcePool Failed by Harmony
-2024-09-12 23:56:04.908 Debug Strm Assistant: /tmp/mm-exhelper.so.WV5XqM.so: cannot open shared object file: No such file or directory
-2024-09-12 23:56:04.908 Debug Strm Assistant:    at HarmonyLib.PatchFunctions.UpdateWrapper(MethodBase original, PatchInfo patchInfo)
-   at HarmonyLib.PatchProcessor.Patch()
-   at HarmonyLib.Harmony.Patch(MethodBase original, HarmonyMethod prefix, HarmonyMethod postfix, HarmonyMethod transpiler, HarmonyMethod finalizer)
-   at StrmAssistant.EnableImageCapture.PatchResourcePool()
-```
+2. [PRO]开启"简繁混搜"后，搜索会同时匹配简体与繁体写法，搜索结果更完整。但由于SQLite FTS存在性能瓶颈，在较大的媒体库中可能导致搜索明显变慢，并增加CPU利用率。如果遇到搜索卡顿，可暂时关闭此选项；如需使用繁体字搜索，可改用"繁体转简体中文"，性能开销小很多。
 
 3. 某些封装不规范，或者编码特殊，或者损坏的视频，ffprobe无法提取媒体信息，这会导致计划任务重复处理。
 
