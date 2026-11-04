@@ -35,19 +35,31 @@
 
 另外，计划任务提取媒体信息时，单任务超时时间会自动用设置的线程数乘以Emby默认的60秒，避免多线程情况下单任务超时导致有些片扫不出来。
 
+### 常见问题
+
+对于本地路径的媒体，在真实提取之前会预先做目标文件的存在性校验，目的是尽快失败而不是等待ffprobe提取失败，因此会遇到这样的日志`MediaInfoExtract - Item skipped or non-existent`，这个日志一般会在以下情况出现：
+
+1. strm的目标路径在docker中不可访问
+    1. CD2/Alist/Rclone的真实媒体路径未映射
+    2. 映射的路径与strm中的目标路径不匹配
+    3. 因网盘工具更新重启导致Emby容器中掉挂载了
+    4. strm的目标文件真的不存在，请检查网盘
+2. 黑名单中排除的文件被跳过，比如ts/m2ts
+3. 有群友反馈关闭cd2的"缓存持久化"功能后问题消失
+
 ### 补充说明
 
-1. 为避免各种广告，内嵌的元数据和图片会被自动清理，只对电影和剧集视频生效。如果是自制的视频，有使用内嵌元信息的需求，启用如下的媒体库设置即可。没这个需求的，请务必关闭。不启用此媒体库设置但仍希望保留视频的内嵌元数据，可手工修改配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ClearEmbeddedMetadata": "false"`，重启Emby生效。
-
-![image](https://github.com/user-attachments/assets/944ce73c-bcc8-4b10-aa25-24c179aadd9c)
+1. 为避免各种广告，电影和剧集视频内嵌的元信息会被自动清理。如果有使用内嵌元信息的需求，可手工修改配置文件`configurations/Strm Assistant_MediaInfoExtractOptions.json`中的配置项`"ClearEmbeddedMetadata": "false"`，重启Emby生效。
 
 2. [PRO]支持HDR Vivid媒体信息识别，要求文件名含`HDRVivid`或`HDR Vivid`或`HDR.Vivid`（注意：非strm文件的内容），并且配置了自定义ffprobe，可从 https://github.com/sjtuross/StrmAssistant.Releases/tree/main/static-ffprobe 下载，如果不能满足文件命名的要求，也可按第3点的方法全局设置该静态版ffprobe
 
 ![image](https://github.com/user-attachments/assets/05d50769-ae10-4320-8a8c-440a01d4abd2)
 
-3. 因Emby自带的ffprobe版本过老，某些媒体信息的细节未能识别，比如奈飞带Atmos的EAC3音轨。可安装"Emby Diagnostics"插件，指定新版的ffprobe，即可全局启用。
+3. 因Emby自带的ffprobe版本过老，某些媒体信息的细节未能识别，比如奈飞带Atmos的EAC3音轨，ISO/REMUX中的Dobly Atmos或DTS:X音轨，USAC编码的AAC音轨。可安装`Emby Diagnostics`插件，指定自定义的ffprobe，即可全局用于媒体信息提取。
 
 ![image](https://github.com/user-attachments/assets/76759448-5fd8-4026-afb4-53bd6c37edec)
+
+![image](https://github.com/user-attachments/assets/1650abd9-3b32-44a7-af2b-1c037a535dd7)
 
 ![image](https://github.com/user-attachments/assets/b639a129-49ff-4881-b090-a98f6d0ddfd8)
 ![image](https://github.com/user-attachments/assets/cfb93d70-a7bc-4233-8530-570b184ab5f4)
