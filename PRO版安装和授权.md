@@ -3,9 +3,10 @@
 1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
 2. 授权文件放入`plugins/configurations`目录中
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
-4. 如果存在，必须删除社区版`StrmAssistant.dll`，原有插件配置可重用
-5. 重启Emby至插件页面检查版本和设置
-6. 关于更新、卸载和日志，请参看[主页](Home)
+4. 确保系统时间准确，时区不限
+5. 如果存在，必须删除社区版`StrmAssistant.dll`，原有插件配置可重用
+6. 重启Emby至插件页面检查版本和设置
+7. 关于更新、卸载和日志，请参看[主页](Home)
 
 **注意**：
 
@@ -41,6 +42,7 @@ System.ComponentModel.Win32Exception: System.ComponentModel.Win32Exception (12):
 ```
 
 2. 对应的授权文件则为`48a3cda0a9464611901ad10049cfa649.lic`且跟文件中的id一致，授权文件的内容和文件名均不可修改。
+3. 永久授权仅代表授权本身没有使用期限，不代表作者有义务永久维护或更新插件，且不包含技术支持。
 
 ### 授权迁移
 
