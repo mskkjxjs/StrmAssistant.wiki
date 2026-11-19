@@ -42,3 +42,4 @@
 - [复制媒体库](复制媒体库)
 - [UI 功能](UI-功能)
 - [快捷菜单增强 (Shortcut Menu)](快捷菜单增强-(Shortcut-Menu))
+- [探索发现 (Discover)](探索发现-(Discover))
