@@ -6,6 +6,7 @@
 - [已知问题 (Known Issue)](已知问题-(Known-Issue))
 - [PRO版安装和授权](PRO版安装和授权)
 - [PRO版的功能](PRO版的功能)
+- [PRO版更新日志](PRO版更新日志-(Changelog))
 
 ## [媒体信息提取](媒体信息提取-(MediaInfo-Extract))
 - [变相多线程入库](变相多线程入库)
