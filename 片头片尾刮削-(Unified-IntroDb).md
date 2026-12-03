@@ -1,6 +1,6 @@
 ### 功能
 
-类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [theintrodb.org](https://theintrodb.org) 和 [introdb.app](https://introdb.app)
+类似于刮削TMDB元数据和海报，本功能用于刮削片头片尾的时间点，数据源来自于 [theintrodb.org](https://theintrodb.org) / [introdb.app](https://introdb.app) / [skipdb.tv](https://skipdb.tv)
 
 ### 操作
 
@@ -8,7 +8,7 @@
 
 ![image](https://github.com/user-attachments/assets/772feb85-dfae-4f1f-83cd-8a65600336f2)
 
-2. （可选）查看网站是否已有片头片尾数据，比如：绝命毒师 https://theintrodb.org/tv/1396 或 https://introdb.app/shows/tt0903747
+2. （可选）查看网站是否已有片头片尾数据，比如：绝命毒师 https://theintrodb.org/tv/1396 或 https://introdb.app/shows/tt0903747 或 https://skipdb.tv/title/tt0903747
 
 3. 刷新元数据，如果之前没有片头，选"搜索缺少的元数据"即可，否则选替换或者预先清除片头标记
 
@@ -24,6 +24,6 @@
 2. 现有数据以美剧为主，建议提前去网站查看，避免刮削国产剧，造成大量无效请求。
 3. 遇到刮削问题时，请查看日志中的网络请求记录，重点关注是否出现超时或如403,404,429等状态码。
 4. 刮削的数据有6小时缓存，失效后才会再次请求API获取。
-5. 优先请求 [theintrodb.org](https://theintrodb.org) 若无片头片尾数据则回退 [introdb.app](https://introdb.app)，前者需优质的科学IP才能正常访问。优先级可在片头片尾增强页面设置，提供apikey可提高每日使用限额，Tidb为theintrodb的简称。
+5. 刮削源的优先级可设置，默认为`Tidb,IntroDb,SkipDb`，按顺序尝试直到成功，也可以只填一个，提供apikey可提高每日使用限额（SkipDb不需要），Tidb为theintrodb的简称，需优质的科学IP才能正常访问。
 
-![image](https://github.com/user-attachments/assets/5bceb315-41eb-43fe-a2fe-f21e7dfdd5a7)
+![image](https://github.com/user-attachments/assets/89e26e18-7b3c-47a0-8283-683e207d16fa)
