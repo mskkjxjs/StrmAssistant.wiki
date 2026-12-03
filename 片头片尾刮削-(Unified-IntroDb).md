@@ -4,7 +4,7 @@
 
 ### 操作
 
-1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`（片头片尾聚合刮削器），也支持电影媒体库（仅theintrodb有数据）
+1. 剧集媒体库设置添加集的刮削器`Unified IntroDb`（片头片尾聚合刮削器），也支持电影媒体库
 
 ![image](https://github.com/user-attachments/assets/772feb85-dfae-4f1f-83cd-8a65600336f2)
 
