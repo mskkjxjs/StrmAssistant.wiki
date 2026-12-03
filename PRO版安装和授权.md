@@ -1,6 +1,13 @@
+### 更新通道
+
+| 通道 | 支持范围 | 下载 |
+|---|---|---|
+| R410 | `4.8.5.0` - `4.10.2.0` 全范围，以及至 `4.11.0.13` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest) |
+| R411 | `4.11.0.19` - `4.11.0.21` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/tag/r411) |
+
 ### 安装说明
 
-1. 自[这里](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest)下载 `StrmAssistantPro.dll` 放入Emby配置目录下的 `plugins` 目录中
+1. 下载`StrmAssistantPro.dll`后放入Emby配置目录下的`plugins`目录中
 2. 授权文件放入`plugins/configurations`目录中
 3. 检查dll和授权文件的权限以及所有者与同目录其他文件一致
 4. 确保系统时间准确，时区不限
