@@ -25,9 +25,9 @@
 
 ![image](https://github.com/user-attachments/assets/4b8b559d-6a93-43d0-b22e-c189cadc058c)
 
-7. 筛选器中的"收藏"可用于找出已订阅的，"3D"可用于找出缺失的（借用3D实现这个功能）
+7. 筛选器中的"收藏"可用于找出已订阅的，"已播放/未播放"状态映射为库中有无的状态
 
-![image](https://github.com/user-attachments/assets/063f1517-9df3-4dff-9a4c-b23333a4ab32)
+![image](https://github.com/user-attachments/assets/4af7d9c4-8dc0-4066-bba7-206dad9af8ac)
 
 ### 说明
 
