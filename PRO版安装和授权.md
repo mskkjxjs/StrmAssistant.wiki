@@ -2,8 +2,8 @@
 
 | 通道 | 支持范围 | 下载 |
 |---|---|---|
-| R410 | `4.8.5.0` - `4.10.2.0` 全范围，以及至 `4.11.0.13` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest) |
-| R411 | `4.11.0.19` - `4.11.0.21` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/tag/r411) |
+| R410 | `4.8.5.0` - `4.10.3.0` 全范围，以及至 `4.11.0.13` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/latest) |
+| R411 | `4.11.0.19` - `4.11.0.22` 的测试版 | [下载](https://github.com/sjtuross/StrmAssistant.Releases/releases/tag/r411) |
 
 ### 安装说明
 
