@@ -2,16 +2,15 @@
 
 ### 安装
 
-1. 社区版自[这里](https://github.com/sjtuross/StrmAssistant/releases/latest)下载 `StrmAssistant.dll` 放入配置目录中的 `plugins` 目录
+1. 自[这里](https://github.com/mskkjxjs/StrmAssistant/releases/latest)下载 `StrmAssistant.dll` 放入配置目录中的 `plugins` 目录
 2. 重启Emby
 3. 至插件页面检查版本及设置
 
 **注意**:
 
-1. 社区版支持4.8.5.0-4.8.11.0，不再适配其它版本。最新测试版和稳定版的持续支持，以及功能性的更新请支持PRO，加入tg群了解详情。
-2. 社区版仅支持MovieDb 1.8.6及以下版本，插件的体验增强设置里可屏蔽它自动更新。
-3. dll的权限和所有者须跟其他插件dll一致，否则插件可能无法被加载。
-4. 其它[已知问题 (Known Issue)](已知问题-(Known-Issue))
+1. 本仓库版本基于完整版 `StrmAssistant` 维护，适配 Emby Server `4.9.x` / `4.10.x`（`.NET 8.0`）。
+2. dll的权限和所有者须跟其他插件dll一致，否则插件可能无法被加载。
+3. 其它[已知问题 (Known Issue)](已知问题-(Known-Issue))
 
 ### 更新
 
